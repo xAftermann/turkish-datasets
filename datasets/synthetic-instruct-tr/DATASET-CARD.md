@@ -5,13 +5,13 @@
 ## Overview
 - **Task:** instruction tuning (SFT) / QA
 - **Language:** Turkish (tr)
-- **Size:** 221 records, 50,465 characters, ~8,628 tokens
+- **Size:** 292 records, 64,814 characters, ~11,026 tokens
 - **Format:** JSONL
 - **License:** TBD (owner decision pending)
 - **Version:** 0.1.0
 
 ## Source & Provenance
-- **221 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
+- **292 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
 - Copyright in AI output is uncertain in many jurisdictions, and the generator's terms of use may limit using the output to train other models. Check both before training or redistributing.
 - Processing: automated validation (schema, Turkish characters, personal data, duplicates) (no human spot-check done yet), merge, quality scoring.
 
@@ -31,33 +31,33 @@
 | generator | string? | Model name for ai-generated records |
 
 ## Statistics
-- Instruction length (chars): median 55, max 147
-- Response length (chars): median 159, max 370
+- Instruction length (chars): median 52, max 167
+- Response length (chars): median 156, max 370
 
 | Category | Records | Share |
 |---|---|---|
-| general_qa | 36 | 16.3% |
-| reasoning | 26 | 11.8% |
-| language_tasks | 24 | 10.9% |
-| summarization | 21 | 9.5% |
-| creative_writing | 19 | 8.6% |
-| information_extraction | 18 | 8.1% |
-| classification | 17 | 7.7% |
-| closed_qa | 16 | 7.2% |
-| brainstorming | 12 | 5.4% |
-| rewriting | 12 | 5.4% |
-| open_qa | 10 | 4.5% |
-| coding | 10 | 4.5% |
+| general_qa | 50 | 17.1% |
+| reasoning | 36 | 12.3% |
+| language_tasks | 32 | 11.0% |
+| summarization | 26 | 8.9% |
+| creative_writing | 23 | 7.9% |
+| classification | 22 | 7.5% |
+| information_extraction | 22 | 7.5% |
+| closed_qa | 21 | 7.2% |
+| rewriting | 19 | 6.5% |
+| brainstorming | 16 | 5.5% |
+| coding | 15 | 5.1% |
+| open_qa | 10 | 3.4% |
 
 ## Quality Score
-**Total: 61.6/100: Grade C**  (scaled: label criterion not applicable)
+**Total: 61.5/100: Grade C**  (scaled: label criterion not applicable)
 
 | Criterion | Max | Score |
 |---|---|---|
 | License / legal | 20 | 0 |
 | Cleanliness | 20 | 20.0 |
-| Turkish correctness | 15 | 14.46 |
-| Diversity / coverage | 15 | 11.89 |
+| Turkish correctness | 15 | 14.28 |
+| Diversity / coverage | 15 | 12.03 |
 | Label quality | 15 | n/a |
 | Dedup / contamination | 10 | 6.0 |
 | Documentation | 5 | 0.0 |
