@@ -4,6 +4,10 @@
 - 2026-12-18: scoring rubric, `score.py`, `validate.py` (schema, Turkish characters, PII with TC/IBAN/card checksums, duplicates, near-duplicates, AI-style formatting, blocklist), `review.py` (hash-bound human spot-check), `contamination.py`, `build.py` (acceptance + review gates, coverage report), `card.py`, `tdc.py`, test suite.
 
 ## Datasets
+### synthetic-instruct-tr (draft, unreviewed, not a release)
+- Draft 2 (2026-12-18): 573 records from 9 files (`neptune.jsonl`, `neptune2.jsonl` ... `neptune9.jsonl`), all model-generated (`claude-sonnet-5-5`). Added coding, reasoning, rewriting and language-task categories.
+- Fixes after external review: record 0467 (Ankara became capital on 13 Oct 1923, Republic declared 29 Oct 1923); difficulty labels redefined and 77 records relabeled; `register` dropped from coding records (not meaningful there); one license (CC BY 4.0) in README, DATA-LICENSE, meta and card; card use-case table no longer marks SFT as unfit; `quality-report.json` no longer stores a temp path.
+
 ### community-instruct-tr
 - No release yet. Collecting submissions.
 
@@ -11,9 +15,3 @@
 
 Prepared by xafterman · woldan · xaeonn · wno91x
 Community: https://discord.gg/6dAdB9UCun
-
-## Draft 2
-- synthetic-instruct-tr grew to 573 records (neptune.jsonl, neptune2-4.jsonl). Still unreviewed by a human; not a final release.
-- Added coding, reasoning, rewriting and language-task categories; Turkish-specific grammar items.
-
-Signed: xafterman · woldan · xaeonn · wno91x

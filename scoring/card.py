@@ -22,10 +22,10 @@ USE_LABEL = {
 }
 USE_WHY = {
     "pretraining": "Needs millions of tokens of plain text; this set is small and instruction-shaped.",
-    "sft": "Instruction + response pairs with metadata.",
+    "sft": "Instruction + response pairs with metadata; needs a clean-enough set (cleanliness score 14+).",
     "dpo_rlhf": "Needs chosen/rejected pairs; not present.",
     "classification": "Needs a task label field; `category` is a task type, not a target label.",
-    "qa": "Contains question/answer style records in several categories.",
+    "qa": "Only some categories are question answering; fields are instruction/response, not question/answer.",
     "translation": "Turkish only, no aligned English.",
     "asr_tts": "Text only, no audio.",
     "embedding_retrieval": "No query/document pairs; too small for text-only use.",

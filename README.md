@@ -8,7 +8,7 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 
 | # | Dataset | Task | Size | License | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 573 records | CC BY 4.0 (not yet lawyer-reviewed) | 61.5/100 (C, manual checks pending) | draft, unreviewed |
+| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 573 records | CC BY 4.0 (not yet lawyer-reviewed) | see dataset card (auto-generated) | draft, unreviewed |
 | 2 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
 | 3 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
 | 4 | Turkish NER | NER | n/a | n/a | n/a | planned |
@@ -17,7 +17,7 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 | 7 | Turkish speech | ASR | n/a | n/a | n/a | planned |
 
 Licenses: data under CC BY 4.0 with one condition, credit our Discord ([DATA-LICENSE.md](DATA-LICENSE.md)). Tools under MIT ([LICENSE](LICENSE)).
-The 61.6 score is low on purpose: lawyer review, human spot-check and contamination check are not done yet.
+The score is computed by `tdc.py card` and lives only in each dataset card. It stays low until lawyer review, a human spot-check and the contamination check are done.
 
 ## Docs
 | File | For |

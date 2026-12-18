@@ -155,10 +155,12 @@ def main(folder, allow_unreviewed=False):
         tmp = os.path.join(td, "scored.jsonl")
         with open(tmp, "w", encoding="utf-8") as f:
             for r in records:
-                f.write(json.dumps({"text": f"{r['instruction']} {r.get('input', '')} {r['response']}"},
+                # instruction/response are carried along so score.py can detect the schema (SFT fit etc.)
+                f.write(json.dumps({"text": f"{r['instruction']} {r.get('input', '')} {r['response']}",
+                                    "instruction": r["instruction"], "response": r["response"]},
                                    ensure_ascii=False) + "\n")
         cmd = [sys.executable, "-I", os.path.join(HERE, "score.py"), tmp, "--text-field", "text",
-               "--out", os.path.join(folder, "quality-report.json")]
+               "--out", os.path.join(folder, "quality-report.json"), "--label", "data.jsonl"]
         meta = os.path.join(folder, "meta.json")
         if os.path.exists(meta):
             cmd += ["--meta", meta]

@@ -1,8 +1,8 @@
 {
-  "file": "C:\\Users\\user\\AppData\\Local\\Temp\\tmpazxvqzap\\scored.jsonl",
+  "file": "data.jsonl",
   "records": 573,
-  "tokens": 20176,
-  "unique_tokens": 6960,
+  "tokens": 20180,
+  "unique_tokens": 6959,
   "metrics": {
     "empty": 0,
     "short": 0,
@@ -23,23 +23,23 @@
     "diversity": 12.51,
     "label_quality": null,
     "dedup": 6.0,
-    "license": 0,
+    "license": 8,
     "documentation": 0.0
   },
-  "total": 62.1,
-  "grade": "C",
+  "total": 71.5,
+  "grade": "B",
   "scaled_to_100": true,
   "pending_manual": [
     "benchmark_overlap_checked",
-    "license (unknown/unlisted => 0, do NOT publish)",
+    "legal checks missing: agreement_lawyer_reviewed, ai_terms_reviewed (license points capped at 8)",
     "documentation_score"
   ],
   "recommended_use": {
     "pretraining": "no",
-    "sft": "no",
+    "sft": "good",
     "dpo_rlhf": "no",
     "classification": "no",
-    "qa": "no",
+    "qa": "partial",
     "translation": "no",
     "asr_tts": "no",
     "embedding_retrieval": "no",

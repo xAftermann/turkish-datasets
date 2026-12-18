@@ -83,7 +83,8 @@ def detect_use_cases(keys, n, tokens_total, scores, has_labels, label_counts):
     min_class = min(label_counts.values()) if label_counts else 0
     fits["classification"] = ("good" if has_labels and min_class >= 3 and scores["label_quality"] >= 10
                               else "partial" if has_labels else "no")
-    fits["qa"] = "good" if ({"question", "answer"} <= k or "context" in k and "question" in k) else "no"
+    fits["qa"] = ("good" if ({"question", "answer"} <= k or "context" in k and "question" in k)
+                  else "partial" if {"instruction", "response"} <= k else "no")
     fits["translation"] = "good" if ({"tr", "en"} <= k or {"turkish", "english"} <= k) else "no"
     fits["asr_tts"] = "good" if ("audio" in k or "audio_path" in k) and ("transcript" in k or "sentence" in k) else "no"
     fits["embedding_retrieval"] = ("good" if {"query", "document"} <= k or {"query", "positive"} <= k
@@ -100,6 +101,7 @@ def main():
     ap.add_argument("--label-field")
     ap.add_argument("--meta")
     ap.add_argument("--out", default="quality-report.json")
+    ap.add_argument("--label", help="name to record in the report instead of the input path")
     a = ap.parse_args()
 
     meta = json.load(open(a.meta, encoding="utf-8")) if a.meta else {}
@@ -221,7 +223,7 @@ def main():
     lq_for_match = dict(scores)
     lq_for_match["label_quality"] = scores["label_quality"] or 0
     report = {
-        "file": a.data,
+        "file": a.label or os.path.basename(a.data),
         "records": n,
         "tokens": tok_total,
         "unique_tokens": len(vocab),

@@ -22,7 +22,7 @@
 
 ## Do not
 - Copy from the web, books, Wikipedia, other datasets, or classmates.
-- Use AI tools or machine translation, even "just to fix the wording".
+- Use AI tools or machine translation, even "just to fix the wording". (This applies to `community-instruct-tr`. The separate `synthetic-instruct-tr` dataset is model-generated on purpose and every record is labeled `origin: ai-generated`.)
 - Include real people's private data.
 - Write medical, legal or financial advice you are not sure about. Mark it as general information, or skip it.
 - Pad the response to look longer.
@@ -55,3 +55,9 @@
 
 Prepared by xafterman · woldan · xaeonn · wno91x
 Community: https://discord.gg/6dAdB9UCun
+
+## Difficulty labels
+- `easy`: one step, one fact or a short transformation (a lookup, a one-line rewrite, a simple count).
+- `medium`: two or three steps, or a short explanation is needed (typical summaries, extraction, basic code).
+- `hard`: three or more reasoning steps, an open-ended synthesis, or code with edge cases. Length of the answer is not difficulty.
+`register` (formal/informal) is only for natural-language text; leave it out for code.

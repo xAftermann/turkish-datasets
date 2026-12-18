@@ -1,18 +1,19 @@
 # synthetic-instruct-tr
 
-> **TR özet:** Türkçe talimat-cevap çiftleri.
+> **TR özet:** Türkçe talimat-cevap çiftlerinden oluşan sentetik veriseti.
 
 ## Overview
 - **Task:** instruction tuning (SFT) / QA
 - **Language:** Turkish (tr)
-- **Size:** 573 records, 121,408 characters, ~20,176 tokens
+- **Size:** 573 records, 121,432 characters, ~20,180 tokens
 - **Format:** JSONL
-- **License:** TBD (owner decision pending)
+- **License:** CC-BY-4.0
 - **Version:** 0.1.0
 
 ## Source & Provenance
 - **573 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
 - Copyright in AI output is uncertain in many jurisdictions, and the generator's terms of use may limit using the output to train other models. Check both before training or redistributing.
+- Model-generated (claude-sonnet-5-5), not human-written. Legal checks pending.
 - Processing: automated validation (schema, Turkish characters, personal data, duplicates) (no human spot-check done yet), merge, quality scoring.
 
 ## Schema
@@ -50,11 +51,11 @@
 | open_qa | 17 | 3.0% |
 
 ## Quality Score
-**Total: 62.1/100: Grade C**  (scaled: label criterion not applicable)
+**Total: 71.5/100: Grade B**  (scaled: label criterion not applicable)
 
 | Criterion | Max | Score |
 |---|---|---|
-| License / legal | 20 | 0 |
+| License / legal | 20 | 8 |
 | Cleanliness | 20 | 20.0 |
 | Turkish correctness | 15 | 14.29 |
 | Diversity / coverage | 15 | 12.51 |
@@ -62,7 +63,7 @@
 | Dedup / contamination | 10 | 6.0 |
 | Documentation | 5 | 0.0 |
 
-**Pending manual inputs (score is provisional):** benchmark_overlap_checked, license (unknown/unlisted => 0, do NOT publish), documentation_score
+**Pending manual inputs (score is provisional):** benchmark_overlap_checked, legal checks missing: agreement_lawyer_reviewed, ai_terms_reviewed (license points capped at 8), documentation_score
 
 Machine-readable: `quality-report.json`, `coverage.json`
 
@@ -70,10 +71,10 @@ Machine-readable: `quality-report.json`, `coverage.json`
 | Use case | Fit | Why |
 |---|---|---|
 | Pretraining | ❌ | Needs millions of tokens of plain text; this set is small and instruction-shaped. |
-| Instruction tuning (SFT) | ❌ | Instruction + response pairs with metadata. |
+| Instruction tuning (SFT) | ✅ | Instruction + response pairs with metadata; needs a clean-enough set (cleanliness score 14+). |
 | Preference (DPO/RLHF) | ❌ | Needs chosen/rejected pairs; not present. |
 | Classification | ❌ | Needs a task label field; `category` is a task type, not a target label. |
-| QA / reading comprehension | ❌ | Contains question/answer style records in several categories. |
+| QA / reading comprehension | ⚠️ | Only some categories are question answering; fields are instruction/response, not question/answer. |
 | Translation | ❌ | Turkish only, no aligned English. |
 | ASR / TTS | ❌ | Text only, no audio. |
 | Embedding / retrieval | ❌ | No query/document pairs; too small for text-only use. |
