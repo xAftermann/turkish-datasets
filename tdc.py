@@ -11,7 +11,8 @@
   python tdc.py card  <datasets/x>
   python tdc.py score <data.jsonl> [score.py options]
   python tdc.py compare <a.jsonl:field1,field2> <b.jsonl:text> ...
-  python tdc.py prefs check <datasets/name>   (preference pairs for DPO)
+  python tdc.py prefs check|sample|score ...  (preference pairs for DPO)
+  python tdc.py pairgen <datasets/name>       (rule-based preference pairs)
   python tdc.py test
 """
 import os
@@ -31,6 +32,7 @@ CMDS = {
     "score": [os.path.join(S, "score.py")],
     "compare": [os.path.join(S, "compare.py")],
     "prefs": [os.path.join(S, "prefs.py")],
+    "pairgen": [os.path.join(S, "pairgen.py")],
 }
 
 

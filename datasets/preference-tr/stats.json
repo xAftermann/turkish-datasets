@@ -1,31 +1,43 @@
 {
-  "pairs": 110,
+  "pairs": 10239,
+  "methods": {
+    "template": 9310,
+    "derived": 819,
+    "written": 110
+  },
   "rejected_reasons": {
-    "wrong_fact": 22,
-    "ignores_instruction": 16,
-    "bad_turkish": 13,
+    "wrong_fact": 6213,
+    "bad_turkish": 2882,
+    "ignores_instruction": 385,
+    "hallucination": 714,
     "unsafe_compliance": 8,
     "over_refusal": 7,
-    "hallucination": 14,
     "rude_or_unhelpful": 6,
     "too_vague": 9,
     "verbose_padding": 15
   },
   "categories": {
-    "general_qa": 38,
-    "reasoning": 7,
-    "closed_qa": 3,
-    "summarization": 3,
-    "rewriting": 7,
-    "brainstorming": 2,
-    "language_tasks": 1,
-    "classification": 2,
-    "coding": 2,
-    "creative_writing": 2,
-    "open_qa": 21,
-    "safety": 22
+    "reasoning": 6251,
+    "language_tasks": 2504,
+    "general_qa": 202,
+    "safety": 782,
+    "closed_qa": 36,
+    "brainstorming": 42,
+    "information_extraction": 40,
+    "open_qa": 57,
+    "coding": 33,
+    "dialogue": 73,
+    "classification": 57,
+    "rewriting": 34,
+    "summarization": 65,
+    "creative_writing": 63
   },
-  "median_chosen_chars": 125,
-  "median_rejected_chars": 98,
-  "rejected_longer_share": 0.464
+  "median_chosen_chars": 31,
+  "median_rejected_chars": 30,
+  "rejected_longer_share": 0.248,
+  "rejected_longer_by_method": {
+    "template": 0.267,
+    "derived": 0.0,
+    "written": 0.464
+  }
 }

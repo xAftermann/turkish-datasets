@@ -2,6 +2,8 @@
 """Preference pairs (chosen / rejected) for DPO / reward models.
 (xafterman · woldan · xaeonn · wno91x)
 
+  python prefs.py sample <datasets/name> [n]  draw a mixed sample for human review (reviews/set.csv)
+  python prefs.py score <reviews/set.csv>     score the filled sheet
   python prefs.py check <datasets/name>   validate every file in submissions/, write data.jsonl,
                                           stats.json and DATASET-CARD.md
 
@@ -9,8 +11,11 @@ Record fields: id, prompt, chosen, rejected, rejected_reason, category, topic, c
 `rejected` is written on purpose with one specific flaw (rejected_reason). It is not a model's real mistake,
 the card says so. Hard PII, identical chosen/rejected, duplicate prompts and Turkish-less text are errors.
 """
+import csv
+import hashlib
 import json
 import os
+import random
 import re
 import statistics
 import sys
@@ -25,6 +30,7 @@ REASONS = {"wrong_fact", "ignores_instruction", "bad_turkish", "unsafe_complianc
 REQUIRED = ["id", "prompt", "chosen", "rejected", "rejected_reason", "category", "topic",
             "contributor", "origin", "generator"]
 SIGNATURE = ("Prepared by xafterman · woldan · xaeonn · wno91x\nCommunity: https://discord.gg/6dAdB9UCun")
+METHODS = {"written", "template", "derived"}
 ID_RE = re.compile(r"^[a-z0-9]+-\d{4,}$")
 TR_CHARS = set("çğıöşüÇĞİÖŞÜ")
 
@@ -61,6 +67,8 @@ def load(folder):
             seen_ids.add(r["id"])
             if r["rejected_reason"] not in REASONS:
                 errors.append(f"{loc}: rejected_reason must be one of {sorted(REASONS)}")
+            if r.get("method", "written") not in METHODS:
+                errors.append(f"{loc}: method must be one of {sorted(METHODS)}")
             if r["origin"] != "ai-generated":
                 errors.append(f"{loc}: only origin ai-generated is supported here")
             if norm(r["chosen"]) == norm(r["rejected"]):
@@ -75,21 +83,105 @@ def load(folder):
                     errors.append(f"{loc}: personal data in {fld}: {', '.join(sorted(hard))}")
             if not any(c in TR_CHARS for c in r["chosen"]) and len(r["chosen"]) > 120:
                 errors.append(f"{loc}: chosen has no Turkish characters, check the text")
-            if len(r["chosen"]) < 4:
+            if r.get("method", "written") == "written" and len(r["chosen"]) < 4:
                 errors.append(f"{loc}: chosen too short")
-            if r["rejected_reason"] != "too_vague" and len(r["rejected"]) < 8:
+            if r.get("method", "written") == "written" and r["rejected_reason"] != "too_vague" and len(r["rejected"]) < 8:
                 errors.append(f"{loc}: rejected too short")
             rows.append(r)
     return rows, errors
 
 
+def sha(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def cmd_sample(folder, n):
+    data = os.path.join(folder, "data.jsonl")
+    if not os.path.exists(data):
+        sys.exit("run check first")
+    rows = [json.loads(l) for l in open(data, encoding="utf-8") if l.strip()]
+    r = random.Random(sha(data))
+    written = [x for x in rows if x.get("method", "written") == "written"]
+    other = [x for x in rows if x.get("method", "written") != "written"]
+    take = r.sample(written, min(len(written), n * 2 // 5))
+    groups = {}
+    for x in other:
+        groups.setdefault((x["method"], x["rejected_reason"], x["category"]), []).append(x)
+    keys = sorted(groups)
+    for g in groups.values():
+        r.shuffle(g)
+    while len(take) < n and any(groups.values()):
+        for k in keys:
+            if groups[k] and len(take) < n:
+                take.append(groups[k].pop())
+    r.shuffle(take)
+    os.makedirs(os.path.join(folder, "reviews"), exist_ok=True)
+    cols = ["id", "method", "rejected_reason", "prompt", "chosen", "rejected", "chosen_ok", "rejected_flawed", "no_pii"]
+    with open(os.path.join(folder, "reviews", "set.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for x in take:
+            w.writerow([x["id"], x.get("method", "written"), x["rejected_reason"], x["prompt"], x["chosen"], x["rejected"], "", "", ""])
+    json.dump({"n": len(take), "ids": [x["id"] for x in take], "data_sha256": sha(data)},
+              open(os.path.join(folder, "reviews", "set.sample.json"), "w", encoding="utf-8"), indent=2)
+    open(os.path.join(folder, "reviews", "HOW-TO-FILL.md"), "w", encoding="utf-8", newline="\n").write(HOWTO)
+    print(f"{len(take)} rows -> {folder}/reviews/set.csv")
+
+
+HOWTO = """# Nasıl doldurulur (insan kontrolü)
+
+`set.csv` dosyasını Excel ya da LibreOffice ile aç (UTF-8). Her satır için son üç sütuna **e** veya **h** yaz:
+
+- `chosen_ok`: `chosen` cevabı doğru, Türkçesi düzgün ve isteğe uygun mu?
+- `rejected_flawed`: `rejected` cevabı `rejected_reason` sütunundaki hatayı gerçekten taşıyor mu ve `chosen`'dan açıkça daha kötü mü?
+- `no_pii`: Satırda gerçek kişiye ait kişisel veri YOK mu? (yoksa e)
+
+Bu kontrolü veriyi yazan model değil, bir insan yapmalı. Bittiğinde:
+
+    python tdc.py prefs score datasets/preference-tr/reviews/set.csv
+"""
+
+
+def cmd_score(csv_path):
+    rows = list(csv.DictReader(open(csv_path, encoding="utf-8-sig", newline="")))
+    cols = ["chosen_ok", "rejected_flawed", "no_pii"]
+    for i, x in enumerate(rows, 2):
+        for c in cols:
+            if (x.get(c) or "").strip().lower() not in ("e", "h", "y", "n"):
+                sys.exit(f"row {i}: {c} must be e or h")
+    yes = lambda v: v.strip().lower() in ("e", "y")
+    out = {"rows": len(rows)}
+    by = {}
+    for c in cols:
+        out[c] = round(sum(yes(x[c]) for x in rows) / len(rows), 3)
+    for m in sorted({x["method"] for x in rows}):
+        sub = [x for x in rows if x["method"] == m]
+        by[m] = {"rows": len(sub), **{c: round(sum(yes(x[c]) for x in sub) / len(sub), 3) for c in cols}}
+    out["by_method"] = by
+    folder = os.path.dirname(os.path.dirname(os.path.abspath(csv_path)))
+    data = os.path.join(folder, "data.jsonl")
+    out["data_sha256"] = sha(data) if os.path.exists(data) else None
+    sample = json.load(open(os.path.join(os.path.dirname(os.path.abspath(csv_path)), "set.sample.json"), encoding="utf-8"))
+    out["matches_sample"] = out["data_sha256"] == sample["data_sha256"]
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(csv_path)), "set.result.json"), "w", encoding="utf-8"), indent=2)
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    if not out["matches_sample"]:
+        print("WARNING: data.jsonl changed after the sample was drawn; the result covers the old data.")
+
+
 def main():
+    if len(sys.argv) >= 3 and sys.argv[1] == "sample":
+        return cmd_sample(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 100)
+    if len(sys.argv) == 3 and sys.argv[1] == "score":
+        return cmd_score(sys.argv[2])
     if len(sys.argv) != 3 or sys.argv[1] != "check":
         sys.exit(__doc__)
     folder = sys.argv[2]
     rows, errors = load(folder)
-    for e in errors:
+    for e in errors[:50]:
         print("ERROR", e)
+    if len(errors) > 50:
+        print(f"... and {len(errors) - 50} more")
     print(f"{len(rows)} pairs, {len(errors)} errors")
     if errors:
         sys.exit(1)
@@ -103,10 +195,20 @@ def main():
     cl = [len(r["chosen"]) for r in rows]
     rl = [len(r["rejected"]) for r in rows]
     longer = sum(1 for a, b in zip(cl, rl) if b > a) / len(rows)
-    stats = {"pairs": len(rows), "rejected_reasons": dict(reasons), "categories": dict(cats),
+    methods = Counter(r.get("method", "written") for r in rows)
+    stats = {"pairs": len(rows), "methods": dict(methods), "rejected_reasons": dict(reasons), "categories": dict(cats),
              "median_chosen_chars": int(statistics.median(cl)), "median_rejected_chars": int(statistics.median(rl)),
-             "rejected_longer_share": round(longer, 3)}
+             "rejected_longer_share": round(longer, 3),
+             "rejected_longer_by_method": {m: round(sum(1 for r in rows if r.get("method", "written") == m and len(r["rejected"]) > len(r["chosen"])) / c, 3)
+                                           for m, c in methods.items()}}
     json.dump(stats, open(os.path.join(folder, "stats.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    mtab = ["", "## Methods (filter on the `method` field)", "| method | pairs | what it is |", "|---|---|---|"]
+    desc = {"written": "hand-written pairs, free-form topics", "template": "rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration)",
+            "derived": "chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped"}
+    for k, v in methods.most_common():
+        mtab.append(f"| {k} | {v} | {desc.get(k, '')} |")
+    mtab += ["", "Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. "
+             "Weight or filter by `method` when training."]
     L = [f"# {meta.get('name', os.path.basename(os.path.abspath(folder)))}",
          "", f"- **Pairs:** {len(rows)}", f"- **License:** {meta.get('license') or 'TBD'}",
          "- **Language:** Turkish (tr)", "- **Task:** preference tuning (DPO / reward models)",
@@ -120,9 +222,12 @@ def main():
          "| chosen | preferred answer |", "| rejected | answer with the flaw named in rejected_reason |",
          "| rejected_reason | " + ", ".join(sorted(REASONS)) + " |",
          "| category, topic | content labels |", "| contributor, origin, generator | provenance |",
+         *mtab,
          "", "## Statistics",
          f"- Median chosen length: {stats['median_chosen_chars']} chars, rejected: {stats['median_rejected_chars']} chars",
-         f"- Share of pairs where rejected is longer than chosen: {longer:.0%} (a model should not learn 'longer = better' or the opposite)",
+         f"- Share of pairs where rejected is longer than chosen: {longer:.0%} overall; by method: "
+         + ", ".join(f"{m} {v:.0%}" for m, v in stats["rejected_longer_by_method"].items())
+         + ". Length alone should not separate chosen from rejected; check this before training.",
          "", "| Rejected reason | Pairs |", "|---|---|"]
     for k, v in reasons.most_common():
         L.append(f"| {k} | {v} |")

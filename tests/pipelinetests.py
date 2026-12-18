@@ -185,6 +185,30 @@ class PrefsTests(unittest.TestCase):
         self.assertIn("prompt already used", r.stdout)
 
 
+    def test_pairgen_sample_score(self):
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "pairgen.py"), self.ds, "--scale", "0.03"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "check", self.ds], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "sample", self.ds, "20"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        sheet = os.path.join(self.ds, "reviews", "set.csv")
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "score", sheet], capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(r.returncode, 0)  # empty sheet is refused
+        import csv
+        rows = list(csv.DictReader(open(sheet, encoding="utf-8-sig", newline="")))
+        with open(sheet, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            for x in rows:
+                x.update(chosen_ok="e", rejected_flawed="e", no_pii="e")
+                w.writerow(x)
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "score", sheet], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('"matches_sample": true', r.stdout)
+
+
 class WorkflowTests(unittest.TestCase):
     """validate -> acceptance gate -> review gate -> build -> card"""
 

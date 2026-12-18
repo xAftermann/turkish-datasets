@@ -9,7 +9,7 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 | # | Dataset | Task | Size | License | Score | Status |
 |---|---|---|---|---|---|---|
 | 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 868 records | CC BY 4.0 (not yet lawyer-reviewed) | see dataset card (auto-generated) | draft, unreviewed |
-| 2 | [preference-tr](datasets/preference-tr/README.md) | Preference (DPO / reward) | 110 pairs | CC BY 4.0 (not yet lawyer-reviewed) | no score yet | draft, model-generated, unreviewed |
+| 2 | [preference-tr](datasets/preference-tr/README.md) | Preference (DPO / reward) | 10,239 pairs (110 written, rest rule-based) | CC BY 4.0 (not yet lawyer-reviewed) | no score yet | draft, model-generated, unreviewed |
 | 3 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
 | 4 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
 | 5 | Turkish NER | NER | n/a | n/a | n/a | planned |
