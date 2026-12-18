@@ -5,7 +5,7 @@
 
 ## Datasets
 ### preference-tr (draft)
-- 59 model-generated preference pairs with a named flaw per rejected answer. New tool `prefs.py` (`tdc.py prefs check`).
+- 110 model-generated preference pairs with a named flaw per rejected answer. New reason `verbose_padding` and long wrong answers; rejected is longer in 46% of pairs (was 27%). New tool `prefs.py` (`tdc.py prefs check`).
 
 ### synthetic-instruct-tr (draft, unreviewed, not a release)
 - Draft 2 (2026-12-18): 573 records from 9 files (`neptune.jsonl`, `neptune2.jsonl` ... `neptune9.jsonl`), all model-generated (`claude-sonnet-5-5`). Added coding, reasoning, rewriting and language-task categories.

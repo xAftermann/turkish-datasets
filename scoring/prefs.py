@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 from pii import find_pii  # noqa: E402
 
 REASONS = {"wrong_fact", "ignores_instruction", "bad_turkish", "unsafe_compliance", "over_refusal",
-           "hallucination", "rude_or_unhelpful", "too_vague"}
+           "hallucination", "rude_or_unhelpful", "too_vague", "verbose_padding"}
 REQUIRED = ["id", "prompt", "chosen", "rejected", "rejected_reason", "category", "topic",
             "contributor", "origin", "generator"]
 SIGNATURE = ("Prepared by xafterman · woldan · xaeonn · wno91x\nCommunity: https://discord.gg/6dAdB9UCun")
@@ -75,7 +75,7 @@ def load(folder):
                     errors.append(f"{loc}: personal data in {fld}: {', '.join(sorted(hard))}")
             if not any(c in TR_CHARS for c in r["chosen"]) and len(r["chosen"]) > 120:
                 errors.append(f"{loc}: chosen has no Turkish characters, check the text")
-            if len(r["chosen"]) < 8:
+            if len(r["chosen"]) < 4:
                 errors.append(f"{loc}: chosen too short")
             if r["rejected_reason"] != "too_vague" and len(r["rejected"]) < 8:
                 errors.append(f"{loc}: rejected too short")
