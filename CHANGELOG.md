@@ -4,6 +4,9 @@
 - 2026-12-18: scoring rubric, `score.py`, `validate.py` (schema, Turkish characters, PII with TC/IBAN/card checksums, duplicates, near-duplicates, AI-style formatting, blocklist), `review.py` (hash-bound human spot-check), `contamination.py`, `build.py` (acceptance + review gates, coverage report), `card.py`, `tdc.py`, test suite.
 
 ## Datasets
+### preference-tr (draft)
+- 59 model-generated preference pairs with a named flaw per rejected answer. New tool `prefs.py` (`tdc.py prefs check`).
+
 ### synthetic-instruct-tr (draft, unreviewed, not a release)
 - Draft 2 (2026-12-18): 573 records from 9 files (`neptune.jsonl`, `neptune2.jsonl` ... `neptune9.jsonl`), all model-generated (`claude-sonnet-5-5`). Added coding, reasoning, rewriting and language-task categories.
 - Draft 3: `neptune10.jsonl` (83), `neptune11.jsonl` (65) , `neptune12.jsonl` (62) and `neptune13.jsonl` (37: longer reasoned answers, 3-5 turn dialogues, short facts) and `neptune14.jsonl` (48: Turkish grammar, spelling, idioms, proverbs, TR-EN translation): new categories `safety` and `dialogue`, plus long multi-paragraph answers. Total 868.

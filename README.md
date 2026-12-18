@@ -9,12 +9,13 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 | # | Dataset | Task | Size | License | Score | Status |
 |---|---|---|---|---|---|---|
 | 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 868 records | CC BY 4.0 (not yet lawyer-reviewed) | see dataset card (auto-generated) | draft, unreviewed |
-| 2 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
-| 3 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
-| 4 | Turkish NER | NER | n/a | n/a | n/a | planned |
-| 5 | TR-EN parallel | Translation | n/a | n/a | n/a | planned |
-| 6 | Clean Turkish web text | Pretraining | n/a | n/a | n/a | planned |
-| 7 | Turkish speech | ASR | n/a | n/a | n/a | planned |
+| 2 | [preference-tr](datasets/preference-tr/README.md) | Preference (DPO / reward) | 59 pairs | CC BY 4.0 (not yet lawyer-reviewed) | no score yet | draft, model-generated, unreviewed |
+| 3 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
+| 4 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
+| 5 | Turkish NER | NER | n/a | n/a | n/a | planned |
+| 6 | TR-EN parallel | Translation | n/a | n/a | n/a | planned |
+| 7 | Clean Turkish web text | Pretraining | n/a | n/a | n/a | planned |
+| 8 | Turkish speech | ASR | n/a | n/a | n/a | planned |
 
 Licenses: data under CC BY 4.0 with one condition, credit our Discord ([DATA-LICENSE.md](DATA-LICENSE.md)). Tools under MIT ([LICENSE](LICENSE)).
 The score is computed by `tdc.py card` and lives only in each dataset card. It stays low until lawyer review, a human spot-check and the contamination check are done.

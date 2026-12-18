@@ -147,6 +147,44 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(r2.returncode, 0, r2.stdout)
 
 
+class PrefsTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.ds = os.path.join(self.tmp, "p")
+        os.makedirs(os.path.join(self.ds, "submissions"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def pair(self, i, **kw):
+        r = {"id": "t-%04d" % i, "prompt": f"Deneme sorusu {i}: bunu açıkla.", "chosen": f"Bu {i}. soru için doğru ve düzgün bir cevaptır.",
+             "rejected": "Bilmiyorum.", "rejected_reason": "too_vague", "category": "general_qa", "topic": "other",
+             "contributor": "t", "origin": "ai-generated", "generator": "m"}
+        r.update(kw)
+        return r
+
+    def run_check(self, rows):
+        write_jsonl(os.path.join(self.ds, "submissions", "t.jsonl"), rows)
+        return subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "check", self.ds],
+                              capture_output=True, text=True, encoding="utf-8")
+
+    def test_valid_builds(self):
+        r = self.run_check([self.pair(1), self.pair(2)])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(os.path.exists(os.path.join(self.ds, "DATASET-CARD.md")))
+
+    def test_errors(self):
+        for bad, msg in [(self.pair(1, rejected="Bu 1. soru için doğru ve düzgün bir cevaptır."), "same"),
+                         (self.pair(1, rejected_reason="nope"), "rejected_reason"),
+                         (self.pair(1, origin="human"), "origin"),
+                         (self.pair(1, chosen="Ara 05321234567 numarasını bu cevapta kullanıyorum."), "personal data")]:
+            r = self.run_check([bad])
+            self.assertEqual(r.returncode, 1, msg)
+            self.assertIn(msg, r.stdout)
+        r = self.run_check([self.pair(1), self.pair(2, prompt=self.pair(1)["prompt"])])
+        self.assertIn("prompt already used", r.stdout)
+
+
 class WorkflowTests(unittest.TestCase):
     """validate -> acceptance gate -> review gate -> build -> card"""
 
