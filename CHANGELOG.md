@@ -13,7 +13,7 @@ Prepared by xafterman · woldan · xaeonn · wno91x
 Community: https://discord.gg/6dAdB9UCun
 
 ## Draft 2
-- synthetic-instruct-tr grew to 523 records (neptune.jsonl, neptune2-4.jsonl). Still unreviewed by a human; not a final release.
+- synthetic-instruct-tr grew to 573 records (neptune.jsonl, neptune2-4.jsonl). Still unreviewed by a human; not a final release.
 - Added coding, reasoning, rewriting and language-task categories; Turkish-specific grammar items.
 
 Signed: xafterman · woldan · xaeonn · wno91x

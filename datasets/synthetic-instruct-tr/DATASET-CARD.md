@@ -5,13 +5,13 @@
 ## Overview
 - **Task:** instruction tuning (SFT) / QA
 - **Language:** Turkish (tr)
-- **Size:** 523 records, 110,900 characters, ~18,300 tokens
+- **Size:** 573 records, 121,408 characters, ~20,176 tokens
 - **Format:** JSONL
 - **License:** TBD (owner decision pending)
 - **Version:** 0.1.0
 
 ## Source & Provenance
-- **523 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
+- **573 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
 - Copyright in AI output is uncertain in many jurisdictions, and the generator's terms of use may limit using the output to train other models. Check both before training or redistributing.
 - Processing: automated validation (schema, Turkish characters, personal data, duplicates) (no human spot-check done yet), merge, quality scoring.
 
@@ -36,18 +36,18 @@
 
 | Category | Records | Share |
 |---|---|---|
-| general_qa | 110 | 21.0% |
-| language_tasks | 64 | 12.2% |
-| reasoning | 62 | 11.9% |
-| summarization | 42 | 8.0% |
-| creative_writing | 40 | 7.6% |
-| classification | 38 | 7.3% |
-| information_extraction | 37 | 7.1% |
-| closed_qa | 32 | 6.1% |
-| coding | 29 | 5.5% |
-| brainstorming | 28 | 5.4% |
-| rewriting | 24 | 4.6% |
-| open_qa | 17 | 3.3% |
+| general_qa | 118 | 20.6% |
+| language_tasks | 70 | 12.2% |
+| reasoning | 68 | 11.9% |
+| summarization | 52 | 9.1% |
+| creative_writing | 47 | 8.2% |
+| classification | 43 | 7.5% |
+| information_extraction | 40 | 7.0% |
+| closed_qa | 32 | 5.6% |
+| coding | 31 | 5.4% |
+| brainstorming | 28 | 4.9% |
+| rewriting | 27 | 4.7% |
+| open_qa | 17 | 3.0% |
 
 ## Quality Score
 **Total: 62.1/100: Grade C**  (scaled: label criterion not applicable)
@@ -56,8 +56,8 @@
 |---|---|---|
 | License / legal | 20 | 0 |
 | Cleanliness | 20 | 20.0 |
-| Turkish correctness | 15 | 14.31 |
-| Diversity / coverage | 15 | 12.45 |
+| Turkish correctness | 15 | 14.29 |
+| Diversity / coverage | 15 | 12.51 |
 | Label quality | 15 | n/a |
 | Dedup / contamination | 10 | 6.0 |
 | Documentation | 5 | 0.0 |
