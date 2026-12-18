@@ -8,7 +8,7 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 
 | # | Dataset | Task | Size | License | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 292 records | CC BY 4.0 (not yet lawyer-reviewed) | 61.5/100 (C, manual checks pending) | draft, unreviewed |
+| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 355 records | CC BY 4.0 (not yet lawyer-reviewed) | 61.5/100 (C, manual checks pending) | draft, unreviewed |
 | 2 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
 | 3 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
 | 4 | Turkish NER | NER | n/a | n/a | n/a | planned |

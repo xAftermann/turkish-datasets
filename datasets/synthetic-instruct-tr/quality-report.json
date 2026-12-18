@@ -1,8 +1,8 @@
 {
-  "file": "C:\\Users\\user\\AppData\\Local\\Temp\\tmp3x17ilwo\\scored.jsonl",
-  "records": 292,
-  "tokens": 11026,
-  "unique_tokens": 4515,
+  "file": "C:\\Users\\user\\AppData\\Local\\Temp\\tmp5tbkou4f\\scored.jsonl",
+  "records": 355,
+  "tokens": 13011,
+  "unique_tokens": 5073,
   "metrics": {
     "empty": 0,
     "short": 0,
@@ -11,22 +11,22 @@
     "pii_suspect": 0,
     "url_only": 0,
     "control_chars": 0,
-    "turkish_rate": 0.9521,
+    "turkish_rate": 0.9549,
     "duplicate_rate": 0.0,
     "unique_record_ratio": 1.0,
-    "length_cv": 0.342,
+    "length_cv": 0.355,
     "label_distribution": {}
   },
   "scores": {
     "cleanliness": 20.0,
-    "turkish": 14.28,
-    "diversity": 12.03,
+    "turkish": 14.32,
+    "diversity": 12.19,
     "label_quality": null,
     "dedup": 6.0,
     "license": 0,
     "documentation": 0.0
   },
-  "total": 61.5,
+  "total": 61.8,
   "grade": "C",
   "scaled_to_100": true,
   "pending_manual": [
