@@ -2,7 +2,7 @@
   "name": "synthetic-instruct-tr",
   "version": "0.1.0",
   "summary_tr": "Türkçe talimat-cevap çiftlerinden oluşan sentetik veriseti.",
-  "source_note": "Model-generated (claude-sonnet-5-5), not human-written. Legal checks pending.",
+  "source_note": "Model-generated (claude-sonnet-5-5, claude-opus-5-5), not human-written. Legal checks pending.",
   "license": "CC-BY-4.0",
   "rights_basis": "ai-generated",
   "ai_terms_reviewed": false,

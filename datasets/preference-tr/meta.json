@@ -5,5 +5,5 @@
   "rights_basis": "ai-generated",
   "ai_terms_reviewed": false,
   "agreement_lawyer_reviewed": false,
-  "source_note": "Model-generated (claude-sonnet-5-5). Rejected answers are constructed with a named flaw."
+  "source_note": "Model-generated (claude-sonnet-5-5, claude-opus-5-5). Rejected answers are constructed with a named flaw, except onpolicy pairs, whose rejected answers are real output of Qwen2.5-0.5B-Instruct (Apache-2.0)."
 }

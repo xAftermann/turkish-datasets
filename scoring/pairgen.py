@@ -566,12 +566,12 @@ def main():
     pchosen, pairs = {}, set()
     sub = os.path.join(folder, "submissions")
     for fn in sorted(os.listdir(sub)) if os.path.isdir(sub) else []:
-        if fn.endswith(".jsonl") and fn != "auto.jsonl":
+        if fn.endswith(".jsonl") and fn not in ("auto.jsonl", "onpolicy.jsonl"):
             for line in open(os.path.join(sub, fn), encoding="utf-8"):
                 if line.strip():
                     seen.add(norm(json.loads(line)["prompt"]))
 
-    def add(prompt, chosen, rejected, reason, cat, topic, method, family="other"):
+    def add(prompt, chosen, rejected, reason, cat, topic, method, family="other", gen=GEN):
         k = norm(prompt)
         if norm(chosen) == norm(rejected) or chosen.strip() == rejected.strip():
             return False
@@ -587,7 +587,7 @@ def main():
         pchosen.setdefault(k, norm(chosen))
         pairs.add((k, norm(rejected)))
         out.append({"id": "auto-%05d" % (len(out) + 1), "prompt": prompt, "chosen": chosen, "rejected": rejected, "rejected_reason": reason,
-                    "category": cat, "topic": topic, "contributor": "neptune", "origin": "ai-generated", "generator": GEN, "method": method, "family": family})
+                    "category": cat, "topic": topic, "contributor": "neptune", "origin": "ai-generated", "generator": gen, "method": method, "family": family})
         return True
 
     for fn in ARITH:
@@ -611,7 +611,7 @@ def main():
         r.shuffle(rows)
         for x in rows[: max(1, int(len(rows) * scale))]:
             prompt = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-            add(prompt, x["response"], x["response"].translate(ASCII), "bad_turkish", x["category"], x.get("topic", "other"), "derived", "deascii")
+            add(prompt, x["response"], x["response"].translate(ASCII), "bad_turkish", x["category"], x.get("topic", "other"), "derived", "deascii", x["generator"] + " (rule script)")
         allrows = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
         for x in sent_tasks(r, sentences_from(allrows), scale):
             add(*x[:6], "template", x[6])
@@ -624,12 +624,12 @@ def main():
             if len(ws) >= 14 and "\n" not in t:
                 cut = " ".join(ws[: int(len(ws) * r.uniform(0.35, 0.6))]).rstrip(".,;:!?")
                 pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-                add(pr, t, cut, "incomplete", x["category"], x.get("topic", "other"), "derived", "truncated")
+                add(pr, t, cut, "incomplete", x["category"], x.get("topic", "other"), "derived", "truncated", x["generator"] + " (rule script)")
             for _ in range(3):
                 o = r.choice(allrows)
                 if o["category"] != x["category"] or o["topic"] != x.get("topic"):
                     pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-                    add(pr, t, o["response"], "ignores_instruction", x["category"], x.get("topic", "other"), "derived", "offtopic")
+                    add(pr, t, o["response"], "ignores_instruction", x["category"], x.get("topic", "other"), "derived", "offtopic", x["generator"] + " (rule script)")
     path = os.path.join(folder, "submissions", "auto.jsonl")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         for x in out:

@@ -257,9 +257,9 @@ def main():
                                            for m, c in methods.items()}}
     json.dump(stats, open(os.path.join(folder, "stats.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     mtab = ["", "## Methods (filter on the `method` field)", "| method | pairs | what it is |", "|---|---|---|"]
-    desc = {"written": "hand-written pairs, free-form topics", "template": "rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration)",
+    desc = {"written": "pairs written one by one by the model (not by a rule), free-form topics", "template": "rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration)",
             "derived": "chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped",
-            "onpolicy": "chosen = our answer (synthetic-instruct-tr or hand-written pair), rejected = a real answer of a small open model (Qwen2.5-0.5B-Instruct, Apache-2.0), not constructed"}
+            "onpolicy": "chosen = our answer (synthetic-instruct-tr or a written pair), rejected = a real answer of a small open model (Qwen2.5-0.5B-Instruct, Apache-2.0), not constructed"}
     for k, v in methods.most_common():
         mtab.append(f"| {k} | {v} | {desc.get(k, '')} |")
     mtab += ["", "Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. "

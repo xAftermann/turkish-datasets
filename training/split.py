@@ -3,11 +3,11 @@
 
   python split.py   (from the repo root or training/)  ->  trainset.jsonl, test-written.jsonl, test-seen.jsonl, test-unseen.jsonl
 
- test-written : 80 hand-written pairs, never trained on (the honest test: free-form, not rule-based)
+ test-written : 80 `written` pairs (written one by one, not by a rule), never trained on (the honest test: free-form, not rule-based)
  test-seen    : 100 rule-based pairs from families that are in training, prompts never trained on
  test-unseen  : 100 pairs from 4 families held out completely (leap, roman, ctof, gcd): does it generalise to a new skill?
  test-model    : 100 pairs whose rejected answer is a real answer of a small model (method onpolicy), prompts never trained on
- trainset     : the 200 other written pairs + at most 45 pairs per remaining rule family (wrong_fact capped at 900) + all other onpolicy pairs
+ trainset     : the other written pairs + at most 45 pairs per remaining rule family (wrong_fact capped at 900) + all other onpolicy pairs
  trainset-nomodel : same without the onpolicy pairs (to see what they add)
 """
 import json
@@ -58,7 +58,7 @@ def main():
     for x in model:
         pm[norm(x["prompt"])].append(x)
     allw = {norm(x["prompt"]) for x in written}
-    keys = sorted(k for k in pm if k not in allw)  # test prompts must not be hand-written prompts that are trained on
+    keys = sorted(k for k in pm if k not in allw)  # test prompts must not be written prompts that are trained on
     r.shuffle(keys)
     test_m = [pm[k][0] for k in keys[:100]]
     train_m = [x for k in sorted(pm) if k not in set(keys[:100]) for x in pm[k]]

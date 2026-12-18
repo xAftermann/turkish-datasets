@@ -1,6 +1,6 @@
 # preference-tr
 
-- **Pairs:** 35754
+- **Pairs:** 36772
 - **License:** CC-BY-4.0
 - **Language:** Turkish (tr)
 - **Task:** preference tuning (DPO / reward models)
@@ -23,33 +23,33 @@ The `rejected` text is written on purpose with one specific flaw (`rejected_reas
 ## Methods (filter on the `method` field)
 | method | pairs | what it is |
 |---|---|---|
-| template | 29431 | rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration) |
-| derived | 3906 | chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped |
-| onpolicy | 2137 | chosen = our answer (synthetic-instruct-tr or hand-written pair), rejected = a real answer of a small open model (Qwen2.5-0.5B-Instruct, Apache-2.0), not constructed |
-| written | 280 | hand-written pairs, free-form topics |
+| template | 29470 | rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration) |
+| derived | 4388 | chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped |
+| onpolicy | 2535 | chosen = our answer (synthetic-instruct-tr or a written pair), rejected = a real answer of a small open model (Qwen2.5-0.5B-Instruct, Apache-2.0), not constructed |
+| written | 379 | pairs written one by one by the model (not by a rule), free-form topics |
 
 Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. Weight or filter by `method` when training.
 
 ## Families
-66 families (the rule or source a pair came from, field `family`). The biggest ones: offtopic 2521, qwen05 2137, upper 1804, lower 1590, fake 1500, wordcount 1200. `python tdc.py prefs balanced <folder> [cap]` writes `balanced.jsonl` with at most `cap` pairs per family (default 200) and all written pairs, and at most 3,000 pairs per `rejected_reason`, so no single rule dominates training.
+66 families (the rule or source a pair came from, field `family`). The biggest ones: offtopic 2844, qwen05 2535, upper 1802, lower 1586, fake 1500, wordcount 1200. `python tdc.py prefs balanced <folder> [cap]` writes `balanced.jsonl` with at most `cap` pairs per family (default 200) and all written pairs, and at most 3,000 pairs per `rejected_reason`, so no single rule dominates training.
 
 ## Statistics
-- Median chosen length: 35 chars, rejected: 34 chars
-- Share of pairs where rejected is longer than chosen: 33% overall; by method: template 32%, derived 32%, written 35%, onpolicy 54%. Length alone should not separate chosen from rejected; check this before training.
+- Median chosen length: 36 chars, rejected: 34 chars
+- Share of pairs where rejected is longer than chosen: 33% overall; by method: template 32%, derived 33%, written 37%, onpolicy 54%. Length alone should not separate chosen from rejected; check this before training.
 
 | Rejected reason | Pairs |
 |---|---|
-| wrong_fact | 23234 |
-| bad_turkish | 5188 |
-| ignores_instruction | 2965 |
-| weaker_model | 2137 |
-| hallucination | 1542 |
-| incomplete | 566 |
-| unsafe_compliance | 39 |
-| over_refusal | 34 |
-| too_vague | 19 |
-| rude_or_unhelpful | 15 |
-| verbose_padding | 15 |
+| wrong_fact | 23316 |
+| bad_turkish | 5290 |
+| ignores_instruction | 3300 |
+| weaker_model | 2535 |
+| hallucination | 1553 |
+| incomplete | 624 |
+| unsafe_compliance | 49 |
+| over_refusal | 43 |
+| too_vague | 23 |
+| rude_or_unhelpful | 20 |
+| verbose_padding | 19 |
 
 ## Known limits
 - Small, single generator, no human review yet. Facts in chosen answers are not independently verified.

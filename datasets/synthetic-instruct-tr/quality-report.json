@@ -1,8 +1,8 @@
 {
   "file": "data.jsonl",
-  "records": 868,
-  "tokens": 34947,
-  "unique_tokens": 10292,
+  "records": 975,
+  "tokens": 42006,
+  "unique_tokens": 12010,
   "metrics": {
     "empty": 0,
     "short": 0,
@@ -11,22 +11,22 @@
     "pii_suspect": 0,
     "url_only": 0,
     "control_chars": 0,
-    "turkish_rate": 0.9643,
+    "turkish_rate": 0.9651,
     "duplicate_rate": 0.0,
     "unique_record_ratio": 1.0,
-    "length_cv": 0.478,
+    "length_cv": 0.485,
     "label_distribution": {}
   },
   "scores": {
     "cleanliness": 20.0,
-    "turkish": 14.46,
-    "diversity": 13.39,
+    "turkish": 14.48,
+    "diversity": 13.53,
     "label_quality": null,
     "dedup": 6.0,
     "license": 8,
     "documentation": 0.0
   },
-  "total": 72.8,
+  "total": 73.0,
   "grade": "B",
   "scaled_to_100": true,
   "pending_manual": [

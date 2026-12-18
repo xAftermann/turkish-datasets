@@ -2,9 +2,10 @@
 """Real model mistakes as rejected answers. (xafterman · woldan · xaeonn · wno91x)
 
   ..\\.venv-train\\Scripts\\python.exe training\\genrejected.py          (needs a GPU or hours of CPU; writes rawmodel.jsonl and the fitted pairs)
+  ..\\.venv-train\\Scripts\\python.exe training\\genrejected.py --new    (after editing the data: refresh changed answers, drop removed prompts, generate only for new prompts)
   python training\\genrejected.py --fit                                  (only redo the length fitting from rawmodel.jsonl)
 
-For every prompt of synthetic-instruct-tr and every hand-written preference pair, a small open model
+For every prompt of synthetic-instruct-tr and every `written` preference pair, a small open model
 (Qwen2.5-0.5B-Instruct, Apache-2.0) answers twice with sampling. Our own answer is `chosen`, the model's answer is `rejected`.
 Writes datasets/preference-tr/submissions/onpolicy.jsonl (method onpolicy, reason weaker_model).
 Pairs are dropped when the model's answer is empty, very short, almost the same as ours, or contains personal data.
@@ -28,6 +29,7 @@ from pii import find_pii  # noqa: E402
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 OUT = os.path.join(ROOT, "datasets", "preference-tr", "submissions", "onpolicy.jsonl")
+GEN = "chosen: {}; rejected: Qwen2.5-0.5B-Instruct (Apache-2.0)"
 BS, NEW, SAMPLES = 24, 280, ((0.7, 40), (1.0, 80))
 
 
@@ -36,11 +38,11 @@ def sources():
     for l in open(os.path.join(ROOT, "datasets", "synthetic-instruct-tr", "data.jsonl"), encoding="utf-8"):
         x = json.loads(l)
         p = x["instruction"] + (("\n\n" + x["input"]) if x["input"] else "")
-        items.append((p, x["response"], x["category"], x.get("topic", "other")))
+        items.append((p, x["response"], x["category"], x.get("topic", "other"), x["generator"]))
     for l in open(os.path.join(ROOT, "datasets", "preference-tr", "data.jsonl"), encoding="utf-8"):
         x = json.loads(l)
         if x["method"] == "written":
-            items.append((x["prompt"], x["chosen"], x["category"], x.get("topic", "other")))
+            items.append((x["prompt"], x["chosen"], x["category"], x.get("topic", "other"), x["generator"]))
     seen, out = set(), []
     for it in items:
         k = (it[0], it[1])
@@ -74,7 +76,7 @@ def fit(rows):
                     written[norm(w["prompt"])] = norm(w["chosen"])
     for x in rows:
         if norm(x["prompt"]) in written and written[norm(x["prompt"])] != norm(x["chosen"]):
-            skipped += 1  # same prompt as a hand-written pair with another chosen answer
+            skipped += 1  # same prompt as a written pair with another chosen answer
             continue
         target = max(40, len(x["chosen"])) * r.uniform(0.6, 1.5)
         sents = re.split(r"(?<=[.!?])\s+|\n+", x["rejected"])
@@ -110,11 +112,25 @@ def main():
     if "--fit" in sys.argv:
         rows = [json.loads(l) for l in open(os.path.join(HERE, "rawmodel.jsonl"), encoding="utf-8")]
         return write(fit(rows))
+    items = sources()
+    kept = []
+    if "--new" in sys.argv:
+        now = {}
+        for it in items:
+            now.setdefault(it[0], []).append(it)
+        for l in open(os.path.join(HERE, "rawmodel.jsonl"), encoding="utf-8"):
+            x = json.loads(l)
+            if x["prompt"] in now:
+                it = next((i for i in now[x["prompt"]] if i[1] == x["chosen"]), now[x["prompt"]][0])
+                x.update(chosen=it[1], category=it[2], topic=it[3], generator=GEN.format(it[4]))
+                kept.append(x)
+        have = {x["prompt"] for x in kept}
+        items = [i for i in items if i[0] not in have]
+        print(len(kept), "answers kept", flush=True)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     print("device:", dev, flush=True)
     tok = AutoTokenizer.from_pretrained(MODEL, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, use_kernels=False).to(dev).eval()
-    items = sources()
     print(len(items), "prompts", flush=True)
     order = sorted(range(len(items)), key=lambda i: len(items[i][0]))
     outs = {}
@@ -134,7 +150,7 @@ def main():
     rows, drop = [], {"short": 0, "similar": 0, "pii": 0, "dup": 0}
     seen = set()
     for (si, i), rej in sorted(outs.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-        p, c, cat, topic = items[i]
+        p, c, cat, topic, gen = items[i]
         if len(rej) < 12:
             drop["short"] += 1
             continue
@@ -150,9 +166,10 @@ def main():
             continue
         seen.add(k)
         rows.append({"prompt": p, "chosen": c, "rejected": rej, "rejected_reason": "weaker_model", "category": cat, "topic": topic,
-                     "contributor": "neptune", "origin": "ai-generated", "generator": "chosen: claude-sonnet-5-5; rejected: Qwen2.5-0.5B-Instruct (Apache-2.0)",
+                     "contributor": "neptune", "origin": "ai-generated", "generator": GEN.format(gen),
                      "method": "onpolicy", "family": "qwen05"})
     print(drop)
+    rows = kept + rows
     with open(os.path.join(HERE, "rawmodel.jsonl"), "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

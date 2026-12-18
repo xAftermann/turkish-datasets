@@ -6,7 +6,7 @@
 
 Measures, before and after training, how often the model gives the chosen answer a higher
 log-probability than the rejected one (sum and per-token mean), on three test sets that were never trained on:
-test-written (hand-written, free-form), test-seen (rule families that are in training), test-unseen (rule families held out).
+test-written (written one by one, free-form), test-seen (rule families that are in training), test-unseen (rule families held out).
 Also prints the model's answers to a few free-form Turkish prompts before and after.
 Writes result.json next to this file. Default model Qwen/Qwen2.5-0.5B-Instruct (Apache-2.0).
 """

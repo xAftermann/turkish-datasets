@@ -8,8 +8,8 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 
 | # | Dataset | Task | Size | License | Score | Status |
 |---|---|---|---|---|---|---|
-| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 868 records | CC BY 4.0 (not yet lawyer-reviewed) | see dataset card (auto-generated) | draft, unreviewed |
-| 2 | [preference-tr](datasets/preference-tr/README.md) | Preference (DPO / reward) | 35,754 pairs (280 written, 2,137 real small-model errors, rest rule-based; 7,087-pair balanced mix) | CC BY 4.0 (not yet lawyer-reviewed) | no score yet | draft, model-generated, unreviewed |
+| 1 | [synthetic-instruct-tr](datasets/synthetic-instruct-tr/README.md) | SFT (instruction following) | 975 records | CC BY 4.0 (not yet lawyer-reviewed) | see dataset card (auto-generated) | draft, unreviewed |
+| 2 | [preference-tr](datasets/preference-tr/README.md) | Preference (DPO / reward) | 36,772 pairs (379 written, 2,535 real small-model errors, rest rule-based; 7,581-pair balanced mix) | CC BY 4.0 (not yet lawyer-reviewed) | no score yet | draft, model-generated, unreviewed |
 | 3 | [community-instruct-tr](datasets/community-instruct-tr/README.md) | SFT | 0 | CC BY 4.0 with rights assignment | n/a | collecting submissions via Discord ticket |
 | 4 | Turkish sentiment | Classification | n/a | n/a | n/a | planned |
 | 5 | Turkish NER | NER | n/a | n/a | n/a | planned |
