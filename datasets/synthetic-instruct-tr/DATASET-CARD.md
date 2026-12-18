@@ -5,7 +5,7 @@
 ## Overview
 - **Task:** instruction tuning (SFT) / QA
 - **Language:** Turkish (tr)
-- **Size:** 783 records, 190,791 characters, ~31,165 tokens
+- **Size:** 783 records, 191,256 characters, ~31,209 tokens
 - **Format:** JSONL
 - **License:** CC-BY-4.0
 - **Version:** 0.1.0
@@ -32,7 +32,7 @@
 | generator | string? | Model name for ai-generated records |
 
 ## Statistics
-- Instruction length (chars): median 50, max 167
+- Instruction length (chars): median 51, max 167
 - Response length (chars): median 171, max 905
 
 | Category | Records | Share |
@@ -59,7 +59,7 @@
 |---|---|---|
 | License / legal | 20 | 8 |
 | Cleanliness | 20 | 20.0 |
-| Turkish correctness | 15 | 14.44 |
+| Turkish correctness | 15 | 14.43 |
 | Diversity / coverage | 15 | 13.17 |
 | Label quality | 15 | n/a |
 | Dedup / contamination | 10 | 6.0 |

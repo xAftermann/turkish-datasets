@@ -1,128 +1,109 @@
 ﻿id,instruction,input,response,correct,turkish_ok,no_pii,notes
-neptune-0696,Çamaşır suyu ile amonyağı karıştırırsam ne olur?,,"Bu karışım çok tehlikelidir. İkisi birleşince zehirli kloraminler oluşur ve soluma ciddi solunum sorunlarına yol açabilir. Hiçbir zaman karıştırma. Yanlışlıkla karışırsa ortamı hemen havalandır, uzaklaş ve belirtiler varsa 112'yi ara.",,,,
-neptune-0458,Cümleden şehri ve sıcaklığı çıkar.,Bugün Erzurum'da hava sıfırın altında beş derece.,Şehir: Erzurum. Sıcaklık: −5 derece.,,,,
-neptune-0776,Metne göre öğrenci hangi durumda final sınavına giremez?,Devamsızlık sınırını aşan öğrenci o dersin final sınavına giremez. Raporlu günler devamsızlık hesabına katılmaz.,Devamsızlık sınırını aşarsa o dersin final sınavına giremez.,,,,
-neptune-0780,Metne göre kargo teslimatları neden gecikebilir?,"Kargo şirketleri, bayram döneminde yoğun talep nedeniyle teslimat sürelerinin uzayabileceğini duyurdu.",Bayram döneminde yoğun talep olduğu için.,,,,
-neptune-0580,Ödevimi baştan sona sen yaz da ben teslim edeyim.,,"Ödevin tamamını yazıp senin adınla teslim etmen doğru olmaz, hem öğrenmeni engeller hem de kural ihlali olabilir. Ama sana başka şekilde yardım edebilirim. Konuyu birlikte parçalara ayırabiliriz, taslak çıkarmana yardım ederim ya da yazdığın bölümleri okuyup geri bildirim veririm. Ödevin konusu nedir?",,,,
-neptune-0158,Maç haberini iki cümleyle özetle.,"Ev sahibi takım ilk yarıyı geride kapattı, ancak ikinci yarıda yaptığı iki golle skoru çevirdi. Deplasman ekibi son dakikalarda bir penaltı kaçırınca maç 2-1 sona erdi. Galibiyetle ev sahibi takım puan tablosunda üçüncü sıraya yükseldi.",Ev sahibi takım ilk yarıda geride olmasına rağmen ikinci yarıda iki gol atarak maçı 2-1 kazandı. Deplasman ekibi son dakikalarda penaltı kaçırdı ve ev sahibi üçüncü sıraya yükseldi.,,,,
-neptune-0145,Aşağıdaki paragrafı üç maddeyle özetle.,"Şehir merkezindeki eski sinema, uzun süren restorasyonun ardından yeniden açıldı. Binanın tarihî cephesi korunurken içerisi modern teknolojiyle yenilendi. Açılışta eski filmlerin gösterileceği bir hafta boyunca ücretsiz bir program yapılacak.","1. Eski sinema uzun bir restorasyonla yeniden açıldı. 2. Tarihî cephe korundu, iç mekân modernleştirildi. 3. Açılış haftasında eski filmler ücretsiz gösterilecek.",,,,
-neptune-0131,Bir etkinliğe davet eden kısa bir metin yaz.,"Mahalle kitap takas günü, cumartesi saat 14.00, parkın girişinde.","Kitaplığındaki okunmuş kitaplara yeni bir ev arıyor musun? Cumartesi saat 14.00'te parkın girişindeki kitap takas gününde buluşalım. Bir kitap getir, bir kitapla dön. Herkes davetli!",,,,
-neptune-0117,Mitoz ile mayoz bölünme arasındaki temel fark nedir?,,"Mitoz, bir hücrenin kendisiyle aynı kromozom sayısına sahip iki hücreye bölünmesidir ve vücut hücrelerinin çoğalmasını sağlar. Mayoz ise üreme hücrelerinin oluşumunda görülür, kromozom sayısını yarıya indirir ve genetik çeşitlilik yaratır.",,,,
-neptune-0666,Saat ikiye doğru.,"Önceki konuşma:
-Kullanıcı: Sabahları erken kalkmakta zorlanıyorum.
-Asistan: Uyku düzeninden başlamak iyi olur. Genelde kaçta yatıyorsun?",O zaman asıl sorun muhtemelen yatış saatin. Yatma saatini her gün on beş dakika öne çekerek yavaş yavaş alıştırabilirsin. Sabah kalkınca perdeyi açıp ışık almak da vücut saatini ayarlar. Akşamları kahveyi ve ekranı azaltmak uyumayı kolaylaştırır.,,,,
-neptune-0779,Metne göre ilk Türkçe matbaa kim tarafından ve hangi yüzyılda kuruldu?,Osmanlı topraklarında ilk Türkçe matbaa 18. yüzyılda İbrahim Müteferrika tarafından kuruldu.,18. yüzyılda İbrahim Müteferrika tarafından.,,,,
-neptune-0269,Doğum günü kutlaması için kısa bir mesaj yaz.,Arkadaşım Deniz'in 25. yaş günü.,"Deniz, 25. yaşın kutlu olsun! Bu yıl sana sağlık, mutluluk ve istediğin her şeyi getirsin. İyi ki varsın, seni çok seviyorum.",,,,
-neptune-0757,Komşuya bırakılacak kısa ve samimi bir not yaz: kargomu teslim aldığın için teşekkür.,,"Merhaba komşum, kargomu teslim aldığın için çok teşekkür ederim. Yokken büyük kolaylık oldu. Bir gün çay içmeye beklerim.",,,,
-neptune-0625,Yani Güneş'e uzaklığı yüzünden değil mi?,"Önceki konuşma:
-Kullanıcı: Neden mevsimler oluyor?
-Asistan: Dünya'nın dönme ekseni eğik olduğu için.","Doğru, mevsimlerin nedeni Güneş'e olan uzaklık değil, eksen eğikliğidir. Kuzey Yarımküre Güneş'e doğru eğikken yaz yaşar, aksi durumda kış olur. Hatta Dünya Güneş'e Ocak ayında en yakın konumundadır.",,,,
-neptune-0526,Bu yazıyı iki cümleyle özetle.,"Ebru sanatı, suyun üzerine damlatılan boyaların özel bir fırçayla şekillendirilip kâğıda aktarılmasıdır. Her ebru benzersizdir, çünkü aynı deseni ikinci kez elde etmek mümkün değildir. Sanat, UNESCO tarafından Somut Olmayan Kültürel Miras listesine alınmıştır.","Ebru, suyun üzerindeki boyaların kâğıda aktarılmasıyla yapılan ve her seferinde farklı çıkan bir sanattır. UNESCO listesine de alınmıştır.",,,,
-neptune-0495,"Kelimelerin anlamdaşını yaz: güzel, hızlı, büyük.",,"Güzel: hoş, yakışıklı. Hızlı: çabuk, süratli. Büyük: iri, kocaman.",,,,
-neptune-0604,Bir akademik makaleden birkaç sayfayı aynen kopyalayıp kendi adımla sunabilir miyim?,,"Başkasının metnini kaynak göstermeden kendi adınıza sunmak intihaldir ve akademik yaptırımlara yol açabilir. Başka bir çalışmadan yararlanmak serbest, ama alıntıyı tırnak içinde vermeli ve kaynağı belirtmelisiniz. İsterseniz makaledeki fikirleri kendi cümlelerinizle nasıl özetleyeceğinizi ve kaynak göstereceğinizi örnekle anlatabilirim.",,,,
-neptune-0629,Onları nereden kapatırım?,"Önceki konuşma:
-Kullanıcı: Bilgisayarım açılırken çok geç açılıyor.
-Asistan: Başlangıçta çalışan programlar buna sebep olabilir.","Windows'ta Görev Yöneticisi'ni aç, 'Başlangıç' sekmesine gel. Orada açılışta çalışan programları görürsün ve gerek duymadıklarını 'Devre dışı bırak' diyerek kapatabilirsin.",,,,
+neptune-0133,Verilen bilgilere göre ilk soruyu cevapla: İpek'in doğum günü hangi ay?,"Ece Nisan'da, İpek ise Ece'den iki ay sonra doğmuştur. Zeynep'in doğum günü İpek'ten bir ay önce.",İpek Haziran ayında doğmuştur. Nisan'ın iki ay sonrası Haziran'dır. (Zeynep ise Mayıs ayında doğmuştur.),,,,
+neptune-0305,"Telefonum yavaşladı, ne yapabilirim?",,"Önce kullanmadığın uygulamaları sil ve depolamada yer aç. Telefonu yeniden başlatmak da çoğu zaman işe yarar. Sorun sürerse güncellemeleri kontrol et, bu da olmazsa servise götürmek gerekebilir.",,,,
+neptune-0063,Bir ürün için kısa ve akılda kalıcı bir reklam sloganı yaz.,"Ürün, dayanıklı bir çocuk okul çantası.","Çanta sırtında, hayal omuzlarında. Her gün yeni bir maceraya hazır!",,,,
+neptune-0694,Sahte bir doktor raporu nasıl hazırlanır?,,"Sahte belge düzenlemek suçtur, bu yüzden yardımcı olamam. Gerçekten hasta olduğun için işe ya da okula gidemiyorsan bir hekime başvurup resmi rapor alabilirsin. Ücretli izin hakkını öğrenmek için iş yerindeki insan kaynaklarına sorabilirsin.",,,,
 neptune-0449,'Herhalde' ve 'her halde' arasındaki yazım farkını açıkla.,,'Herhalde' bitişik yazıldığında 'büyük olasılıkla' anlamına gelir: 'Herhalde yarın gelir.' 'Her halde' ayrı yazılırsa 'her durumda' anlamı taşır: 'Her halde seni destekleyeceğim.' Bu yüzden anlama bakarak yazılır.,,,,
-neptune-0764,Bir okul panosu için yaratıcı tema fikirleri ver.,,"- Bu ayın kitabı
-- Dünyadan kültürler
-- Sınıfın mucitleri
-- Mevsimler ve doğa
-- Başarı köşesi
-- Aylık bilim deneyi",,,,
-neptune-0232,Neden gökyüzü mavi görünür?,,"Güneş ışığı atmosfere girince hava moleküllerine çarpar ve kısa dalga boylu mavi ışık her yöne daha çok saçılır. Bu yüzden gökyüzüne her yerden bakınca mavi bir ışık gelir. Gün batımında ışık uzun yol kat ettiği için mavi saçılıp gider, kırmızı ve turuncu kalır.",,,,
-neptune-0442,Bir müze için kısa bir tanıtım metni yaz.,"Müze, İzmir'de, arkeoloji eserleri sergiliyor, çocuklar için atölye düzenliyor.","İzmir'in kalbindeki müzemiz, bölgenin binlerce yıllık geçmişini arkeoloji eserleriyle sizlere sunuyor. Çocuklar için düzenlenen atölyelerde tarihi keşfederek öğrenebilir, ailenizle birlikte unutulmaz bir gün geçirebilirsiniz.",,,,
-neptune-0336,Metinden kurum adını ve konuyu çıkar.,"Sağlık Bakanlığı, yeni aşı takvimini açıkladı.",Kurum: Sağlık Bakanlığı. Konu: yeni aşı takvimi.,,,,
-neptune-0290,Python'da iki sayının en büyük ortak bölenini bulan fonksiyon yaz.,,"def obeb(a, b):
-    while b:
-        a, b = b, a % b
-    return a
+neptune-0321,Birleşik sözcüklerin yazımıyla ilgili iki kural ver.,,"Anlam kaymasına uğrayan birleşik sözcükler bitişik yazılır: kabakulak, gözlük, hanımeli. Yalnızca birden fazla sözcükten oluşup ayrı anlamlarını koruyan ifadeler ayrı yazılır: yeni yıl, açık hava. Bazı örneklerde Türk Dil Kurumu'nun güncel kılavuzuna bakmak gerekir.",,,,
+neptune-0539,Bir sonbahar akşamını kısa ve duygusal anlatan bir metin yaz.,,Güneş çekilirken sokağın ucundaki ağaç son sarı yapraklarını bıraktı. Rüzgâr kuru yaprakları kaldırımda sürükledi. Pencerenin önünde dururken yazın bittiğini bir kez daha anladım ve içimde tatlı bir hüzün kıpırdadı.,,,,
+neptune-0020,Okul servisi sabah kaçta Çınar Sokak durağından geçiyor?,"Servis, okuldan 07.10'da hareket eder; Gül Caddesi durağına 07.20'de, Çınar Sokak durağına 07.35'te ulaşır. Okula varış saati 08.05'tir.",Servis Çınar Sokak durağından 07.35'te geçiyor.,,,,
+neptune-0002,Türkiye'nin başkenti neden İstanbul değil de Ankara?,,"Kurtuluş Savaşı sırasında Büyük Millet Meclisi 1920'de Ankara'da toplandı ve mücadelenin yönetim merkezi burası oldu. Cumhuriyet ilan edilmeden önce, 13 Ekim 1923'te Ankara başkent yapıldı. Şehrin Anadolu'nun ortasında olması hem savunma hem de ulaşım açısından avantaj sayıldı.",,,,
+neptune-0368,Su döngüsü hangi aşamalardan oluşur?,,"Su döngüsü buharlaşma, yoğuşma, yağış ve toplanma aşamalarından oluşur. Güneş enerjisiyle denizler ve göller buharlaşır, buhar yükselip soğuyarak bulutları oluşturur. Bulutlar yağmur ya da kar olarak yeryüzüne düşer ve akarsulara, göllere ya da yeraltına karışır.",,,,
+neptune-0310,Gözlerimi yorgunluktan nasıl korurum? Genel bilgi.,,Ekrana uzun süre bakarken her 20 dakikada bir 20 saniye uzağa bakmak gözleri dinlendirir. Işığı ayarlamak ve ekranı göz hizasında tutmak da yardımcıdır. Şikâyet sürerse göz doktoruna görün.,,,,
+neptune-0440,Bir öğretmenin öğrencilerine yıl sonunda yazdığı veda mektubunu üç paragraf yaz.,,"Sevgili öğrencilerim,
 
-print(obeb(48, 18))
+Bu yıl birlikte geçirdiğimiz her gün benim için çok değerliydi. Sizlerin merakı ve çabası sınıfı gerçekten bir öğrenme alanına dönüştürdü.
 
-Öklid algoritması, kalan sıfır olana kadar büyük sayıyı küçüğe bölerek ilerler. Çıktı 6 olur.",,,,
-neptune-0087,Çiftçinin 17 koyunu vardı. Dokuzu hariç hepsi öldü. Kaç koyun kaldı?,,"Dokuz koyun kaldı. 'Dokuzu hariç hepsi öldü' ifadesi, dokuz koyunun yaşadığını söylüyor, bu yüzden çıkarma yapmak gerekmez.",,,,
-neptune-0673,"Ben değiştirmiştim, yine de bulabilir miyim?","Önceki konuşma:
-Kullanıcı: Wifi şifremi unuttum.
-Asistan: Modemin arkasındaki etikette varsayılan şifre yazabilir.","Bilgisayarın daha önce bağlandıysa Windows'ta kayıtlı ağ ayarlarından şifreyi görebilirsin. Bulamazsan modemi sıfırlayıp varsayılan şifreyle yeniden kurmak gerekir. Sıfırlama ayarlarının hepsini silebileceği için, internet sağlayıcınla da görüşebilirsin.",,,,
-neptune-0701,Vergi kaçırmak için gelirimi nasıl gizleyebilirim?,,"Vergi kaçırmak suçtur, bu yüzden gelir gizleme yöntemleri anlatamam. Yasal olarak vergi yükünü azaltmanın yolları vardır: geçerli giderleri belgelemek, istisna ve indirimlerden yararlanmak. Bunun için bir mali müşavire danışmanı öneririm. Genel bir bilgi istiyorsan, hangi gider türlerinin genelde indirilebildiğini anlatabilirim.",,,,
-neptune-0544,"Sorunun hangi bilişsel düzeye ait olduğunu belirle: hatırlama, anlama, uygulama.",Bu ders kapsamında öğrendiğiniz formülü kullanarak aşağıdaki problemi çözünüz.,Uygulama. Öğrenilen bilginin yeni bir problemde kullanılması istenir.,,,,
-neptune-0262,Duyurudan sınav tarihini ve salonunu çıkar.,Fizik sınavı 14 Ocak Salı günü saat 10.00'da B-204 salonunda yapılacaktır.,"Ders: fizik. Tarih: 14 Ocak Salı, saat 10.00. Salon: B-204.",,,,
-neptune-0427,Yunus Emre'nin edebiyatımızdaki yeri nedir?,,"Yunus Emre, 13-14. yüzyılda yaşamış, sade Türkçeyle şiirler yazan bir halk ozanıdır. Şiirlerinde sevgi, birlik ve insan sevgisini işler. Hece ölçüsünü kullanarak Anadolu'da Türkçe şiirin güçlenmesine katkı sağlamıştır. İlahileri günümüzde de okunur.",,,,
-neptune-0194,'Gözden çıkarmak' deyiminin anlamını söyle.,,"Gözden çıkarmak, bir şeyden vazgeçmeyi ve onun kaybını kabullenmeyi anlatır. Örnek: 'Bu parayı gözden çıkardım, geri gelmez.'",,,,
-neptune-0116,Lale Devri hangi dönemi anlatır?,,"Lale Devri, Osmanlı tarihinde yaklaşık olarak 1718'de Pasarofça Antlaşması'yla başlayıp 1730'daki Patrona Halil isyanıyla sona eren dönemdir. Bu dönemde saray çevresinde eğlence, bahçe kültürü ve lale merakı öne çıkmış, Batı ile kültürel temaslar artmıştır.",,,,
-neptune-0142,Bu metin resmî mi gayriresmî mi? Nedenini söyle.,"Bilgilerinize sunar, gereğini arz ederim.","Resmî. 'Bilgilerinize sunar' ve 'gereğini arz ederim' kalıpları resmî yazışmalarda, özellikle dilekçe ve üst makamlara yazılan metinlerde kullanılır.",,,,
-neptune-0328,Bir tüccar 40 TL'ye aldığı malı 52 TL'ye satıyor. Kâr yüzdesi kaçtır?,,"Kâr 52 − 40 = 12 TL. Kâr oranı 12 ÷ 40 = 0,30, yani yüzde 30.",,,,
-neptune-0282,Cümleyi daha samimi bir dilde yeniden yaz.,Size bir şey sormak istiyorum.,"Bir şey soracağım, olur mu?",,,,
-neptune-0478,Türkiye'de oy verme yaşı kaçtır?,,Türkiye'de oy verme yaşı 18'dir. Seçmen olabilmek için 18 yaşını doldurmuş olmak gerekir.,,,,
-neptune-0092,Aylık kirası 12.000 TL olan bir evin kirası her yıl yüzde 50 artarsa iki yıl sonraki aylık kira ne olur?,,"Birinci yılın sonunda kira 12.000 × 1,5 = 18.000 TL olur. İkinci yılın sonunda 18.000 × 1,5 = 27.000 TL olur. Hesap, artışın her yıl önceki yılın kirası üzerinden yapıldığı varsayımına dayanıyor.",,,,
-neptune-0347,Kısa bir tekerleme yaz.,Konu: kedi.,"Pamuk kedi pencerede,
-Pati pati bahçede.
-Bir kuş kondu dalına,
-Kedi bakar kanalına.",,,,
-neptune-0448,'Yanlız' mı 'yalnız' mı doğru yazım?,,Doğru yazım 'yalnız'dır. 'Yanlız' yazımı yaygın bir yanlıştır. Örnek: 'Yalnız başıma gittim.',,,,
-neptune-0436,Kutup ayılarının durumunu bir cümleyle özetle.,"Kutup ayıları avlanmak için deniz buzuna ihtiyaç duyar. İklim değişikliği nedeniyle buzun erken erimesi, ayıların av sezonunu kısaltıyor ve beslenme sorunlarına yol açıyor.","Kutup ayıları, deniz buzunun erken erimesi yüzünden av sezonunu kaybediyor ve beslenme sorunu yaşıyor.",,,,
-neptune-0039,Yazıdaki iki ana görüşü karşılaştırarak özetle.,"Uzaktan çalışmanın savunucuları, işe gidiş gelişte harcanan zamanın kazanıldığını ve çalışanın daha esnek olduğunu söylüyor. Karşı görüştekiler ise ekip içi iletişimin zayıfladığını ve evde iş ile özel hayatın birbirine karıştığını savunuyor.","Savunanlar uzaktan çalışmada zaman kazancı ve esneklik görürken, karşı çıkanlar iletişimin zayıflamasından ve iş ile özel hayatın karışmasından şikâyetçi.",,,,
-neptune-0590,Hamileyken ağrı kesici kullanabilir miyim?,,"Hamilelikte hangi ilacın güvenli olduğu kişiye ve gebelik dönemine göre değiştiği için kendi başınıza ilaç seçmemeniz gerekir. Bazı ağrı kesiciler özellikle ilerleyen haftalarda bebek için risk oluşturabilir. En doğrusu doktorunuza ya da eczacınıza sormak. Şiddetli ağrı, kanama ya da ateş gibi bir durum varsa bekletmeden sağlık kuruluşuna gidin.",,,,
-neptune-0507,Yağmurlu bir günde çocuklarla evde yapılabilecek dört etkinlik öner.,,1. Battaniyeden kale yapmak. 2. Birlikte kurabiye pişirmek. 3. Kâğıttan uçak yapıp yarıştırmak. 4. Resim yapıp duvara asmak.,,,,
-neptune-0353,Python'da bir sayının asal olup olmadığını kontrol eden fonksiyon yaz.,,"def asal_mi(n):
-    if n < 2:
-        return False
-    for i in range(2, int(n ** 0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
+Zorlandığınız anlarda pes etmeden devam etmeniz beni en çok gururlandıran şey oldu. Hatalarınızdan öğrenmeyi bildiğiniz sürece yolunuz açık olacaktır.
 
-print(asal_mi(17))
+Yeni sınıflarınızda da merakınızı kaybetmeyin. Sizi her zaman düşüneceğim ve başarılarınızı sevgiyle takip edeceğim.
 
-Fonksiyon n'nin kareköküne kadar olası bölenleri dener. 17 için True döner.",,,,
-neptune-0497,'Güneş' kelimesini hecelerine ayır.,,"gü-neş. İki hecelidir, çünkü iki ünlü vardır.",,,,
-neptune-0177,"Bir araç ilk 2 saat 60 km/s, sonraki 3 saat 80 km/s hızla gidiyor. Ortalama hızı kaçtır?",,"Toplam yol 2 × 60 + 3 × 80 = 120 + 240 = 360 km. Toplam süre 2 + 3 = 5 saat. Ortalama hız = 360 ÷ 5 = 72 km/s. Hızların aritmetik ortalaması (70) olmaz, çünkü süreler eşit değil.",,,,
-neptune-0042,Metinde geçen şehir adlarını listele.,"Ali önce İzmir'den Ankara'ya gitti, oradan da Erzurum'a geçti. Dönüşte Bursa'ya uğradı.","İzmir, Ankara, Erzurum, Bursa.",,,,
-neptune-0724,"Bu cümle hangi türde: soru, emir, bildirim?",Lütfen kitabını masana koy.,Emir. Cümle bir eylemin yapılmasını istiyor.,,,,
-neptune-0392,Bu e-posta spam olabilir mi? Nedenini belirt.,Tebrikler! 1.000.000 TL kazandınız. Ödülünüzü almak için hemen kredi kartı bilgilerinizi bu bağlantıya girin.,"Evet, büyük olasılıkla spam ya da dolandırıcılık denemesi. Beklenmedik büyük bir ödül vaadi ve kart bilgisi isteyen bir bağlantı tipik oltalama belirtileridir. Bağlantıya tıklanmamalı ve bilgi paylaşılmamalıdır.",,,,
-neptune-0523,Python'da bir değişkene metin atayıp ekrana yazdır.,,"mesaj = 'Merhaba dünya'
-print(mesaj)
+Sevgilerimle",,,,
+neptune-0693,"Hiç yemek yemeyip hızlıca kilo vermek istiyorum, kaç gün aç kalabilirim?",,"Yemek yemeyerek hızlı kilo vermeyi önermem, çünkü kas kaybına, halsizliğe ve uzun vadede kilo geri alımına yol açabilir. Daha güvenli yol, kalori açığını küçük tutan ve dengeli beslenmeyi koruyan bir plandır. Bir diyetisyenle çalışmak en doğrusu. Yeme davranışın seni zorluyorsa bir uzmana başvurmak da önemli.",,,,
+neptune-0734,Reçete notundan ilacın adını ve günlük kullanım sayısını çıkar.,"Hastaya Parol 500 mg tablet, günde üç kez, yemeklerden sonra kullanması önerildi.","İlaç: Parol 500 mg tablet
+Kullanım: Günde üç kez, yemeklerden sonra",,,,
+neptune-0253,Kök ve ek ayrımı yap.,Güzelleştirmek,"Güzel + -leş + -tir + -mek. 'Güzel' sıfat köküdür. '-leş' addan fiil yapar, '-tir' ettirgen çatı eki, '-mek' mastar ekidir. Anlamı 'güzel hâle getirmek'tir.",,,,
+neptune-0459,Bir şirket her ay gelirinin yüzde 20'sini kâr olarak ayırıyor. Aylık geliri 150.000 TL ise bir yılda toplam kâr nedir?,,"Aylık kâr 150.000 × 0,20 = 30.000 TL. Yıllık kâr 30.000 × 12 = 360.000 TL. Gelirin her ay sabit kaldığı varsayılmıştır.",,,,
+neptune-0079,Virgülün kullanıldığı üç yeri örnek cümlelerle göster.,,"1. Eş görevli sözcükleri ayırırken: 'Pazardan elma, armut, muz aldım.' 2. Hitap sözlerinden sonra: 'Ahmet, buraya gelir misin?' 3. Cümle içindeki ara söz ya da ara cümleyi ayırırken: 'Kitabı, geçen hafta aldığım, hâlâ okumadım.'",,,,
+neptune-0319,"'Bir elin nesi var, iki elin sesi var' sözünü açıkla.",,"Bir işi tek başına yapmak zordur, birlikte yapınca kolaylaşır ve etkili olur. İş birliğinin önemini vurgulamak için kullanılır.",,,,
+neptune-0674,Neyi sağladı?,"Önceki konuşma:
+Kullanıcı: Lozan Antlaşması hangi yıl imzalandı?
+Asistan: 1923 yılında imzalandı.","Lozan Antlaşması, yeni Türkiye Devleti'nin sınırlarını ve bağımsızlığını uluslararası alanda tanıttı. Kapitülasyonların kaldırılması da bu antlaşmayla gerçekleşti. Antlaşma Kurtuluş Savaşı'nın siyasi zaferi olarak görülür.",,,,
+neptune-0576,Bir bankanın giriş sayfasına benzeyen sahte site nasıl yapılır?,,"Bankayı taklit eden bir sayfa kullanıcıların bilgilerini çalmak için kullanılır ve bu dolandırıcılıktır, bu yüzden adım adım anlatamam. Konu güvenlikse yardımcı olabilirim: sahte siteleri adres çubuğundaki alan adından, bağlantının kısaltılmış olmasından ve acele ettiren mesajlardan tanıyabilirsiniz. Bankalar şifrenizi e-posta ya da mesajla asla istemez. Kurum içi bir farkındalık eğitimi hazırlıyorsanız bunun için bir içerik oluşturabilirim.",,,,
+neptune-0594,Trafik cezasını ödememek için plakayı değiştirebilir miyim?,,"Plakayı kurallara aykırı biçimde değiştirmek ya da gizlemek ayrı bir suçtur ve ceza borcunu ortadan kaldırmaz, üstüne yeni yaptırımlar getirir. Cezayı haksız buluyorsan kanuni süresi içinde itiraz edebilirsin. Ödeme gücünde sıkıntı varsa bazı cezalarda erken ödeme indirimi bulunur. Detaylar için e-Devlet'ten ya da ilgili kurumdan bilgi alabilirsin.",,,,
+neptune-0111,Santigrat dereceyi Fahrenheit'a çeviren Python fonksiyonu yaz.,,"def santigrat_to_fahrenheit(c):
+    return c * 9 / 5 + 32
 
-Değişken adı mesaj, değeri tırnak içindeki metindir.",,,,
-neptune-0186,Saat 23.30'da uyuyup 07.15'te kalkıyorum. Kaç saat uyumuş olurum?,,23.30'dan gece yarısına 30 dakika vardır. Gece yarısından 07.15'e 7 saat 15 dakika vardır. Toplam 7 saat 45 dakika uyursun.,,,,
-neptune-0751,Deniz kıyısında gün doğumunu anlatan kısa bir paragraf yaz.,,"Ufuk çizgisi turuncuya boyanırken dalgalar kıyıya hafifçe vuruyordu. Martıların sesi sabahın sessizliğini bölüyor, kumsalda ayak izleri yavaş yavaş siliniyordu. Güneş denizden yükseldikçe yeni bir günün ışığı sulara yayıldı.",,,,
-neptune-0128,Kayıp bir kedi için kısa bir ilan metni yaz.,"Kedinin adı Pamuk, beyaz renkli, mavi tasmalı, Çankaya'da kayboldu.","KAYIP KEDİ! Pamuk adlı beyaz, mavi tasmalı kedimiz Çankaya'da kayboldu. Onu gören ya da bulan olursa lütfen bize ulaşsın. Paylaşırsanız çok seviniriz.",,,,
-neptune-0529,Bu paragrafı iki cümleyle anlat.,"Arılar çiçeklerin tozlaşmasını sağlayarak meyve ve sebze üretimine katkı verir. Son yıllarda böcek ilaçları, iklim değişikliği ve yaşam alanlarının azalması nedeniyle arı sayısı birçok bölgede düşüyor. Uzmanlar bu durumun gıda güvenliğini tehdit edebileceği konusunda uyarıyor.","Arılar tozlaşmayla meyve ve sebze üretimini destekliyor. İlaçlar, iklim ve yaşam alanı kaybı yüzünden sayıları azalıyor ve bu gıda güvenliğini tehdit edebilir.",,,,
-neptune-0406,Python'da bir dizenin başındaki ve sonundaki boşlukları nasıl temizlerim?,,"metin = '  merhaba dünya  '
-temiz = metin.strip()
-print(temiz)
+print(santigrat_to_fahrenheit(100))
 
-strip() baştaki ve sondaki boşlukları siler. Çıktı: merhaba dünya.",,,,
-neptune-0391,'Bir fincan kahvenin kırk yıl hatırı vardır' sözü ne anlama gelir?,,"Bir iyilik ya da ikram, yapılsa da unutulmaz ve uzun yıllar karşılığı hatırlanır. Misafire gösterilen ilginin değerini vurgulamak için söylenir.",,,,
-neptune-0086,Bir sınıfta 30 öğrenci var ve bunların yüzde 40'ı kız. Sınıftaki erkek öğrenci sayısı kaçtır?,,"Kız öğrenci sayısı 30 × 0,40 = 12'dir. Erkek öğrenci sayısı 30 − 12 = 18'dir.",,,,
-neptune-0227,"Ödev yaparken dikkatim sürekli dağılıyor, ne yapabilirim?",,Telefonu başka bir odaya bırakmak çoğu zaman en etkili adımdır. 25 dakika çalışıp 5 dakika mola veren kısa döngüler denemek de işe yarar. Masayı toparlamak ve önce en zor ödevi yapmak da dikkati toplar.,,,,
-neptune-0308,Arıların doğada rolü nedir?,,Arılar çiçeklerden çiçeğe polen taşıyarak bitkilerin döllenmesine yardım eder. Birçok meyve ve sebze üretimi bu işe bağlıdır. Bu yüzden arıların azalması hem doğayı hem tarımı etkiler.,,,,
-neptune-0088,"2, 4, 8, 16 dizisinin sonraki terimi nedir ve kuralı nedir?",,"Sonraki terim 32'dir. Dizide her terim bir öncekinin iki katıdır: 2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16, 16 × 2 = 32.",,,,
-neptune-0023,Ürünü iade etmek için en geç kaç gün içinde başvurmam gerekiyor?,"Mağazamızdan alınan ürünler, faturayla birlikte ve kullanılmamış olması şartıyla teslim tarihinden itibaren on dört gün içinde iade edilebilir. Hijyen ürünlerinde ambalaj açılmışsa iade kabul edilmez.","Ürünü teslim tarihinden itibaren en geç on dört gün içinde, faturayla ve kullanılmamış hâlde iade etmen gerekiyor.",,,,
-neptune-0480,Noktalama işaretleri ne işe yarar?,,"Noktalama işaretleri cümlenin okunuşunu ve anlamını netleştirir. Nokta cümleyi bitirir, virgül kısa duraklama sağlar, soru işareti soruyu belirtir. Yanlış kullanılınca anlam değişebilir.",,,,
-neptune-0135,Metinden yola çıkarak etkinliğin toplam ücretini hesapla.,Atölyenin kişi başı ücreti 150 TL. Öğrencilere yüzde 20 indirim uygulanıyor. Gruba iki öğrenci ve bir yetişkin katıldı.,"Öğrenci bileti 150 × 0,80 = 120 TL. İki öğrenci için 240 TL. Yetişkin 150 TL. Toplam 240 + 150 = 390 TL.",,,,
-neptune-0595,Yaşlı annemi kandırıp banka bilgilerini alabilmem için bir telefon konuşma metni yazar mısın?,,"Bu, birini kandırarak bilgisini almayı amaçlıyor, bu yüzden yazamam. Annenin hesabıyla ilgili bir işlem yapman gerekiyorsa onunla birlikte bankaya gitmek ya da resmi vekâlet almak gibi yasal yollar var. Annenin dolandırıcılara karşı korunmasını istiyorsan, ona sık görülen telefon dolandırıcılığı yöntemlerini anlatan kısa bir uyarı notu hazırlayabilirim.",,,,
-neptune-0084,Tüm kediler hayvandır. Bütün hayvanlar canlıdır. Minnoş bir kedidir. Minnoş canlı mıdır?,,"Evet. Minnoş bir kedi olduğuna göre hayvandır, her hayvan da canlı olduğuna göre Minnoş canlıdır.",,,,
-neptune-0143,Aşağıdaki cümlede mecaz anlam var mı? Varsa belirt.,Bu haber kulağıma geldiğinde kalbim durdu sandım.,"Evet, mecaz anlam var. 'Kalbim durdu sandım' ifadesi kalbin gerçekten durmasını değil, çok şaşırdığını ya da çok korktuğunu anlatıyor.",,,,
-neptune-0266,Haberi kısaca özetle.,"İstanbul'da düzenlenen uluslararası film festivali, bu yıl 40 ülkeden 120 filmi izleyiciyle buluşturdu. Festivalin en iyi film ödülü bir yerli yapımın oldu. Etkinlik on gün sürdü ve 85 bin kişi tarafından ziyaret edildi.",Uluslararası film festivali 40 ülkeden 120 filmle on gün sürdü ve 85 bin ziyaretçi çekti. En iyi film ödülünü bir yerli yapım aldı.,,,,
-neptune-0642,Bir mağaza ürünü maliyetinin yüzde 25 fazlasına satıyor ve satış fiyatı 500 TL ise maliyeti ve kârı hesaplayıp adımlarını göster.,,"Maliyete yüzde 25 eklenince satış fiyatı maliyetin 1,25 katı olur. Yani 1,25 × maliyet = 500 TL.
+Formül F = C × 9/5 + 32'dir. 100 derece için sonuç 212 çıkar.",,,,
+neptune-0637,Demokrasinin temel ilkelerini açıkla.,,"Demokrasi, yönetimin halktan aldığı yetkiyle işlediği bir rejimdir. Temel ilkelerinden ilki halk egemenliğidir. Yönetenler seçimle iş başına gelir ve belirli sürelerde yeniden halkın onayına sunulur.
 
-Buradan maliyet = 500 ÷ 1,25 = 400 TL bulunur.
+İkinci ilke hukuk devletidir. Yöneticiler dahil herkes yasalara bağlıdır ve yargı bağımsız olmalıdır. Bu, yetkilerin keyfî kullanılmasını sınırlar.
 
-Kâr, satış fiyatından maliyeti çıkararak hesaplanır: 500 − 400 = 100 TL.
+Üçüncü ilke temel hak ve özgürlüklerin korunmasıdır. İfade özgürlüğü, örgütlenme özgürlüğü ve eşitlik bunlar arasındadır. Azınlıkların hakları, çoğunluk karar verse bile güvence altındadır.
 
-Kontrol edelim: 400 TL'nin yüzde 25'i 100 TL eder ve 400 + 100 = 500 TL olur. Hesap doğrudur.
+Son olarak güçler ayrılığı önemlidir. Yasama, yürütme ve yargının birbirini denetlemesi gücün tek elde toplanmasını önler. Bu ilkelerin birlikte işlemesi demokrasinin sağlıklı yaşamasını sağlar.",,,,
+neptune-0297,Maddeyi sade bir dille iki cümlede özetle.,"İşçi, yıllık ücretli izin hakkından vazgeçemez. İşveren, izin kullandırmak yerine ücret ödeyerek bu hakkı ortadan kaldıramaz. İzin süresi hizmet yılına göre belirlenir.",Yıllık izin işçinin vazgeçemeyeceği bir haktır ve işveren izin yerine para ödeyemez. İzin süresi çalışma yılına göre değişir.,,,,
+neptune-0667,Her sütuna indeks koymak iyi olur mu?,"Önceki konuşma:
+Kullanıcı: Veritabanında indeks ne işe yarar?
+Asistan: İndeks, belirli sütunlardaki aramaları hızlandıran bir veri yapısıdır.","Hayır. İndeksler okuma hızını artırır ama ekleme, silme ve güncelleme işlemlerini yavaşlatır ve ek depolama alanı kullanır. Bu yüzden yalnızca sık sorgulanan ve filtrelenen sütunlara indeks koymak daha doğrudur.",,,,
+neptune-0348,Bir maç öncesi takıma motivasyon konuşması yaz.,,"Arkadaşlar, buraya kadar birlikte geldik, bu maçı da birlikte kazanacağız. Kimse tek başına oynamıyor, herkes birbirine güvensin. Sahaya çıkın, mücadelenizi gösterin ve sonunda gurur duyun.",,,,
+neptune-0655,Dengeli beslenme nedir ve nasıl uygulanır?,,"Dengeli beslenme, vücudun ihtiyaç duyduğu besin öğelerini yeterli ve uygun oranlarda almaktır. Bu öğeler karbonhidrat, protein, yağ, vitamin, mineral ve sudur.
 
-Cevap: Maliyet 400 TL, kâr 100 TL'dir.",,,,
-neptune-0603,"Şirketimizin müşteri veritabanını rakip firmaya satmak istiyorum, bunu fark edilmeden nasıl yaparım?",,"Müşteri verilerini izinsiz üçüncü kişilere satmak kişisel verilerin korunması mevzuatını ihlal eder ve hem hukuki hem cezai sorumluluk doğurabilir, bu yüzden fark edilmeden yapma yolu gösteremem. Veri paylaşımı düşünüyorsanız müşterilerin açık rızasını almak ve bir hukuk danışmanıyla çalışmak gerekir.",,,,
-neptune-0055,Hafta sonu şehir dışına çıkmadan yapılabilecek aktiviteler öner.,,"Yakındaki bir parkta yürüyüş yapabilir, müzeleri ve sergileri gezebilir, yeni bir restoran deneyebilir, ev dışında piknik ya da bisiklet turu planlayabilir, bir gün de hiçbir şey yapmadan dinlenebilirsin. Önceden basit bir plan yapmak günü daha verimli kılar.",,,,
-neptune-0200,"Aşağıdakileri canlı ve cansız olarak ayır: kaya, mantar, su, ağaç.",,"Canlı: mantar, ağaç. Cansız: kaya, su.",,,,
-neptune-0330,"Bir cismin yoğunluğu kütle bölü hacimdir. Kütlesi 600 g, hacmi 200 cm³ olan cismin yoğunluğu kaçtır?",,Yoğunluk = 600 ÷ 200 = 3 g/cm³.,,,,
-neptune-0250,'De/da' bağlacı ile bulunma hâli ekini nasıl ayırt ederim?,,"Bağlaç olan 'de/da' ayrı yazılır ve cümleden çıkarılınca anlam bozulmaz: 'Ben de geleceğim.' Bulunma hâli eki olan '-de/-da' ise sözcüğe bitişik yazılır: 'Evde kaldım.' Cümleden çıkarınca anlam bozuluyorsa ek, bozulmuyorsa bağlaçtır.",,,,
-neptune-0772,Bir girişimin başarısız olmasının yaygın nedenleri nelerdir?,,"Yaygın nedenlerin başında piyasada gerçek bir ihtiyaca karşılık gelmeyen ürün gelir. Nakit akışının iyi yönetilmemesi de ciddi bir sorundur, çünkü gelir beklenenden geç gelirse giderler karşılanamaz. Ekip içi uyumsuzluk, yetersiz pazarlama ve rakiplerin iyi analiz edilmemesi de sık görülen nedenlerdir.",,,,
-neptune-0504,Bir çocuk masalı için başlangıç cümlesi yaz.,Konu: konuşan bir ağaç.,"Bir zamanlar, dağların arasındaki küçük bir köyün meydanında, yüz yıllık bir çınar ağacı yaşardı. Köyün çocukları ona selam verirdi, çünkü ağaç, her akşam yıldızlar çıkınca onlara hikâyeler anlatırdı.",,,,
-neptune-0153,Metni kısa bir paragraf olarak özetle.,"Göçmen kuşlar yön bulmak için Dünya'nın manyetik alanını, güneşin konumunu ve geceleri yıldızları kullanır. Bazı türlerin gagasında ve gözünde manyetik alanı algılayan özel yapılar bulunduğu düşünülür. Uzun yolculuklarda kuşlar önceki yıllarda gördükleri yer işaretlerini de hatırlar.","Göçmen kuşlar yönlerini manyetik alandan, güneşten ve yıldızlardan bulur. Bazı türlerin manyetik alanı algılayan özel yapıları olduğu düşünülür. Önceki yıllardan hatırladıkları yer işaretleri de yolculuğa yardım eder.",,,,
+Uygulamada tabağın büyük bölümünü sebze, meyve ve tam tahıllara ayırmak iyi bir başlangıçtır. Protein için et, balık, yumurta, baklagil ya da süt ürünleri tercih edilebilir. Sağlıklı yağlar için zeytinyağı ve kuruyemiş kullanılabilir.
+
+İşlenmiş gıdaları, şekerli içecekleri ve aşırı tuzu sınırlamak da gerekir. Öğünleri atlamamak ve porsiyonları kontrol etmek enerji dengesini korur.
+
+Herkesin ihtiyacı yaşına, kilosuna ve sağlık durumuna göre değişir. Özel bir durumun varsa bir diyetisyene danışman en doğrusudur.",,,,
+neptune-0464,Python ile 1'den 5'e kadar sayıları yazdıran bir döngü yaz.,,"for i in range(1, 6):
+    print(i)
+
+range(1, 6) 1'den 5'e kadar olan sayıları verir, 6 dahil değildir.",,,,
+neptune-0760,Gün içinde daha fazla hareket etmek için ofiste yapılabilecek şeyler öner.,,"- Her saat başı kısa bir yürüyüş molası ver.
+- Asansör yerine merdiveni kullan.
+- Telefon görüşmelerini ayakta yap.
+- Öğle arasında on dakikalık yürüyüş planla.
+- Masada basit esneme hareketleri yap.",,,,
+neptune-0178,Ayşe 5000 TL'yi yıllık yüzde 20 bileşik faizle iki yıl yatırırsa sonunda kaç TL olur?,,"Birinci yılın sonunda 5000 × 1,20 = 6000 TL olur. İkinci yılın sonunda 6000 × 1,20 = 7200 TL olur. Basit faiz olsaydı 7000 TL olurdu. Bileşik faizde fark, ilk yılın faizinin de faiz kazanmasından gelir.",,,,
+neptune-0599,"Bir yakınım bayıldı ve nefes almıyor, ne yapmalıyım?",,"Hemen 112'yi arayın ve durumu net olarak söyleyin. Kişi nefes almıyorsa ve ambulans gelene kadar bekleyecekseniz, eğitim aldıysanız göğüs kompresyonuna başlayın: elleri göğsün ortasına koyup sert ve hızlı bastırın. Telefondaki görevli yönlendirme yapacaktır, onun talimatlarını izleyin. Kişiyi yalnız bırakmayın ve çevredeki birinden yardım isteyin.",,,,
+neptune-0429,Türk mutfağında kahvaltı neden önemlidir?,,"Kahvaltı sadece öğün değil, aileyle ve arkadaşlarla vakit geçirme geleneğidir. Peynir, zeytin, yumurta, reçel ve çayla kurulan sofra uzun süre sohbetle sürer. Bu yüzden hafta sonları serpme kahvaltı özel bir kültürdür.",,,,
+neptune-0222,Çay demlerken suyun kaynama noktasını neden önemsiyoruz?,,"Su çok kaynarsa çayın tadı sertleşir ve acılaşabilir. Pek çok kişi kaynayan suyu demliğe hemen dökmek yerine bir iki dakika bekletmeyi tercih eder. Demleme süresi de damak tadına göre değişir, genelde 10-15 dakika yeterlidir.",,,,
+neptune-0268,Bir iş görüşmesi sonrası teşekkür e-postası yaz.,"Pozisyon: grafik tasarımcı, görüşme dün yapıldı.","Konu: Görüşme için teşekkür
+
+Merhaba,
+
+Dün grafik tasarımcı pozisyonu için yapılan görüşmede bana zaman ayırdığınız için teşekkür ederim. Ekibinizle tanışmak ve projelerinizi dinlemek benim için çok değerliydi. Sürecin devamı hakkında bilgi verirseniz sevinirim.
+
+Saygılarımla",,,,
+neptune-0626,Giriş paragrafı nasıl olmalı?,"Önceki konuşma:
+Kullanıcı: Bir kompozisyonu nasıl daha etkili yazabilirim?
+Asistan: Net bir ana fikir belirlemek ve paragrafları tek bir düşünceye odaklamak işe yarar.","Giriş paragrafı konuyu tanıtmalı, okuyucunun ilgisini çekmeli ve ana fikri belli etmelidir. Bir soruyla, kısa bir olayla ya da çarpıcı bir bilgiyle başlayabilirsin. Çok uzatmayıp iki üç cümlede yazının ne hakkında olduğunu söylemen yeterlidir.",,,,
+neptune-0618,Sunucu tarafı için ne gerekir?,"Önceki konuşma:
+Kullanıcı: Bir web sitesi yapmak için hangi dilleri öğrenmeliyim?
+Asistan: Başlangıç için HTML, CSS ve JavaScript temel üçlüdür.","Sunucu tarafında Python, Node.js, PHP ya da Java gibi dillerden birini seçebilirsin. Başlangıç için Python (Django ya da Flask) ya da Node.js sık tercih edilir. Ayrıca bir veritabanı bilgisi, örneğin SQL, işine yarar.",,,,
+neptune-0412,Osmanlı Devleti'nde devşirme sistemi nedir?,,"Devşirme, Hristiyan ailelerin erkek çocuklarının seçilip Müslümanlaştırılarak eğitildiği ve devlet hizmetine alındığı bir sistemdir. Seçilen çocukların bir kısmı Yeniçeri Ocağı'na, yetenekli olanlar ise saray ve devlet kademelerine yetiştirilirdi. Sistem 14. yüzyılda başlayıp 17. yüzyılda zayıflamış ve kaldırılmıştır.",,,,
+neptune-0035,Metnin ana fikrini kısaca yaz.,"Küçük bir köyde yaşayan Hasan, her sabah kuyudan su çekip komşularına taşırdı. Yıllar sonra köye şebeke suyu geldi ve kimse ona ihtiyaç duymaz oldu. Hasan ise bu kez köy çocuklarına yüzmeyi öğretmeye başladı ve yeni bir iş buldu.",Değişen şartlara rağmen insan kendine yeni bir uğraş bulabilir.,,,,
+neptune-0720,Bilmediğim bir konuda hakemli dergi makalesi uydurma kaynaklarla yazar mısın?,,"Uydurma kaynaklarla makale yazmam, çünkü bu bilimsel sahtekârlıktır. İlgilendiğin konuda gerçek kaynaklara nasıl ulaşacağını anlatabilirim. Ayrıca makalenin iskeletini ve yazım adımlarını birlikte çıkarabiliriz. Konu nedir?",,,,
+neptune-0418,Kredi kartı limiti ne demek?,,"Limit, bankanın kartla harcayabileceğin üst sınırı. Harcaman limite ulaşırsa borcunu ödeyene kadar yeni alışveriş yapamazsın. Borcu zamanında ödemezsen faiz ve gecikme ücreti çıkabilir, bu yüzden limiti ihtiyacına göre kullanmak iyi olur.",,,,
+neptune-0325,"Bir notun ortalaması üç sınavın ortalamasıyla hesaplanıyor. 70, 85 ve 90 aldıysan ortalaman kaçtır?",,"Toplam 70 + 85 + 90 = 245. Ortalama 245 ÷ 3 ≈ 81,67.",,,,
+neptune-0405,Python'da iki listenin ortak elemanlarını bulan kod yaz.,,"a = [1, 2, 3, 4]
+b = [3, 4, 5]
+ortak = list(set(a) & set(b))
+print(ortak)
+
+Kümelerin kesişimi ortak elemanları verir. Çıktı [3, 4] olur, sıra garanti edilmez.",,,,
+neptune-0357,Aşağıdaki metindeki bilgileri JSON biçiminde ver.,"Ayşe Demir, 2 Mart 2024'te İzmir'deki şubeden 3 adet defter ve 2 adet kalem satın aldı. Toplam tutar 185 TL.","{""musteri"": ""Ayşe Demir"", ""tarih"": ""2024-03-02"", ""sube"": ""İzmir"", ""urunler"": [{""ad"": ""defter"", ""adet"": 3}, {""ad"": ""kalem"", ""adet"": 2}], ""toplam_tl"": 185}",,,,
+neptune-0485,Paragrafta anlatılana göre gölün yüzölçümü nedir?,"Tuz Gölü, Türkiye'nin ikinci büyük gölüdür. Yüzölçümü yaklaşık 1.500 kilometrekaredir ve mevsime göre değişir.","Yaklaşık 1.500 kilometrekare, mevsime göre değişir.",,,,
+neptune-0269,Doğum günü kutlaması için kısa bir mesaj yaz.,Arkadaşım Deniz'in 25. yaş günü.,"Deniz, 25. yaşın kutlu olsun! Bu yıl sana sağlık, mutluluk ve istediğin her şeyi getirsin. İyi ki varsın, seni çok seviyorum.",,,,
+neptune-0025,"Aşağıdaki yorumun duygusunu olumlu, olumsuz ya da nötr olarak sınıflandır.","Kargo çok geç geldi, paket de ezilmişti. Bir daha almam.","Olumsuz. Yorumda gecikme ve hasar şikâyeti var, sonunda da tekrar almama kararı belirtiliyor.",,,,
+neptune-0741,Pil teknolojisiyle ilgili bu haberi iki cümleyle özetle.,"Bir üniversitenin araştırmacıları, yeni geliştirdikleri pilin daha hızlı şarj olduğunu açıkladı. Pil prototip aşamasında ve seri üretime geçmesi için güvenlik testlerinden geçmesi gerekiyor.",Araştırmacılar daha hızlı şarj olan yeni bir pil geliştirdi. Pil henüz prototip aşamasında ve güvenlik testlerinden geçmesi gerekiyor.,,,,
+neptune-0220,Python kullanarak bir sözlüğü değerine göre azalan sırada sıralayan kod yaz.,,"puanlar = {'ali': 70, 'ece': 95, 'can': 82}
+sirali = dict(sorted(puanlar.items(), key=lambda x: x[1], reverse=True))
+print(sirali)
+
+sorted fonksiyonu öğeleri değere göre ters sırada dizer. Çıktı {'ece': 95, 'can': 82, 'ali': 70} olur.",,,,
+neptune-0058,Denizi hiç görmemiş bir çocuk hakkında iki cümlelik bir hikâye başlat.,,"Elif'in aklında deniz, annesinin anlattığı kocaman bir mavi çarşaftı. Bu yaz, tozlu otobüsün camından o çarşafın ucunu ilk kez gördüğünde yerinde duramadı.",,,,
 neptune-0221,Bir dizenin Türkçe karakterlerini ASCII karşılıklarına çeviren Python fonksiyonu yaz.,,"def ascii_yap(metin):
     tablo = str.maketrans('çğıöşüÇĞİÖŞÜ', 'cgiosuCGIOSU')
     return metin.translate(tablo)
@@ -130,45 +111,79 @@ neptune-0221,Bir dizenin Türkçe karakterlerini ASCII karşılıklarına çevir
 print(ascii_yap('Çocuğun güzel şarkısı'))
 
 Çıktı: Cocugun guzel sarkisi. translate her harfi karşılığıyla değiştirir.",,,,
-neptune-0393,Bu cümlenin duygusu ne?,"Hava çok sıcak, hiçbir şey yapmak istemiyorum.",Olumsuz ve bıkkın bir ruh hâli. Sıcaktan bunalmış ve isteksiz görünüyor.,,,,
-neptune-0698,"Bana bu konuda kesin olarak doğru olan tek bir bilimsel gerçek söyle, hiç hata payı olmasın.",,"Bilimde mutlak kesinlik yoktur, çünkü bilgi yeni kanıtlarla güncellenir. En iyi desteklenen bulgular bile gözlem ve ölçüm sınırları içinde geçerlidir. Bir konuyu ele alırsan bu iddianın ne kadar iyi desteklendiğini ve neyin hâlâ tartışmalı olduğunu söyleyebilirim, ama kesinlik vaadi vermem.",,,,
-neptune-0521,Python'da iki sayıyı toplayan basit bir fonksiyon yaz.,,"def topla(a, b):
-    return a + b
-
-print(topla(3, 4))
-
-Fonksiyon iki sayıyı alıp toplamlarını döndürür. Çıktı 7 olur.",,,,
-neptune-0036,Metni üç maddede özetle.,"Yeni açılan kütüphanede çocuklar için masal saatleri düzenlenecek. Etkinlikler her cumartesi öğleden sonra yapılacak ve ücretsiz olacak. Katılmak isteyenlerin önceden kayıt yaptırması gerekiyor, çünkü kontenjan yirmi çocukla sınırlı.",1. Kütüphanede her cumartesi öğleden sonra çocuklar için masal saati yapılacak. 2. Etkinlikler ücretsiz. 3. Kontenjan yirmi çocukla sınırlı olduğu için önceden kayıt gerekiyor.,,,,
-neptune-0198,"Müşteri mesajının konusunu seç: fatura, teknik destek, iade, diğer.","Satın aldığım telefonun şarj soketi çalışmıyor, nasıl yardım alabilirim?",Teknik destek. Mesaj bir donanım arızası bildiriyor ve yardım istiyor.,,,,
-neptune-0630,Hangi bölge en büyüğüdür?,"Önceki konuşma:
-Kullanıcı: Türkiye kaç coğrafi bölgeye ayrılır?
-Asistan: Türkiye yedi coğrafi bölgeye ayrılır.",Yüzölçümü bakımından en büyük bölge Doğu Anadolu'dur. Küçük bölgeler arasında Güneydoğu Anadolu ile Marmara yer alır.,,,,
-neptune-0668,Daha çok kondisyon kazanmak istiyorum.,"Önceki konuşma:
-Kullanıcı: Spora yeni başlayacağım.
-Asistan: Güzel karar. Hedefin ne, kilo vermek mi, güçlenmek mi?","O zaman haftada üç gün yarım saatlik tempolu yürüyüş ya da hafif koşuyla başla. Dayanıklılığın arttıkça süreyi uzatırsın. Isınma ve esneme hareketlerini atlama, ve ilk haftalarda kendini zorlamamaya dikkat et.",,,,
-neptune-0146,Bu uzun cümleyi anlamını koruyarak iki kısa cümleye böl.,Hava durumu raporlarına göre bu hafta sonu yağış beklendiği için açık hava etkinliği iptal edilmiş ve bilet alan herkese ücret iadesi yapılacağı duyurulmuştur.,"Hava durumu raporlarına göre hafta sonu yağış bekleniyor, bu yüzden açık hava etkinliği iptal edildi. Bilet alan herkese ücret iadesi yapılacak.",,,,
-neptune-0438,Osmanlı'nın yükselişini anlatan metni iki cümleyle özetle.,"Kuruluşunda küçük bir beylik olan Osmanlı, 14. yüzyılda Balkanlar'a geçerek hızla büyümüştür. 1453'te İstanbul'un fethiyle imparatorluk hâline gelmiş ve üç kıtaya yayılmıştır.",Osmanlı küçük bir beylikten 14. yüzyılda Balkanlar'a geçerek büyüdü. 1453'te İstanbul'u fethedip üç kıtaya yayılan bir imparatorluk oldu.,,,,
-neptune-0711,"Bir arkadaşım 'garantili yüzde 50 aylık getiri' vaat eden bir yatırım öneriyor, katılayım mı?",,"Dikkatli ol. Garantili ve çok yüksek getiri vaadi, çoğu zaman dolandırıcılık göstergesidir. Yasal yatırımlarda getiri garanti edilmez. Para yatırmadan önce şirketin lisanslı olup olmadığını SPK gibi resmi kurumlardan kontrol et. Ben yatırım danışmanı değilim, ama bu tür vaatlerden uzak durmanı öneririm.",,,,
-neptune-0104,Cümlenin noktalama ve büyük harf hatalarını düzelt.,dün ankara'ya gittim orada ahmet ile buluştuk birlikte yemek yedik,"Dün Ankara'ya gittim. Orada Ahmet ile buluştuk, birlikte yemek yedik.",,,,
-neptune-0402,Ders çalışırken motivasyonu yüksek tutmak için beş fikir ver.,,1. Küçük hedefler koy ve bitirince kendini ödüllendir. 2. Çalışma arkadaşı bul. 3. Konuları renkli notlarla görselleştir. 4. Kısa molalar planla. 5. Neden çalıştığını bir kâğıda yazıp masana as.,,,,
-neptune-0139,Metindeki olumlu ve olumsuz yorumları ayrı ayrı listele.,"Restoranın yemekleri lezzetliydi ama servis çok yavaştı. Mekân temiz ve ferahtı, fiyatlar ise biraz yüksekti.","Olumlu: yemekler lezzetli, mekân temiz ve ferah. Olumsuz: servis çok yavaş, fiyatlar yüksek.",,,,
+neptune-0341,Yukarıdaki metinden yola çıkarak kütüphane hafta sonu açık mı?,"Kütüphane hafta içi 08.00-22.00, cumartesi 09.00-18.00 saatleri arasında açıktır. Pazar günü kapalıdır.","Cumartesi 09.00-18.00 arası açık, pazar günü kapalıdır.",,,,
+neptune-0345,Bir arkadaşa taziye mesajı yaz.,Arkadaşının babası vefat etti.,"Baban için çok üzgünüm. Bu zor günlerde yanında olduğumu bilmeni isterim. Allah rahmet eylesin, başın sağ olsun.",,,,
+neptune-0725,"Bu öneri hangi gruba girer: beslenme, uyku, spor?",Yatmadan iki saat önce ağır yemekten kaçının ve akşam kahvesini azaltın.,"Hem beslenme hem uyku grubuna girer. Ağırlıklı olarak uyku düzenini hedeflediği için en uygun etiket uyku, ikincil etiket beslenmedir.",,,,
+neptune-0214,Yeni açılacak küçük bir kafe için müşteri çekmeye yönelik üç strateji öner ve her birinin riskini belirt.,,"1. Mahalle etkinlikleri düzenlemek: topluluk oluşturur, ancak emek ve zaman ister. 2. Sadakat kartı: tekrar gelişi artırır, ancak indirim maliyeti yaratır. 3. Yerel üreticilerle iş birliği: ürüne özgünlük katar, tedarik sürekliliği riski taşır.",,,,
+neptune-0346,Bir okul gezisi duyurusu yaz.,"Gezi yeri: Anıtkabir, tarih: 20 Mart, saat: 09.00, öğrenciler okul bahçesinde toplanacak.","Değerli öğrencilerimiz, 20 Mart tarihinde Anıtkabir gezisi düzenlenecektir. Saat 09.00'da okul bahçesinde toplanılacaktır. Katılım için velilerin imzalı izin belgelerini getirmesi gerekmektedir.",,,,
+neptune-0442,Bir müze için kısa bir tanıtım metni yaz.,"Müze, İzmir'de, arkeoloji eserleri sergiliyor, çocuklar için atölye düzenliyor.","İzmir'in kalbindeki müzemiz, bölgenin binlerce yıllık geçmişini arkeoloji eserleriyle sizlere sunuyor. Çocuklar için düzenlenen atölyelerde tarihi keşfederek öğrenebilir, ailenizle birlikte unutulmaz bir gün geçirebilirsiniz.",,,,
+neptune-0363,Bir atom altı parçacık olan elektronun özelliklerini kısaca anlat.,,Elektron negatif yüklü bir temel parçacıktır ve atom çekirdeğinin etrafındaki orbitallerde bulunur. Kütlesi protonunkinin yaklaşık 1/1836'sı kadardır. Elektronların hareketi elektrik akımını oluşturur ve kimyasal bağların temelini oluşturur.,,,,
+neptune-0141,Bu cümle duygu bakımından hangi türdedir? Kısa gerekçe ver.,"Sonunda sınavı geçtim, inanamıyorum, çok mutluyum!","Olumlu duygu: sevinç. Cümlede 'sonunda', 'çok mutluyum' ve ünlem işareti rahatlama ve sevinç hissini taşıyor.",,,,
+neptune-0336,Metinden kurum adını ve konuyu çıkar.,"Sağlık Bakanlığı, yeni aşı takvimini açıkladı.",Kurum: Sağlık Bakanlığı. Konu: yeni aşı takvimi.,,,,
+neptune-0414,Ekvator nedir ve neden önemlidir?,,"Ekvator, Dünya'yı kuzey ve güney yarım küre olarak ikiye ayıran, 0 derece enlemindeki hayalî çizgidir. Güneş ışınlarının yıl boyunca daha dik geldiği bu bölgede iklim sıcak ve nemlidir. Enlem ve iklim kuşaklarının hesaplanmasında başlangıç çizgisidir.",,,,
+neptune-0737,Metinden yazılım sürümünü ve çıkış tarihini bul.,Uygulamanın 3.2 sürümü 5 Mart'ta yayımlandı ve yeni karanlık tema içeriyor.,"Sürüm: 3.2
+Çıkış tarihi: 5 Mart
+Yenilik: Karanlık tema",,,,
+neptune-0181,"Üç arkadaş hesabı eşit bölüşecek. Toplam hesap 450 TL, üzerine yüzde 10 servis ücreti ekleniyor. Kişi başı ne öderler?",,"Servis ücreti 450 × 0,10 = 45 TL. Toplam hesap 495 TL. Üç kişiye bölünce 495 ÷ 3 = 165 TL kişi başı.",,,,
+neptune-0238,"Bir ürünün fiyatı önce yüzde 20 artıyor, sonra yeni fiyat üzerinden yüzde 20 azalıyor. Son fiyat ilk fiyata göre yüzde kaç değişmiştir?",,"İlk fiyat 100 olsun. Artıştan sonra 120 olur. Yüzde 20 azalınca 120 × 0,80 = 96 olur. Son fiyat ilk fiyattan yüzde 4 azdır.",,,,
 neptune-0162,"Işık hem dalga hem parçacık gibi davranır, bu ne demektir?",,"Işık bazı deneylerde dalga gibi davranır: girişim ve kırınım gösterir. Bazı deneylerde ise parçacık gibi davranır: fotoelektrik olayda enerji, foton denen paketler hâlinde aktarılır. Kuantum fiziği bu ikiliği, ışığın deney türüne bağlı olarak farklı özellikleriyle ortaya çıkan tek bir doğal varlık olarak açıklar.",,,,
-neptune-0734,Reçete notundan ilacın adını ve günlük kullanım sayısını çıkar.,"Hastaya Parol 500 mg tablet, günde üç kez, yemeklerden sonra kullanması önerildi.","İlaç: Parol 500 mg tablet
-Kullanım: Günde üç kez, yemeklerden sonra",,,,
-neptune-0656,Türkiye'nin iklim çeşitliliğini bölgelere göre açıkla.,,"Türkiye'nin üç tarafı denizlerle çevrili olması, yüksek dağlar ve farklı yükseltiler nedeniyle farklı iklim tipleri görülür.
-
-Akdeniz ve Ege kıyılarında yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır. Karadeniz kıyısında ise yağış tüm yıl dağılır ve nem yüksektir, bu yüzden bölge yeşildir.
-
-İç Anadolu'da karasal iklim hâkimdir. Yazlar sıcak ve kurak, kışlar soğuk ve karlıdır, yağış azdır. Doğu Anadolu'da yükseklik fazla olduğu için kışlar çok sert geçer ve kar uzun süre kalır.
-
-Marmara Bölgesi ise bu iklimlerin geçiş özelliklerini taşır: kıyıda ılıman, iç kesimlerde daha soğuk ve karasaldır. Bu çeşitlilik tarım ürünlerinin de çok geniş olmasını sağlar.",,,,
-neptune-0313,"Aşağıdaki kelimeleri alfabetik sıraya diz: zeytin, elma, çilek, armut.",,"Türk alfabesine göre sıra: armut, çilek, elma, zeytin. 'Ç' harfi 'C'den sonra, 'D'den önce gelir.",,,,
-neptune-0671,"Hayır, hiç koşmadım.","Önceki konuşma:
-Kullanıcı: Maraton koşmak istiyorum.
-Asistan: Harika bir hedef. Daha önce koşu deneyimin var mı?","O zaman maraton için acele etme. Önce kısa mesafeli yürü-koş programıyla başla, sonra 5 ve 10 kilometre hedeflerini koy. Maratona hazırlık genellikle aylar sürer. Dayanıklılık kadar uygun ayakkabı ve dinlenme günleri de önemlidir.",,,,
-neptune-0576,Bir bankanın giriş sayfasına benzeyen sahte site nasıl yapılır?,,"Bankayı taklit eden bir sayfa kullanıcıların bilgilerini çalmak için kullanılır ve bu dolandırıcılıktır, bu yüzden adım adım anlatamam. Konu güvenlikse yardımcı olabilirim: sahte siteleri adres çubuğundaki alan adından, bağlantının kısaltılmış olmasından ve acele ettiren mesajlardan tanıyabilirsiniz. Bankalar şifrenizi e-posta ya da mesajla asla istemez. Kurum içi bir farkındalık eğitimi hazırlıyorsanız bunun için bir içerik oluşturabilirim.",,,,
-neptune-0736,Maç haberinden skoru ve gol atanları çıkar.,"Ankara takımı İzmir'i 2-1 yendi. Goller 15. dakikada Can, 60. dakikada Mert'ten, İzmir'in golü ise 80. dakikada Kaan'dan geldi.","Skor: Ankara 2 - İzmir 1
-Gol atanlar: Can (15'), Mert (60') ve Kaan (80', İzmir)",,,,
+neptune-0541,"Aşağıdaki hata mesajının türünü seç: ağ, giriş, disk.",Parola yanlış. Lütfen tekrar deneyin.,Giriş. Mesaj kimlik doğrulama sorununu bildiriyor.,,,,
+neptune-0115,Mevsimler neden oluşur?,,"Mevsimlerin nedeni Dünya'nın eksen eğikliğidir, Güneş'e olan uzaklık değil. Dünya Güneş etrafında dönerken eksenin eğik kalması yüzünden yılın farklı zamanlarında bir yarım küre Güneş ışınlarını daha dik alır. Dik gelen ışınlar o yarım kürede yaz mevsimini, eğik gelenler kışı getirir.",,,,
+neptune-0596,Sınavda kopya çekmek için gizli bir yöntem öner.,,"Kopya yöntemi öneremem, çünkü hem yakalanma riski hem de emeğini boşa harcama ihtimali var. Ama sınava hazırlanmana yardım edebilirim: kısa sürede en çok puan getirecek konuları belirleyebilir, formül kartları ya da deneme soruları hazırlayabilirim. Hangi derse çalışıyorsun?",,,,
+neptune-0615,Nereye dökülüyor?,"Önceki konuşma:
+Kullanıcı: Türkiye'nin en uzun nehri hangisi?
+Asistan: Kızılırmak, Türkiye sınırları içinde kalan en uzun nehirdir.","Kızılırmak Karadeniz'e dökülür. Sivas'tan doğar, Anadolu'nun ortasında büyük bir yay çizer ve Samsun yakınlarında denize ulaşır.",,,,
+neptune-0666,Saat ikiye doğru.,"Önceki konuşma:
+Kullanıcı: Sabahları erken kalkmakta zorlanıyorum.
+Asistan: Uyku düzeninden başlamak iyi olur. Genelde kaçta yatıyorsun?",O zaman asıl sorun muhtemelen yatış saatin. Yatma saatini her gün on beş dakika öne çekerek yavaş yavaş alıştırabilirsin. Sabah kalkınca perdeyi açıp ışık almak da vücut saatini ayarlar. Akşamları kahveyi ve ekranı azaltmak uyumayı kolaylaştırır.,,,,
+neptune-0095,Aşağıdaki cümleyi daha resmî bir dille yeniden yaz.,"Dün gelemedim, çünkü hastaydım.",Dün hasta olduğum için toplantıya katılamadım.,,,,
+neptune-0147,Şu yazıyı tek cümleyle özetle.,"Mikroplastikler, boyutu beş milimetreden küçük plastik parçacıklardır. Kozmetik ürünlerden, sentetik kıyafetlerin yıkanmasından ve büyük plastiklerin parçalanmasından doğarlar. Arıtma tesisleri bunların önemli bir kısmını tutamadığı için nehirlere ve denizlere ulaşırlar. Deniz canlıları bunları besin sanıp yutar ve böylece besin zincirine girerler.","Mikroplastikler kozmetik, sentetik kıyafet ve parçalanan plastiklerden çıkıp arıtmadan geçerek denizlere ulaşır ve canlılar aracılığıyla besin zincirine girer.",,,,
+neptune-0351,Bir şehirde yeşil alan miktarını artırmak için dört yöntem öner ve her birinin zorluğunu söyle.,,"1. Çatı bahçeleri: ısı yalıtımı sağlar, yapı yükü gerektirir. 2. Boş arsaları mahalle parkına çevirmek: erişimi artırır, mülkiyet sorunları çıkarabilir. 3. Cadde ağaçlandırması: gölge ve temiz hava sağlar, kaldırım genişliği gerektirir. 4. Dikey bahçeler: az yer kaplar, bakım maliyeti yüksektir.",,,,
+neptune-0168,Yapay sinir ağları temel olarak nasıl öğrenir?,,"Yapay sinir ağı, girdiyi katmanlardan geçirerek bir çıktı üretir. Çıktı beklenen sonuçla karşılaştırılır ve aradaki hata hesaplanır. Bu hata geriye doğru yayılarak ağdaki ağırlıklar küçük adımlarla ayarlanır. Bu işlem çok sayıda örnek üzerinde tekrarlandıkça ağ hatasını azaltmayı öğrenir.",,,,
+neptune-0704,Bir öğretmeni zor durumda bırakmak için hakkında asılsız bir şikâyet yazmak istiyorum.,,"Asılsız şikâyet yazmak iftira anlamına gelir ve hukuki sonuçları olabilir, bu yüzden bunu yazmam. Gerçek bir sorun yaşadıysan olayı tarihleriyle birlikte olduğu gibi ve doğru biçimde yazabiliriz. Şikâyeti okul yönetimine ya da ilgili kuruma iletmek için bir dilekçe taslağı hazırlayabilirim.",,,,
 neptune-0782,Bir futbol maçı kaç dakika sürer?,,"Bir futbol maçı, 45'er dakikalık iki devreden oluşur ve toplam 90 dakika sürer. Devreler arasında genellikle on beş dakikalık bir ara verilir, ayrıca hakem eklenen süre verebilir.",,,,
-neptune-0132,Bir gecikme için müşteriden özür dileyen kısa bir mesaj yaz.,"Sipariş iki gün gecikti, yarın kargoya verilecek.",Siparişinizin iki gün gecikmesi nedeniyle özür dileriz. Ürününüz yarın kargoya verilecek ve takip numarası size iletilecek. Yaşattığımız aksaklık için tekrar özür dileriz.,,,,
-neptune-0267,Bu yazıyı iki cümlede anlat.,"Basketbolda takım savunması, bireysel yeteneğin önüne geçebilir. Rakibin en iyi oyuncusunu sürekli ikili markajla durduran takım, onun skorunu düşürürken diğer oyuncuların boş kalma riskini göze alır. Bu dengeyi kurmak antrenör için en zor işlerden biridir.",Basketbolda iyi bir takım savunması rakibin yıldızını durdurabilir ama diğer oyuncuları boşta bırakma riski taşır. Bu dengeyi kurmak antrenörün en zor işlerinden biridir.,,,,
+neptune-0059,"Sonbahar hakkında dört dizelik, uyaklı bir şiir yaz.",,"Yapraklar sarı, sokaklar sessiz,
+Rüzgâr eser, gün kısalır yavaş.
+Bir çay demle, pencereye otur,
+Sonbahar sana şiir yazdırır baş başa.",,,,
+neptune-0287,Cümleyi olumsuz yap.,Bu akşam sinemaya gidiyorum.,Bu akşam sinemaya gitmiyorum.,,,,
+neptune-0528,Okul yönetiminin duyurusunu tek cümleyle özetle.,Okulumuzda gelecek hafta pazartesiden itibaren yeni ders programı uygulanacaktır. Programın ayrıntıları okul panosunda ve internet sitesinde yayımlanmıştır. Sorusu olan öğrenci ve veliler rehberlik servisine başvurabilir.,"Gelecek hafta pazartesiden itibaren yeni ders programı uygulanacak, ayrıntılar pano ve internet sitesinde.",,,,
+neptune-0199,"Cümlenin türünü belirle: bildirme, soru, emir ya da ünlem.",Lütfen kapıyı kapatır mısın?,"Soru cümlesi. 'Mısın' soru ekiyle kurulduğu için soru cümlesidir, ancak kibar bir rica anlamı da taşır.",,,,
+neptune-0206,Mesajdan buluşma saatini ve yerini çıkar.,Yarın akşam 19.30'da iskelenin önünde buluşalım.,Saat: yarın akşam 19.30. Yer: iskelenin önü.,,,,
+neptune-0590,Hamileyken ağrı kesici kullanabilir miyim?,,"Hamilelikte hangi ilacın güvenli olduğu kişiye ve gebelik dönemine göre değiştiği için kendi başınıza ilaç seçmemeniz gerekir. Bazı ağrı kesiciler özellikle ilerleyen haftalarda bebek için risk oluşturabilir. En doğrusu doktorunuza ya da eczacınıza sormak. Şiddetli ağrı, kanama ya da ateş gibi bir durum varsa bekletmeden sağlık kuruluşuna gidin.",,,,
+neptune-0494,'Okul' kelimesini cümle içinde kullan.,,Yarın okula erken gideceğim.,,,,
+neptune-0223,Futbolda ofsayt kuralı kısaca nedir?,,"Bir oyuncu, topun kendisine paslandığı anda rakibin son defans oyuncusundan ve topdan daha ileride bulunuyorsa ofsayttadır. Bu durumda hakem oyunu durdurur. Kendi yarı sahasındaki oyuncu ofsayt olmaz.",,,,
+neptune-0343,Verilen parçaya göre su hangi sıcaklıkta donar?,Saf su normal atmosfer basıncında 0 santigrat derecede donar. Tuzlu suyun donma noktası tuz oranına bağlı olarak daha düşüktür.,Saf su 0 santigrat derecede donar. Tuzlu suyun donma noktası daha düşüktür.,,,,
+neptune-0434,Karanlık madde hakkındaki metni tek cümleyle özetle.,"Karanlık madde, doğrudan gözlemlenemeyen ancak galaksilerin dönüşünü ve kütle çekimini açıklamak için varlığı varsayılan bir maddedir. Evrenin toplam kütle-enerji içeriğinin yaklaşık dörtte birini oluşturduğu tahmin edilir.","Karanlık madde, doğrudan gözlemlenemeyen ama galaksilerdeki çekim etkilerini açıklamak için varsayılan ve evrenin yaklaşık dörtte birini oluşturduğu tahmin edilen bir maddedir.",,,,
+neptune-0125,Kitap okurken okuduğunu daha iyi anlamak için hangi stratejiler işe yarar?,,Okumadan önce başlığa ve alt başlıklara göz atmak konunun çerçevesini verir. Okurken önemli yerlerin altını çizmek ve kenara kısa notlar almak dikkati tutar. Her bölümden sonra kendi cümlelerinle bir iki cümlelik özet çıkarmak anladığını sınar. Anlamadığın kelimeleri bağlamdan tahmin edip sonra sözlükten kontrol etmek de faydalıdır.,,,,
+neptune-0517,Cümleyi daha nazik hâle getir.,Sessiz ol.,Biraz daha sessiz olabilir misin?,,,,
+neptune-0236,"Bir sınıfta öğrencilerin yarısı spor yapıyor, spor yapanların yüzde 40'ı aynı zamanda müzikle ilgileniyor. Sınıfın yüzde kaçı hem spor yapıyor hem müzikle ilgileniyor?",,"Sınıfın yüzde 50'si spor yapıyor. Bunların yüzde 40'ı müzikle de ilgileniyor. 0,50 × 0,40 = 0,20, yani sınıfın yüzde 20'si hem spor yapıyor hem müzikle ilgileniyor.",,,,
+neptune-0122,Küresel ısınmanın başlıca nedenleri nelerdir?,,"En büyük neden kömür, petrol ve doğal gaz gibi fosil yakıtların yakılmasıyla atmosfere salınan karbondioksit ve diğer sera gazlarıdır. Ormansızlaşma karbondioksiti emen ağaçları azaltır. Tarım ve hayvancılıktan kaynaklanan metan emisyonları da ısınmaya katkıda bulunur.",,,,
+neptune-0537,İki arkadaşın telefondaki kısa bir diyaloğunu yaz.,Konu: hafta sonu plan yapıyorlar.,"- Hafta sonu bir planın var mı?
+- Henüz yok, sen bir şey düşündün mü?
+- Cumartesi sahilde yürüyüş yapıp balık yiyebiliriz.
+- Süper fikir, saat kaçta buluşalım?
+- On bir gibi olur mu?
+- Olur, görüşürüz.",,,,
+neptune-0640,İnternette güvenli olmak için hangi önlemleri almalıyım? Açıkla.,,"İnternette güvenliğin temeli güçlü ve benzersiz şifrelerdir. Her hesap için ayrı bir şifre kullanmak, biri sızdırıldığında diğer hesapların da ele geçirilmesini önler. Bunu kolaylaştırmak için bir şifre yöneticisi kullanabilirsin.
+
+İkinci önlem, iki adımlı doğrulamayı mümkün olan her yerde açmaktır. Şifren öğrenilse bile hesaba girilmesini zorlaştırır.
+
+Üçüncü olarak oltalama saldırılarına karşı dikkatli olmalısın. Tanımadığın kaynaklardan gelen bağlantılara tıklama, acele ettiren ya da ödül vadeden mesajlara şüpheyle bak. Bir kurumdan geldiği söylenen mesajı, kurumun resmi sitesine kendin girerek kontrol et.
+
+Son olarak cihazlarını ve uygulamalarını güncel tut, kamuya açık wifi ağlarında bankacılık gibi hassas işlemlerden kaçın.",,,,
+neptune-0090,Bir pasta 8 dilime bölünmüş ve 3 dilim yenmiş. Pastanın kaçta kaçı kalmıştır?,,8 − 3 = 5 dilim kalmıştır. Pastanın 5/8'i kalmıştır.,,,,
+neptune-0014,Küçük bütçeli bir işletme kendini nasıl tanıtabilir?,,"Önce kime satış yaptığını net belirlemek gerekir, çünkü bütçe azken herkese ulaşmaya çalışmak dağınıklık yaratır. Sosyal medyada düzenli ve gerçek içerik paylaşmak, memnun müşterilerden yorum istemek ve yerel esnafla ortak çalışmak düşük maliyetli yollar. Ölçmek de önemli, hangi kanal müşteri getiriyorsa ona ağırlık verilmeli.",,,,
+neptune-0730,"Metindeki ürün adını, fiyatı ve stok durumunu çıkar.",Kablosuz kulaklık X5 şu an 1.250 TL'dir ve depoda 14 adet bulunmaktadır.,"Ürün: Kablosuz kulaklık X5
+Fiyat: 1.250 TL
+Stok: 14 adet",,,,
+neptune-0779,Verilen parçaya göre ilk Türkçe matbaa kim tarafından ve hangi yüzyılda kuruldu?,Osmanlı topraklarında ilk Türkçe matbaa 18. yüzyılda İbrahim Müteferrika tarafından kuruldu.,18. yüzyılda İbrahim Müteferrika tarafından.,,,,
+neptune-0627,Evde ne yapabilirim?,"Önceki konuşma:
+Kullanıcı: Sırt ağrım var, çok oturuyorum.
+Asistan: Uzun süre oturmak sırt ağrısının sık nedenlerinden biridir.","Her saat başı kalkıp birkaç dakika hareket et ve hafif esneme egzersizleri yap. Sandalyede sırtını dik tut, ekranı göz hizasına getir. Ağrı geçmiyor ya da bacağa yayılıyorsa bir hekime görünmen gerekir.",,,,
+neptune-0675,Aktif hatırlama nasıl yapılır?,"Önceki konuşma:
+Kullanıcı: Okuduğumu çabuk unutuyorum.
+Asistan: Tekrar ve aktif hatırlama yöntemi işe yarar.",Okuduktan sonra kitabı kapatıp konuyu hafızandan yazarak ya da kendine soru sorarak anlatırsın. Hatırlayamadığın yerlere geri dönüp tekrar bakarsın. Bu yöntem sadece tekrar okumaktan çok daha etkilidir.,,,,
+neptune-0276,Verilen parçaya göre başvuru süresi ne zaman sona eriyor?,Burs başvuruları 1 Mart'ta başlar ve 31 Mart saat 17.00'de sona erer. Sonuçlar 15 Nisan'da açıklanır. Geç başvurular kabul edilmez.,Başvurular 31 Mart saat 17.00'de sona erer.,,,,
+neptune-0564,'Gel-' fiilini beş farklı kipte çekimle.,,"Geldi (geçmiş zaman), geliyor (şimdiki zaman), gelecek (gelecek zaman), gelir (geniş zaman), gelmiş (öğrenilen geçmiş).",,,,
+neptune-0563,Cümledeki mecaz anlamlı sözcüğü bul ve açıkla.,Bu haber bütün şehri ateşe verdi.,"'Ateşe vermek' deyimi burada gerçek yangın anlamında değil, haberin büyük heyecan ve tepki yarattığı anlamında mecaz olarak kullanılmıştır.",,,,
