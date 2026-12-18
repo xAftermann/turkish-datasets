@@ -208,12 +208,169 @@ def t_century(r):
             f"{y} ÷ 100 = {w}; {w}. yüzyıl", f"{ORD[w]} yüzyıl", "", "history")
 
 
+
+def roman(n):
+    out = ""
+    for v, sym in [(100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]:
+        out += sym * (n // v); n %= v
+    return out
+
+
+def t_sq(r):
+    n = r.randint(2, 40)
+    return f"{n} sayısının karesi kaçtır?", f"{n} × {n} = {n*n}", n * n, f"{n} × 2 = {n*2}", n * 2, "", "education"
+
+
+def t_sqrt(r):
+    n = r.randint(2, 40); q = n * n
+    return (f"{q} sayısının karekökü kaçtır?", f"{n} × {n} = {q}, yani karekök {n}", n, f"{q} ÷ 2 = {q//2}", q // 2, "", "education")
+
+
+def t_sum2(r):
+    a, b = r.randint(100, 9999), r.randint(100, 9999)
+    return f"{a} ile {b} sayılarının toplamı kaçtır?", f"{a} + {b} = {a+b}", a + b, f"{a} + {b} = {slip(r, a+b)}", None, "", "education"
+
+
+def t_diff(r):
+    a = r.randint(200, 9999); b = r.randint(10, a - 1)
+    return f"{a} sayısından {b} çıkarılırsa kaç kalır?", f"{a} − {b} = {a-b}", a - b, f"{a} − {b} = {slip(r, a-b)}", None, "", "education"
+
+
+def t_mulp(r):
+    a, b = r.randint(11, 99), r.randint(11, 99)
+    return f"{a} ile {b} sayılarının çarpımı kaçtır?", f"{a} × {b} = {a*b}", a * b, f"{a} × {b} = {slip(r, a*b)}", None, "", "education"
+
+
+def t_divp(r):
+    b = r.randint(2, 25); c = r.randint(2, 120); a = b * c
+    return f"{a} sayısı {b} sayısına bölünürse sonuç kaç olur?", f"{a} ÷ {b} = {c}", c, f"{a} ÷ {b} = {slip(r, c)}", None, "", "education"
+
+
+def t_sumlist(r):
+    ns = [r.randint(5, 300) for _ in range(r.randint(3, 6))]
+    return (f"Şu sayıların toplamı kaçtır: {', '.join(map(str, ns))}?", " + ".join(map(str, ns)) + f" = {sum(ns)}", sum(ns),
+            " + ".join(map(str, ns)) + f" = {slip(r, sum(ns))}", None, "", "education")
+
+
+def t_gcd(r):
+    g = r.randint(2, 12); x, y = r.randint(2, 15), r.randint(2, 15); a, b = g * x, g * y
+    d = math.gcd(a, b); l = a * b // d
+    return f"{a} ve {b} sayılarının en büyük ortak böleni kaçtır?", f"EBOB({a}, {b}) = {d}", d, f"{a} × {b} ÷ {d} = {l}", l, "", "education"
+
+
+def t_lcm(r):
+    a, b = r.randint(2, 30), r.randint(2, 30); d = math.gcd(a, b); l = a * b // d
+    return f"{a} ve {b} sayılarının en küçük ortak katı kaçtır?", f"EKOK({a}, {b}) = {l}", l, f"EBOB({a}, {b}) = {d}", d, "", "education"
+
+
+def t_prime(r):
+    n = r.randint(10, 200); div = next((d for d in range(2, int(n ** 0.5) + 1) if n % d == 0), None); pr = div is None
+    good = f"{n} asal sayıdır, 1'den ve kendisinden başka böleni yoktur" if pr else f"{n} sayısı {div} sayısına bölünür, bu yüzden asal değildir"
+    bad = f"{n} asal sayı değildir" if pr else f"{n} asal sayıdır"
+    return f"{n} asal sayı mıdır?", good, "Evet" if pr else "Hayır", bad, "Hayır" if pr else "Evet", "", "education"
+
+
+def t_divis(r):
+    n = r.randint(20, 9999); w, k = r.choice([("ikiye", 2), ("üçe", 3), ("beşe", 5), ("dokuza", 9), ("ona", 10)]); ok = n % k == 0
+    good = f"{n} sayısı {k} sayısına tam bölünür" if ok else f"{n} sayısı {k} sayısına bölününce kalan {n % k} olur, tam bölünmez"
+    bad = f"{n} sayısı {k} sayısına tam bölünmez" if ok else f"{n} sayısı {k} sayısına tam bölünür"
+    return f"{n} sayısı {w} tam bölünür mü?", good, "Evet" if ok else "Hayır", bad, "Hayır" if ok else "Evet", "", "education"
+
+
+def t_digits(r):
+    n = r.randint(100, 99999); ds = [int(c) for c in str(n)]; sm = sum(ds)
+    return (f"{n} sayısının rakamları toplamı kaçtır?", " + ".join(map(str, ds)) + f" = {sm}", sm, " + ".join(map(str, ds)) + f" = {slip(r, sm)}", None, "", "education")
+
+
+def t_consec(r):
+    a = r.randint(1, 200); S = 3 * a + 3
+    return (f"Ardışık üç doğal sayının toplamı {S} ise en küçük sayı kaçtır?", f"({S} − 3) ÷ 3 = {a}", a, f"{S} ÷ 3 = {S//3}", S // 3, "", "education")
+
+
+def t_prop(r):
+    k = r.randint(2, 6); u = r.randint(2, 40); m = k * r.randint(2, 9); good = u * m
+    return (f"{k} kalem {k*u} TL ise {m} kalem kaç TL eder?", f"Bir kalem {k*u} ÷ {k} = {u} TL; {u} × {m} = {good}", good,
+            f"{k*u} × {m} = {k*u*m}", k * u * m, "TL", "business_economy")
+
+
+def t_roman(r):
+    n = r.randint(1, 399); w = n + r.choice([-1, 1, 5, -5, 10, -10]); w = max(1, w)
+    return (f"{n} sayısını Roma rakamıyla yaz.", f"{n} sayısının Roma rakamı karşılığı {roman(n)}", roman(n), f"{n} sayısının Roma rakamı karşılığı {roman(w)}", roman(w), "", "education")
+
+
+def t_romanrev(r):
+    n = r.randint(1, 399); w = max(1, n + r.choice([-1, 1, 5, -5, 10, -10]))
+    return (f"'{roman(n)}' Roma rakamı hangi sayıyı gösterir?", f"{roman(n)} = {n}", n, f"{roman(n)} = {w}", w, "", "education")
+
+
+def t_binary(r):
+    n = r.randint(2, 255); w = max(1, n + r.choice([-1, 1, 2, -2]))
+    return (f"{n} sayısının ikilik (ikili) tabandaki karşılığı nedir?", f"{n} = {bin(n)[2:]} (ikili)", bin(n)[2:], f"{n} = {bin(w)[2:]} (ikili)", bin(w)[2:], "", "technology")
+
+
+def t_leap(r):
+    y = r.randint(1800, 2400); leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+    why = (f"{y} sayısı 400'e tam bölünür" if y % 400 == 0 else f"{y} sayısı 100'e bölünür ama 400'e bölünmez" if y % 100 == 0
+           else f"{y} sayısı 4'e bölünür ve 100'e bölünmez" if y % 4 == 0 else f"{y} sayısı 4'e bölünmez")
+    bad = f"{y} sayısı 4'e bölündüğü için artık yıldır" if (y % 4 == 0 and not leap) else (f"{y} sayısı 4'e bölünmediği için artık yıl olmaz" if leap and y % 4 else f"{y} yılı artık yıl değildir" if leap else f"{y} sayısı 4'e bölündüğü için artık yıldır")
+    return f"{y} yılı artık yıl mıdır?", why, "Evet" if leap else "Hayır", bad, "Hayır" if leap else "Evet", "", "education"
+
+
+def t_age2(r):
+    b = r.randint(1940, 2015); y = r.randint(b + 1, b + 90)
+    return (f"{b} doğumlu biri {y} yılında kaç yaşında olur?", f"{y} − {b} = {y-b}", y - b, f"{y} + {b} = {y+b}", y + b, "yaş", "daily_life")
+
+
+def t_ctof(r):
+    c = 5 * r.randint(-4, 24); f = c * 9 // 5 + 32
+    return (f"{c} derece Celsius kaç derece Fahrenheit eder?", f"{c} × 9 ÷ 5 + 32 = {f}", f, f"{c} + 32 = {c+32}", c + 32, "derece Fahrenheit", "science")
+
+
+def t_kdv(r):
+    a = 5 * r.randint(2, 400); k = a // 5
+    return (f"KDV hariç fiyatı {a} TL olan bir ürüne yüzde 20 KDV eklenirse ürün kaç TL olur?", f"{a} × 20/100 = {k}; {a} + {k} = {a+k}", a + k,
+            f"{a} + 20 = {a+20}", a + 20, "TL", "business_economy")
+
+
+def t_interest(r):
+    a = 100 * r.randint(1, 100); pc = r.choice([5, 10, 20, 25]); t = r.randint(2, 6); good = a * pc // 100 * t
+    return (f"{a} TL anaparaya yıllık yüzde {pc} basit faizle {t} yıl sonra toplam kaç TL faiz kazanılır?", f"{a} × {pc}/100 × {t} = {good}", good,
+            f"{a} × {pc}/100 = {a*pc//100}", a * pc // 100, "TL", "business_economy")
+
+
+def t_feb(r):
+    y = r.randint(1900, 2100); leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+    return (f"{y} yılında Şubat ayı kaç gün çeker?", f"{y} yılı {'artık yıl' if leap else 'artık yıl değil'}; Şubat {29 if leap else 28} gün çeker", 29 if leap else 28,
+            f"{y} yılında Şubat {28 if leap else 29} gün çeker", 28 if leap else 29, "gün", "daily_life")
+
+
+def t_rem(r):
+    b = r.randint(3, 20); q = r.randint(2, 60); m = r.randint(1, b - 1); a = b * q + m
+    return (f"{a} sayısı {b} sayısına bölündüğünde kalan kaçtır?", f"{a} = {b} × {q} + {m}; kalan {m}", m, f"{a} ÷ {b} işleminin bölümü {q}; kalan {q}", q, "", "education")
+
+
+def t_parity(r):
+    n = r.randint(1, 99999); ev = n % 2 == 0
+    return (f"{n} sayısı tek mi çift mi?", f"son rakamı {n % 10} olduğu için {n} sayısı {'çift' if ev else 'tek'}", "Çift" if ev else "Tek",
+            f"{n} sayısı {'tek' if ev else 'çift'}", "Tek" if ev else "Çift", "", "education")
+
+
+def t_extreme(r):
+    ns = r.sample(range(10, 9999), 3); big = r.random() < 0.5
+    good, bad = (max(ns), min(ns)) if big else (min(ns), max(ns))
+    return (f"{ns[0]}, {ns[1]}, {ns[2]} sayılarından en {'büyüğü' if big else 'küçüğü'} hangisidir?", f"{good}", good, f"{bad}", bad, "", "education")
+
+
 ARITH = [t_sub, t_add, t_mul, t_div, t_pct, t_avg, t_time, t_unit, t_speed, t_geom, t_change, t_frac, t_cmp, t_age, t_save,
-         t_weekday, t_seq, t_even, t_dozen, t_century]
+         t_weekday, t_seq, t_even, t_dozen, t_century,
+         t_sq, t_sqrt, t_sum2, t_diff, t_mulp, t_divp, t_sumlist, t_gcd, t_lcm, t_prime, t_divis, t_digits, t_consec, t_prop, t_roman,
+         t_romanrev, t_binary, t_leap, t_age2, t_ctof, t_kdv, t_interest, t_feb, t_rem, t_parity, t_extreme]
 
 
 def arith_pair(r, fn):
     p, calc, c, wcalc, w, unit, topic = fn(r)
+    if w is None:
+        w = wcalc.rsplit("= ", 1)[1]
     u = f" {unit}" if unit else ""
     def form(cl, v):
         st = r.choice([0, 1, 2])
@@ -338,8 +495,64 @@ def k_fake(r):
 
 
 TASKS = [(k_plural, 150), (k_upper, 700), (k_lower, 400), (k_alpha, 800), (k_numsort, 600), (k_reverse, 250), (k_letters, 250),
-         (k_vowels, 250), (k_ordinal, 40), (k_monthnum, 12), (k_fake, 700)]
+         (k_vowels, 250), (k_ordinal, 40), (k_monthnum, 12), (k_fake, 1500)]
 ASCII = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+
+def sentences_from(rows):
+    out, seen = [], set()
+    for x in rows:
+        for sn in re.split(r"(?<=[.!?])\s+", x["response"].replace("\n", " ")):
+            sn = sn.strip()
+            if 25 <= len(sn) <= 170 and sn[-1] in ".!?" and len(sn.split()) >= 4 and not re.search(r"[`{}<>_*#|=+→←]|\d\.\d", sn) and sn not in seen:
+                seen.add(sn); out.append(sn)
+    return out
+
+
+def strip_p(w):
+    return w.strip(".,;:!?\"'()…-–")
+
+
+def sent_tasks(r, S, scale):
+    res = []
+    n = max(1, int(1200 * scale))
+    pick = lambda: r.sample(S, min(n, len(S)))
+    for sn in pick():
+        g, b = tr_upper(sn), sn.upper()
+        if g != b:
+            res.append((f"Şu cümleyi büyük harflerle yaz: {sn}", g, b, "bad_turkish", "language_tasks", "language_grammar"))
+    for sn in pick():
+        up = tr_upper(sn); g, b = tr_lower(up), up.lower()
+        if g != b:
+            res.append((f"Şu cümleyi küçük harflerle yaz: {up}", g, b, "bad_turkish", "language_tasks", "language_grammar"))
+    for sn in pick():
+        c = len(sn.split())
+        res.append((f"Şu cümlede kaç sözcük var?\n\n{sn}", r.choice([f"{c} sözcük var.", f"Cümlede {c} sözcük bulunuyor."]), f"{slip(r, c)} sözcük var.", "wrong_fact", "language_tasks", "language_grammar"))
+    for sn in pick():
+        ws = [strip_p(w) for w in sn.split() if strip_p(w)]
+        first = r.random() < 0.5
+        good, bad = (ws[0], ws[1]) if first else (ws[-1], ws[-2])
+        res.append((f"Şu cümlenin {'ilk' if first else 'son'} sözcüğünü yaz: {sn}", good, bad, "wrong_fact", "language_tasks", "language_grammar"))
+    for sn in pick():
+        ws = sn.rstrip(".!?").split()
+        if len(ws) >= 4:
+            good = " ".join(reversed(ws)); bad = ws[:]; i = r.randrange(len(bad) - 1); bad[i], bad[i + 1] = bad[i + 1], bad[i]
+            if " ".join(bad) != good:
+                res.append((f"Şu cümledeki sözcüklerin sırasını tersine çevir (son sözcük başa gelsin): {sn.rstrip('.!?')}", good, " ".join(bad), "wrong_fact", "language_tasks", "language_grammar"))
+    return res
+
+
+def multi_sentence_counts(r, rows, scale):
+    res = []
+    for x in rows:
+        t = x["response"]
+        if "\n" in t or not (60 <= len(t) <= 520) or re.search(r"\d\.|vb\.|yy\.|örn\.|Dr\.|Prof\.|[`{}]", t):
+            continue
+        k = len(re.findall(r"[.!?](?:\s|$)", t))
+        if 2 <= k <= 6:
+            res.append((f"Şu metinde kaç cümle var?\n\n{t}", f"{k} cümle var.", f"{slip(r, k)} cümle var.", "wrong_fact", "language_tasks", "language_grammar"))
+    r.shuffle(res)
+    return res[: max(1, int(len(res) * scale))]
 
 
 def main():
@@ -350,6 +563,7 @@ def main():
     scale = float(args[args.index("--scale") + 1]) if "--scale" in args else 1.0
     r = random.Random(int(args[args.index("--seed") + 1]) if "--seed" in args else 27)
     seen, out = set(), []
+    pchosen, pairs = {}, set()
     sub = os.path.join(folder, "submissions")
     for fn in sorted(os.listdir(sub)) if os.path.isdir(sub) else []:
         if fn.endswith(".jsonl") and fn != "auto.jsonl":
@@ -359,17 +573,25 @@ def main():
 
     def add(prompt, chosen, rejected, reason, cat, topic, method):
         k = norm(prompt)
-        if k in seen or norm(chosen) == norm(rejected) or chosen.strip() == rejected.strip():
+        if norm(chosen) == norm(rejected) or chosen.strip() == rejected.strip():
+            return False
+        if method == "derived":
+            # derived pairs may reuse a prompt (same chosen, a different flawed answer)
+            if (k in seen and pchosen.get(k) != norm(chosen)) or (k, norm(rejected)) in pairs:
+                return False
+        elif k in seen:
             return False
         if any(find_pii(x) & {"email", "phone", "tc_id", "iban", "card"} for x in (prompt, chosen, rejected)):
             return False
         seen.add(k)
+        pchosen.setdefault(k, norm(chosen))
+        pairs.add((k, norm(rejected)))
         out.append({"id": "auto-%05d" % (len(out) + 1), "prompt": prompt, "chosen": chosen, "rejected": rejected, "rejected_reason": reason,
                     "category": cat, "topic": topic, "contributor": "neptune", "origin": "ai-generated", "generator": GEN, "method": method})
         return True
 
     for fn in ARITH:
-        want, tries = max(1, int(300 * scale)), 0
+        want, tries = max(1, int(500 * scale)), 0
         got = 0
         while got < want and tries < want * 6:
             tries += 1
@@ -390,6 +612,24 @@ def main():
         for x in rows[: max(1, int(len(rows) * scale))]:
             prompt = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
             add(prompt, x["response"], x["response"].translate(ASCII), "bad_turkish", x["category"], x.get("topic", "other"), "derived")
+        allrows = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
+        for x in sent_tasks(r, sentences_from(allrows), scale):
+            add(*x, "template")
+        for x in multi_sentence_counts(r, allrows, scale):
+            add(*x, "template")
+        # truncated answers (incomplete) and answers to a different question (ignores_instruction)
+        for x in allrows:
+            t = x["response"]
+            ws = t.split()
+            if len(ws) >= 14 and "\n" not in t:
+                cut = " ".join(ws[: int(len(ws) * r.uniform(0.35, 0.6))]).rstrip(".,;:!?")
+                pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
+                add(pr, t, cut, "incomplete", x["category"], x.get("topic", "other"), "derived")
+            for _ in range(3):
+                o = r.choice(allrows)
+                if o["category"] != x["category"] or o["topic"] != x.get("topic"):
+                    pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
+                    add(pr, t, o["response"], "ignores_instruction", x["category"], x.get("topic", "other"), "derived")
     path = os.path.join(folder, "submissions", "auto.jsonl")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         for x in out:

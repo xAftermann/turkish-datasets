@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 from pii import find_pii  # noqa: E402
 
 REASONS = {"wrong_fact", "ignores_instruction", "bad_turkish", "unsafe_compliance", "over_refusal",
-           "hallucination", "rude_or_unhelpful", "too_vague", "verbose_padding"}
+           "hallucination", "rude_or_unhelpful", "too_vague", "verbose_padding", "incomplete"}
 REQUIRED = ["id", "prompt", "chosen", "rejected", "rejected_reason", "category", "topic",
             "contributor", "origin", "generator"]
 SIGNATURE = ("Prepared by xafterman · woldan · xaeonn · wno91x\nCommunity: https://discord.gg/6dAdB9UCun")
@@ -45,7 +45,7 @@ def load(folder):
     files = sorted(f for f in os.listdir(sub) if f.endswith(".jsonl"))
     if not files:
         sys.exit("no submissions/*.jsonl")
-    seen_ids, seen_prompts = set(), {}
+    seen_ids, seen_prompts, seen_pairs = set(), {}, set()
     for fn in files:
         for n, line in enumerate(open(os.path.join(sub, fn), encoding="utf-8"), 1):
             if not line.strip():
@@ -74,14 +74,18 @@ def load(folder):
             if norm(r["chosen"]) == norm(r["rejected"]):
                 errors.append(f"{loc}: chosen and rejected are the same")
             key = norm(r["prompt"])
-            if key in seen_prompts:
-                errors.append(f"{loc}: prompt already used in {seen_prompts[key]}")
-            seen_prompts[key] = loc
+            same_chosen = key in seen_prompts and seen_prompts[key][1] == norm(r["chosen"])
+            if key in seen_prompts and not (r.get("method") == "derived" and same_chosen):
+                errors.append(f"{loc}: prompt already used in {seen_prompts[key][0]}")
+            elif key in seen_prompts and (key, norm(r["rejected"])) in seen_pairs:
+                errors.append(f"{loc}: same prompt and rejected answer already used")
+            seen_prompts.setdefault(key, (loc, norm(r["chosen"])))
+            seen_pairs.add((key, norm(r["rejected"])))
             for fld in ("prompt", "chosen", "rejected"):
                 hard = find_pii(r[fld]) & {"email", "phone", "tc_id", "iban", "card"}
                 if hard:
                     errors.append(f"{loc}: personal data in {fld}: {', '.join(sorted(hard))}")
-            if not any(c in TR_CHARS for c in r["chosen"]) and len(r["chosen"]) > 120:
+            if r.get("method", "written") == "written" and not any(c in TR_CHARS for c in r["chosen"]) and len(r["chosen"]) > 120:
                 errors.append(f"{loc}: chosen has no Turkish characters, check the text")
             if r.get("method", "written") == "written" and len(r["chosen"]) < 2:
                 errors.append(f"{loc}: chosen too short")
