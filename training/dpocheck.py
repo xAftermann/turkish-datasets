@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "Qwen/Qwen2.5-0.5B-Instruct"
 EPOCHS = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 LR = float(sys.argv[3]) if len(sys.argv) > 3 else 5e-5
+TRAIN = sys.argv[4] if len(sys.argv) > 4 else "trainset.jsonl"
 BETA, BS, MAXLEN = 0.1, 8, 384
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 SAMPLES = ["Türkiye'nin başkenti neresidir ve neden Ankara seçilmiştir?",
@@ -100,8 +101,8 @@ def main():
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, use_kernels=False).to(dev)
     model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules="all-linear", task_type="CAUSAL_LM"))
-    sets = {k: load(f"test-{k}.jsonl") for k in ("written", "seen", "unseen")}
-    train = load("trainset.jsonl")
+    sets = {k: load(f"test-{k}.jsonl") for k in ("written", "seen", "unseen", "model")}
+    train = load(TRAIN)
     with model.disable_adapter():
         before = evaluate(model, tok, sets)
         gen0 = generate(model, tok)
@@ -139,7 +140,7 @@ def main():
     for q, a, b in zip(SAMPLES, gen0, gen1):
         print("\nQ:", q, "\n BEFORE:", a.replace("\n", " "), "\n AFTER :", b.replace("\n", " "))
     json.dump({"model": MODEL, "epochs": EPOCHS, "lr": LR, "train": len(train), "before": before, "after": after, "longer-wins baseline": base, "samples": [{"q": q, "before": a, "after": b} for q, a, b in zip(SAMPLES, gen0, gen1)]},
-              open(os.path.join(HERE, f"result-{LR}-{EPOCHS}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open(os.path.join(HERE, f"result-{LR}-{EPOCHS}-{os.path.basename(TRAIN)[:-6]}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

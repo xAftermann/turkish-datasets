@@ -5,6 +5,7 @@
 
 ## Datasets
 ### preference-tr (draft)
+- New method `onpolicy` (2,137 pairs): rejected = real answers of Qwen2.5-0.5B-Instruct, length-fitted to ours; new reason `weaker_model`. 35,754 pairs total, `balanced.jsonl` 7,087. DPO check: adding them lifts the held-out real-error test from 0.28 to 0.52 and the unseen-skill test from 0.43 to 0.61 (see training/README.md).
 - `training/`: leak-free split and a DPO before/after check (Qwen2.5-0.5B, GPU). Result: rule-based patterns are learned, no gain in general Turkish. `balanced.jsonl` now alternates rejected-longer/shorter pairs (4,950 pairs).
 - New `family` field (65 rules/sources) and `balanced.jsonl` (4,961 pairs: <=200 per family, <=3,000 per reason, all written pairs) so arithmetic does not dominate training. `prefs.py balanced` command.
 - Grown to 33,617 pairs: 27 new rule-based types (squares/roots, gcd/lcm, primes, divisibility, Roman numerals, binary, leap years, KDV, interest, ...), sentence tasks mined from our own synthetic-instruct-tr answers (casing, word/sentence count, first/last word, reversal), and derived pairs (cut-off answers, answers to another question; same prompt may now repeat in derived pairs with the same chosen). New reason `incomplete`. ~69% of pairs are `wrong_fact`; filter by `method`/`rejected_reason`.

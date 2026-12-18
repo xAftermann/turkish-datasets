@@ -27,11 +27,12 @@ sys.path.insert(0, HERE)
 from pii import find_pii  # noqa: E402
 
 REASONS = {"wrong_fact", "ignores_instruction", "bad_turkish", "unsafe_compliance", "over_refusal",
-           "hallucination", "rude_or_unhelpful", "too_vague", "verbose_padding", "incomplete"}
+           "hallucination", "rude_or_unhelpful", "too_vague", "verbose_padding", "incomplete", "weaker_model"}
 REQUIRED = ["id", "prompt", "chosen", "rejected", "rejected_reason", "category", "topic",
             "contributor", "origin", "generator"]
 SIGNATURE = ("Prepared by xafterman · woldan · xaeonn · wno91x\nCommunity: https://discord.gg/6dAdB9UCun")
-METHODS = {"written", "template", "derived"}
+KEEPALL = {"written", "onpolicy"}  # kept whole in balanced.jsonl
+METHODS = {"written", "template", "derived", "onpolicy"}
 ID_RE = re.compile(r"^[a-z0-9]+-\d{4,}$")
 TR_CHARS = set("çğıöşüÇĞİÖŞÜ")
 
@@ -76,7 +77,7 @@ def load(folder):
                 errors.append(f"{loc}: chosen and rejected are the same")
             key = norm(r["prompt"])
             same_chosen = key in seen_prompts and seen_prompts[key][1] == norm(r["chosen"])
-            if key in seen_prompts and not (r.get("method") == "derived" and same_chosen):
+            if key in seen_prompts and not (r.get("method") in ("derived", "onpolicy") and same_chosen):
                 errors.append(f"{loc}: prompt already used in {seen_prompts[key][0]}")
             elif key in seen_prompts and (key, norm(r["rejected"])) in seen_pairs:
                 errors.append(f"{loc}: same prompt and rejected answer already used")
@@ -122,7 +123,7 @@ def cmd_balanced(folder, cap):
     r = random.Random(27)
     fam = {}
     for x in rows:
-        fam.setdefault(x.get("family", "written") if x.get("method", "written") != "written" else "written", []).append(x)
+        fam.setdefault(x.get("family", "written") if x.get("method", "written") not in KEEPALL else "written", []).append(x)
     out = []
     for k, v in sorted(fam.items()):
         if k != "written":
@@ -132,7 +133,7 @@ def cmd_balanced(folder, cap):
     # no rejected_reason may exceed reason_cap rule-based pairs
     kept, used = [], Counter()
     for x in out:
-        if x.get("method", "written") != "written":
+        if x.get("method", "written") not in KEEPALL:
             if used[x["rejected_reason"]] >= 3000:
                 continue
             used[x["rejected_reason"]] += 1
@@ -142,7 +143,7 @@ def cmd_balanced(folder, cap):
         for x in out:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     rc = Counter(x["rejected_reason"] for x in out)
-    print(f"{len(out)} pairs in {len(fam)} families (cap {cap} per family and 3000 per reason, all written pairs kept, rejected-longer share {sum(len(x['rejected']) > len(x['chosen']) for x in out) / len(out):.2f})")
+    print(f"{len(out)} pairs in {len(fam)} families (cap {cap} per family and 3000 per reason, all written and onpolicy pairs kept, rejected-longer share {sum(len(x['rejected']) > len(x['chosen']) for x in out) / len(out):.2f})")
     print(dict(rc.most_common()))
 
 
@@ -257,7 +258,8 @@ def main():
     json.dump(stats, open(os.path.join(folder, "stats.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     mtab = ["", "## Methods (filter on the `method` field)", "| method | pairs | what it is |", "|---|---|---|"]
     desc = {"written": "hand-written pairs, free-form topics", "template": "rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration)",
-            "derived": "chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped"}
+            "derived": "chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped",
+            "onpolicy": "chosen = our answer (synthetic-instruct-tr or hand-written pair), rejected = a real answer of a small open model (Qwen2.5-0.5B-Instruct, Apache-2.0), not constructed"}
     for k, v in methods.most_common():
         mtab.append(f"| {k} | {v} | {desc.get(k, '')} |")
     mtab += ["", "Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. "

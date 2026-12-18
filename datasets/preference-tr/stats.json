@@ -1,12 +1,14 @@
 {
-  "pairs": 33617,
+  "pairs": 35754,
   "methods": {
     "template": 29431,
     "derived": 3906,
-    "written": 280
+    "written": 280,
+    "onpolicy": 2137
   },
   "families": {
     "offtopic": 2521,
+    "qwen05": 2137,
     "upper": 1804,
     "lower": 1590,
     "fake": 1500,
@@ -82,30 +84,32 @@
     "over_refusal": 34,
     "rude_or_unhelpful": 15,
     "too_vague": 19,
-    "verbose_padding": 15
+    "verbose_padding": 15,
+    "weaker_model": 2137
   },
   "categories": {
-    "reasoning": 19431,
-    "language_tasks": 9300,
-    "general_qa": 746,
-    "safety": 1905,
-    "rewriting": 152,
-    "information_extraction": 194,
-    "creative_writing": 294,
-    "classification": 239,
-    "dialogue": 362,
-    "summarization": 296,
-    "coding": 126,
-    "brainstorming": 195,
-    "closed_qa": 168,
-    "open_qa": 209
+    "reasoning": 19586,
+    "language_tasks": 9509,
+    "general_qa": 1122,
+    "safety": 2239,
+    "rewriting": 248,
+    "information_extraction": 276,
+    "creative_writing": 425,
+    "classification": 340,
+    "dialogue": 508,
+    "summarization": 431,
+    "coding": 192,
+    "brainstorming": 287,
+    "closed_qa": 237,
+    "open_qa": 354
   },
-  "median_chosen_chars": 34,
-  "median_rejected_chars": 33,
-  "rejected_longer_share": 0.318,
+  "median_chosen_chars": 35,
+  "median_rejected_chars": 34,
+  "rejected_longer_share": 0.332,
   "rejected_longer_by_method": {
     "template": 0.318,
     "derived": 0.322,
-    "written": 0.35
+    "written": 0.35,
+    "onpolicy": 0.541
   }
 }
