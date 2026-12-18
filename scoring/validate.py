@@ -26,7 +26,7 @@ def load_blocklist():
 
 CATEGORIES = {"general_qa", "open_qa", "closed_qa", "classification", "summarization",
               "information_extraction", "brainstorming", "creative_writing",
-              "reasoning", "rewriting", "language_tasks", "coding"}
+              "reasoning", "rewriting", "language_tasks", "coding", "safety", "dialogue"}
 TOPICS = {"daily_life", "health", "education", "technology", "law_government", "history",
           "geography", "culture_arts", "sports", "food", "business_economy", "science",
           "nature", "language_grammar", "other"}

@@ -5,13 +5,13 @@
 ## Overview
 - **Task:** instruction tuning (SFT) / QA
 - **Language:** Turkish (tr)
-- **Size:** 573 records, 121,432 characters, ~20,180 tokens
+- **Size:** 656 records, 159,662 characters, ~25,870 tokens
 - **Format:** JSONL
 - **License:** CC-BY-4.0
 - **Version:** 0.1.0
 
 ## Source & Provenance
-- **573 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
+- **656 records (100.0%) are AI-generated** (claude-sonnet-5-5). They are marked `origin: ai-generated` with a `generator` field in every record. They are not human-written.
 - Copyright in AI output is uncertain in many jurisdictions, and the generator's terms of use may limit using the output to train other models. Check both before training or redistributing.
 - Model-generated (claude-sonnet-5-5), not human-written. Legal checks pending.
 - Processing: automated validation (schema, Turkish characters, personal data, duplicates) (no human spot-check done yet), merge, quality scoring.
@@ -33,32 +33,34 @@
 
 ## Statistics
 - Instruction length (chars): median 51, max 167
-- Response length (chars): median 148, max 445
+- Response length (chars): median 164, max 905
 
 | Category | Records | Share |
 |---|---|---|
-| general_qa | 118 | 20.6% |
-| language_tasks | 70 | 12.2% |
-| reasoning | 68 | 11.9% |
-| summarization | 52 | 9.1% |
-| creative_writing | 47 | 8.2% |
-| classification | 43 | 7.5% |
-| information_extraction | 40 | 7.0% |
-| closed_qa | 32 | 5.6% |
-| coding | 31 | 5.4% |
-| brainstorming | 28 | 4.9% |
-| rewriting | 27 | 4.7% |
-| open_qa | 17 | 3.0% |
+| general_qa | 122 | 18.6% |
+| reasoning | 73 | 11.1% |
+| language_tasks | 70 | 10.7% |
+| summarization | 52 | 7.9% |
+| creative_writing | 49 | 7.5% |
+| classification | 43 | 6.6% |
+| information_extraction | 40 | 6.1% |
+| closed_qa | 32 | 4.9% |
+| brainstorming | 32 | 4.9% |
+| safety | 31 | 4.7% |
+| coding | 31 | 4.7% |
+| open_qa | 28 | 4.3% |
+| rewriting | 27 | 4.1% |
+| dialogue | 26 | 4.0% |
 
 ## Quality Score
-**Total: 71.5/100: Grade B**  (scaled: label criterion not applicable)
+**Total: 72.5/100: Grade B**  (scaled: label criterion not applicable)
 
 | Criterion | Max | Score |
 |---|---|---|
 | License / legal | 20 | 8 |
 | Cleanliness | 20 | 20.0 |
-| Turkish correctness | 15 | 14.29 |
-| Diversity / coverage | 15 | 12.51 |
+| Turkish correctness | 15 | 14.38 |
+| Diversity / coverage | 15 | 13.25 |
 | Label quality | 15 | n/a |
 | Dedup / contamination | 10 | 6.0 |
 | Documentation | 5 | 0.0 |
@@ -81,6 +83,7 @@ Machine-readable: `quality-report.json`, `coverage.json`
 | Evaluation / benchmark | ❌ | Needs human-verified labels and a clean benchmark overlap check. |
 
 ## Known Limitations & Biases
+- Under-represented vs. target: dialogue (multi-turn)
 - Not exhaustively fact-checked; medical, legal and financial answers are general information only.
 - AI-generated parts can contain factual errors, a uniform style, and the generator's own biases.
 - Small by pretraining standards; best used for fine-tuning, evaluation of style, or as seed data.

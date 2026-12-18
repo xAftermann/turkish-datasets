@@ -23,20 +23,22 @@ KEEP = ["id", "instruction", "input", "response", "category", "topic", "difficul
         "origin", "generator"]
 
 TARGETS = {
-    "category_group": {"qa": (0.30, "general_qa+open_qa+closed_qa"),
-                       "cls_ie": (0.15, "classification+information_extraction"),
-                       "summ": (0.10, "summarization"),
-                       "creative": (0.15, "brainstorming+creative_writing"),
-                       "reasoning": (0.10, "reasoning"),
-                       "language": (0.15, "rewriting+language_tasks"),
-                       "coding": (0.05, "coding")},
+    "category_group": {"qa": (0.27, "general_qa+open_qa+closed_qa"),
+                       "cls_ie": (0.13, "classification+information_extraction"),
+                       "summ": (0.08, "summarization"),
+                       "creative": (0.13, "brainstorming+creative_writing"),
+                       "reasoning": (0.09, "reasoning"),
+                       "language": (0.13, "rewriting+language_tasks"),
+                       "coding": (0.04, "coding"),
+                       "safety": (0.06, "safety (refusal, honesty, caution)"),
+                       "dialogue": (0.07, "dialogue (multi-turn)")},
     "difficulty": {"easy": 0.30, "medium": 0.45, "hard": 0.25},
     "register": {"formal": 0.60, "informal": 0.40},
 }
 GROUP = {"general_qa": "qa", "open_qa": "qa", "closed_qa": "qa", "classification": "cls_ie",
          "information_extraction": "cls_ie", "summarization": "summ", "brainstorming": "creative",
          "creative_writing": "creative", "reasoning": "reasoning", "rewriting": "language",
-         "language_tasks": "language", "coding": "coding"}
+         "language_tasks": "language", "coding": "coding", "safety": "safety", "dialogue": "dialogue"}
 
 
 def load_acceptances():

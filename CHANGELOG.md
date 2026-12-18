@@ -6,6 +6,7 @@
 ## Datasets
 ### synthetic-instruct-tr (draft, unreviewed, not a release)
 - Draft 2 (2026-12-18): 573 records from 9 files (`neptune.jsonl`, `neptune2.jsonl` ... `neptune9.jsonl`), all model-generated (`claude-sonnet-5-5`). Added coding, reasoning, rewriting and language-task categories.
+- Draft 3: `neptune10.jsonl` (83 records): new categories `safety` and `dialogue`, plus long multi-paragraph answers. Total 656.
 - Fixes after external review: record 0467 (Ankara became capital on 13 Oct 1923, Republic declared 29 Oct 1923); difficulty labels redefined and 77 records relabeled; `register` dropped from coding records (not meaningful there); one license (CC BY 4.0) in README, DATA-LICENSE, meta and card; card use-case table no longer marks SFT as unfit; `quality-report.json` no longer stores a temp path.
 
 ### community-instruct-tr
