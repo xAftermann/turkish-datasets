@@ -44,3 +44,8 @@ All commands run from `turkish-datasets/` through `python tdc.py <command>`. Run
 
 Prepared by xafterman · woldan · xaeonn · wno91x
 Community: https://discord.gg/6dAdB9UCun
+
+## Spot-check for model-generated data
+`python tdc.py review-set datasets/<name> --n 100` draws one mixed sample over all submission files into `reviews/set.csv` (columns correct, turkish_ok, no_pii; no 'original' column because a human cannot check authorship of model output). A person fills y/n, then `python tdc.py review-score datasets/<name>/reviews/set.csv --meta datasets/<name>/meta.json`. The result covers every file by hash; editing any file afterwards invalidates it. The reviewer must be a person, not the model that wrote the data.
+
+Signed: xafterman · woldan · xaeonn · wno91x

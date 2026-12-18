@@ -58,12 +58,15 @@ def review_ok(folder, fp):
     stem = os.path.splitext(os.path.basename(fp))[0]
     rp = os.path.join(folder, "reviews", stem + ".result.json")
     if not os.path.exists(rp):
-        return "no review result (run review.py sample/score)"
+        rp = os.path.join(folder, "reviews", "set.result.json")  # dataset-wide spot-check
+        if not os.path.exists(rp):
+            return "no review result (run review.py sample/score or sample-set/score)"
     res = json.load(open(rp, encoding="utf-8"))
     if res.get("status") != "pass":
         return "spot-check failed"
-    if res.get("sha256") != sha256_file(fp):
-        return "file changed after review, review again"
+    expected = res["files"].get(os.path.basename(fp)) if "files" in res else res.get("sha256")
+    if expected != sha256_file(fp):
+        return "file changed after review (or not covered by the set sample), review again"
     return None
 
 

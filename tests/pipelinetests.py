@@ -276,6 +276,58 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("are AI-generated", card)
         self.assertIn("not human-written", card)
 
+    def make_ai_dataset(self):
+        os.remove(self.sub)
+        for n, (a, b) in enumerate([(1, 21), (21, 41)]):
+            rows = []
+            for i in range(a, b):
+                r = rec(i, handle="aibot%d" % n, origin="ai-generated", generator="test-model",
+                        instruction=f"Başka bir deneme sorusu {i}: bu konuda kısaca bilgi verir misin?",
+                        response=f"Bu deneme cevabı {i} numaralı kayıt için yazılmıştır ve yalnızca araç testinde kullanılır.")
+                r.pop("original_work"); r.pop("agreement")
+                rows.append(r)
+            write_jsonl(os.path.join(self.ds, "submissions", "aibot%d.jsonl" % n), rows)
+
+    def fill_set(self, value="y"):
+        path = os.path.join(self.ds, "reviews", "set.csv")
+        rows = list(csv.reader(open(path, encoding="utf-8-sig", newline="")))
+        head = rows[0]
+        self.assertNotIn("original", head)           # a human cannot verify "written by a human" for model output
+        idx = [head.index(c) for c in ("correct", "turkish_ok", "no_pii")]
+        for r in rows[1:]:
+            for i in idx:
+                r[i] = value
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
+            csv.writer(f).writerows(rows)
+
+    def test_sample_set_covers_all_ai_files(self):
+        self.make_ai_dataset()
+        r = self.tool("review.py", "sample-set", self.ds, "--n", "10", "--seed", "3")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.fill_set("y")
+        r = self.tool("review.py", "score", os.path.join(self.ds, "reviews", "set.csv"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        b = self.tool("build.py", self.ds)
+        self.assertEqual(b.returncode, 0, b.stdout + b.stderr)
+        rows = [json.loads(l) for l in open(os.path.join(self.ds, "data.jsonl"), encoding="utf-8")]
+        self.assertEqual(len(rows), 40)
+
+    def test_sample_set_edit_invalidates_and_fail_blocks(self):
+        self.make_ai_dataset()
+        self.tool("review.py", "sample-set", self.ds, "--n", "10", "--seed", "3")
+        self.fill_set("y")
+        self.tool("review.py", "score", os.path.join(self.ds, "reviews", "set.csv"))
+        write_jsonl(os.path.join(self.ds, "submissions", "aibot0.jsonl"),
+                    [json.loads(l) for l in open(os.path.join(self.ds, "submissions", "aibot0.jsonl"), encoding="utf-8")][:-1])
+        b = self.tool("build.py", self.ds)
+        self.assertIn("aibot0.jsonl: file changed after review", b.stdout)
+        self.assertNotIn("aibot1.jsonl: file changed", b.stdout)
+        self.tool("review.py", "sample-set", self.ds, "--n", "10", "--seed", "4")
+        self.fill_set("n")
+        r = self.tool("review.py", "score", os.path.join(self.ds, "reviews", "set.csv"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("spot-check failed", self.tool("build.py", self.ds).stdout)
+
     def test_ai_license_points(self):
         data = os.path.join(self.tmp, "d.jsonl")
         write_jsonl(data, [{"text": f"Bu bir deneme cümlesidir ve numarası {i} olan kayıt için yazıldı."} for i in range(30)])

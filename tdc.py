@@ -4,6 +4,7 @@
 
   python tdc.py validate <file.jsonl>
   python tdc.py review-sample <submissions/handle.jsonl> [--rate 0.1]
+  python tdc.py review-set <datasets/name> [--n 100]   (one sample over all files, for model-generated data)
   python tdc.py review-score  <reviews/handle.csv> [--meta datasets/x/meta.json]
   python tdc.py contamination <data.jsonl> <bench.jsonl> ... [--meta ...]
   python tdc.py build <datasets/x>
@@ -21,6 +22,7 @@ S = os.path.join(ROOT, "scoring")
 CMDS = {
     "validate": [os.path.join(S, "validate.py")],
     "review-sample": [os.path.join(S, "review.py"), "sample"],
+    "review-set": [os.path.join(S, "review.py"), "sample-set"],
     "review-score": [os.path.join(S, "review.py"), "score"],
     "contamination": [os.path.join(S, "contamination.py")],
     "build": [os.path.join(S, "build.py")],
