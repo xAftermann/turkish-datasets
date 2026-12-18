@@ -1,6 +1,6 @@
 # preference-tr
 
-- **Pairs:** 10239
+- **Pairs:** 10409
 - **License:** CC-BY-4.0
 - **Language:** Turkish (tr)
 - **Task:** preference tuning (DPO / reward models)
@@ -25,25 +25,25 @@ The `rejected` text is written on purpose with one specific flaw (`rejected_reas
 |---|---|---|
 | template | 9310 | rule-based pairs with a checkable answer (arithmetic, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration) |
 | derived | 819 | chosen = an answer from synthetic-instruct-tr, rejected = the same answer with ç ğ ı ö ş ü stripped |
-| written | 110 | hand-written pairs, free-form topics |
+| written | 280 | hand-written pairs, free-form topics |
 
 Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. Weight or filter by `method` when training.
 
 ## Statistics
-- Median chosen length: 31 chars, rejected: 30 chars
-- Share of pairs where rejected is longer than chosen: 25% overall; by method: template 27%, derived 0%, written 46%. Length alone should not separate chosen from rejected; check this before training.
+- Median chosen length: 31 chars, rejected: 31 chars
+- Share of pairs where rejected is longer than chosen: 25% overall; by method: template 27%, derived 0%, written 35%. Length alone should not separate chosen from rejected; check this before training.
 
 | Rejected reason | Pairs |
 |---|---|
 | wrong_fact | 6213 |
-| bad_turkish | 2882 |
-| hallucination | 714 |
-| ignores_instruction | 385 |
+| bad_turkish | 2894 |
+| hallucination | 742 |
+| ignores_instruction | 438 |
+| unsafe_compliance | 39 |
+| over_refusal | 34 |
+| too_vague | 19 |
+| rude_or_unhelpful | 15 |
 | verbose_padding | 15 |
-| too_vague | 9 |
-| unsafe_compliance | 8 |
-| over_refusal | 7 |
-| rude_or_unhelpful | 6 |
 
 ## Known limits
 - Small, single generator, no human review yet. Facts in chosen answers are not independently verified.

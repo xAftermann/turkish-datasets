@@ -5,6 +5,7 @@
 
 ## Datasets
 ### preference-tr (draft)
+- Written pairs 110 -> 280: +170 on harmful-request refusal (rejected goes along, kept vague), over-refusal of harmless safety-adjacent questions, false premises / invented names / real-time questions, and strict instruction following (word limits, format, banned words). Total 10,409.
 - Grown to 10,239 pairs with a new `method` field: 110 written, 9,310 rule-based (`pairgen.py`: 20 arithmetic/reasoning types, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration), 819 derived (diacritic stripping from synthetic-instruct-tr). Rule-based pairs are formulaic and skew to arithmetic (wrong_fact ~60%); filter by `method`. `prefs.py sample`/`score` added for a 100-row human review sheet.
 - 110 model-generated preference pairs with a named flaw per rejected answer. New reason `verbose_padding` and long wrong answers; rejected is longer in 46% of pairs (was 27%). New tool `prefs.py` (`tdc.py prefs check`).
 

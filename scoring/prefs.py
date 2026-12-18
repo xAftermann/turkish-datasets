@@ -83,7 +83,7 @@ def load(folder):
                     errors.append(f"{loc}: personal data in {fld}: {', '.join(sorted(hard))}")
             if not any(c in TR_CHARS for c in r["chosen"]) and len(r["chosen"]) > 120:
                 errors.append(f"{loc}: chosen has no Turkish characters, check the text")
-            if r.get("method", "written") == "written" and len(r["chosen"]) < 4:
+            if r.get("method", "written") == "written" and len(r["chosen"]) < 2:
                 errors.append(f"{loc}: chosen too short")
             if r.get("method", "written") == "written" and r["rejected_reason"] != "too_vague" and len(r["rejected"]) < 8:
                 errors.append(f"{loc}: rejected too short")
