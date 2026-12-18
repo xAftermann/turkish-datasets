@@ -5,6 +5,7 @@
     "neptune11.jsonl": "f052581fe745cff0816ddc08d8a4d5663872a02b4c3a6b16ead0498853014ccf",
     "neptune12.jsonl": "805c150f3d265c6b5aaef304fe8c8ec0603ddc04e24b445be41aa26706b3d317",
     "neptune13.jsonl": "9153aaef29a8b96581306de0ad11afa9de787fda9b229df0bb433b6857d8fb20",
+    "neptune14.jsonl": "6fdaef3d4484d8ecf3d39b0bc2c62ccc7207a458a10e5e549437da2fd8423bf2",
     "neptune2.jsonl": "8baf05a937fd14a42f88bd069741d43ccd4937a0d81a65e3f2db597f18c2610a",
     "neptune3.jsonl": "4bb97948dbced9776d6427968bbeb279a0989408a758851c209f7b35c23c7727",
     "neptune4.jsonl": "cff9953f4c78d458f0c695dfec15f844e947ba38c472cfc07633f8086565c649",
@@ -14,9 +15,9 @@
     "neptune8.jsonl": "b7525fd9870c01c25e6c2cd17f8caed1759dd48090ba29ac928cb2d2b23f6f8a",
     "neptune9.jsonl": "e416654316fd15d24c2e2e6f231c6bf28dfa25ddcca6a0efabf0be45542211b5"
   },
-  "seed": 1805812278,
+  "seed": 3454303746,
   "sampled": 100,
-  "total": 820,
+  "total": 868,
   "checks": [
     "correct",
     "turkish_ok",
