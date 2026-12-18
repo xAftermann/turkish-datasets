@@ -16,7 +16,7 @@ Each dataset is quality-scored (see [`scoring/RUBRIC.md`](scoring/RUBRIC.md)) an
 | 6 | Clean Turkish web text | Pretraining | n/a | n/a | n/a | planned |
 | 7 | Turkish speech | ASR | n/a | n/a | n/a | planned |
 
-Licenses: data under CC BY 4.0 ([DATA-LICENSE.md](DATA-LICENSE.md)), tools under MIT ([LICENSE](LICENSE)).
+Licenses: data under CC BY 4.0 with one condition, credit our Discord ([DATA-LICENSE.md](DATA-LICENSE.md)). Tools under MIT ([LICENSE](LICENSE)).
 The 61.6 score is low on purpose: lawyer review, human spot-check and contamination check are not done yet.
 
 ## Docs
