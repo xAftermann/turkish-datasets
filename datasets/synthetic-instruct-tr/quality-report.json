@@ -1,0 +1,48 @@
+{
+  "file": "C:\\Users\\user\\AppData\\Local\\Temp\\tmp09kj5pkj\\scored.jsonl",
+  "records": 221,
+  "tokens": 8628,
+  "unique_tokens": 3805,
+  "metrics": {
+    "empty": 0,
+    "short": 0,
+    "mojibake": 0,
+    "html": 0,
+    "pii_suspect": 0,
+    "url_only": 0,
+    "control_chars": 0,
+    "turkish_rate": 0.9638,
+    "duplicate_rate": 0.0,
+    "unique_record_ratio": 1.0,
+    "length_cv": 0.336,
+    "label_distribution": {}
+  },
+  "scores": {
+    "cleanliness": 20.0,
+    "turkish": 14.46,
+    "diversity": 11.89,
+    "label_quality": null,
+    "dedup": 6.0,
+    "license": 0,
+    "documentation": 0.0
+  },
+  "total": 61.6,
+  "grade": "C",
+  "scaled_to_100": true,
+  "pending_manual": [
+    "benchmark_overlap_checked",
+    "license (unknown/unlisted => 0, do NOT publish)",
+    "documentation_score"
+  ],
+  "recommended_use": {
+    "pretraining": "no",
+    "sft": "no",
+    "dpo_rlhf": "no",
+    "classification": "no",
+    "qa": "no",
+    "translation": "no",
+    "asr_tts": "no",
+    "embedding_retrieval": "no",
+    "evaluation": "no"
+  }
+}

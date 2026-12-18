@@ -1,0 +1,11 @@
+{
+  "name": "synthetic-instruct-tr",
+  "version": "0.1.0",
+  "summary_tr": "Türkçe talimat-cevap çiftlerinden oluşan sentetik veriseti.",
+  "source_note": "",
+  "license": null,
+  "rights_basis": "ai-generated",
+  "ai_terms_reviewed": false,
+  "agreement_lawyer_reviewed": false,
+  "documentation_score": 0
+}

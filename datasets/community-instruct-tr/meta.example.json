@@ -1,0 +1,11 @@
+{
+  "name": "community-instruct-tr",
+  "version": "0.1.0",
+  "summary_tr": "Topluluk tarafından yazılmış özgün Türkçe talimat-cevap çiftleri.",
+  "source_note": "",
+  "license": null,
+  "rights_basis": "contributor-assignment",
+  "acceptances_complete": false,
+  "agreement_lawyer_reviewed": false,
+  "documentation_score": 0
+}

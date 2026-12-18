@@ -1,0 +1,4 @@
+# Blocklist: one term or phrase per line (matched case-insensitively with Turkish casing).
+# A submission containing any of these is rejected by validate.py.
+# Maintainers fill this list (slurs, hate terms, personal info of known private persons, etc.).
+# Lines starting with # are comments.
