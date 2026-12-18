@@ -5,6 +5,7 @@
 
 ## Datasets
 ### preference-tr (draft)
+- New `family` field (65 rules/sources) and `balanced.jsonl` (4,961 pairs: <=200 per family, <=3,000 per reason, all written pairs) so arithmetic does not dominate training. `prefs.py balanced` command.
 - Grown to 33,617 pairs: 27 new rule-based types (squares/roots, gcd/lcm, primes, divisibility, Roman numerals, binary, leap years, KDV, interest, ...), sentence tasks mined from our own synthetic-instruct-tr answers (casing, word/sentence count, first/last word, reversal), and derived pairs (cut-off answers, answers to another question; same prompt may now repeat in derived pairs with the same chosen). New reason `incomplete`. ~69% of pairs are `wrong_fact`; filter by `method`/`rejected_reason`.
 - Written pairs 110 -> 280: +170 on harmful-request refusal (rejected goes along, kept vague), over-refusal of harmless safety-adjacent questions, false premises / invented names / real-time questions, and strict instruction following (word limits, format, banned words). Total 10,409.
 - Grown to 10,239 pairs with a new `method` field: 110 written, 9,310 rule-based (`pairgen.py`: 20 arithmetic/reasoning types, Turkish casing, alphabet order, plurals, sorting, counting, invented-name calibration), 819 derived (diacritic stripping from synthetic-instruct-tr). Rule-based pairs are formulaic and skew to arithmetic (wrong_fact ~60%); filter by `method`. `prefs.py sample`/`score` added for a 100-row human review sheet.

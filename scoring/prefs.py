@@ -4,6 +4,7 @@
 
   python prefs.py sample <datasets/name> [n]  draw a mixed sample for human review (reviews/set.csv)
   python prefs.py score <reviews/set.csv>     score the filled sheet
+  python prefs.py balanced <datasets/name> [cap]  write balanced.jsonl (cap pairs per family)
   python prefs.py check <datasets/name>   validate every file in submissions/, write data.jsonl,
                                           stats.json and DATASET-CARD.md
 
@@ -99,6 +100,39 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
+def cmd_balanced(folder, cap):
+    data = os.path.join(folder, "data.jsonl")
+    if not os.path.exists(data):
+        sys.exit("run check first")
+    rows = [json.loads(l) for l in open(data, encoding="utf-8") if l.strip()]
+    r = random.Random(27)
+    fam = {}
+    for x in rows:
+        fam.setdefault(x.get("family", "written") if x.get("method", "written") != "written" else "written", []).append(x)
+    out = []
+    for k, v in sorted(fam.items()):
+        if k != "written":
+            r.shuffle(v)
+            v = v[:cap]
+        out += v
+    r.shuffle(out)
+    # no rejected_reason may exceed reason_cap rule-based pairs
+    kept, used = [], Counter()
+    for x in out:
+        if x.get("method", "written") != "written":
+            if used[x["rejected_reason"]] >= 3000:
+                continue
+            used[x["rejected_reason"]] += 1
+        kept.append(x)
+    out = kept
+    with open(os.path.join(folder, "balanced.jsonl"), "w", encoding="utf-8", newline="\n") as f:
+        for x in out:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    rc = Counter(x["rejected_reason"] for x in out)
+    print(f"{len(out)} pairs in {len(fam)} families (cap {cap} per family and 3000 per reason, all written pairs kept)")
+    print(dict(rc.most_common()))
+
+
 def cmd_sample(folder, n):
     data = os.path.join(folder, "data.jsonl")
     if not os.path.exists(data):
@@ -174,6 +208,8 @@ def cmd_score(csv_path):
 
 
 def main():
+    if len(sys.argv) >= 3 and sys.argv[1] == "balanced":
+        return cmd_balanced(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 200)
     if len(sys.argv) >= 3 and sys.argv[1] == "sample":
         return cmd_sample(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 100)
     if len(sys.argv) == 3 and sys.argv[1] == "score":
@@ -200,7 +236,7 @@ def main():
     rl = [len(r["rejected"]) for r in rows]
     longer = sum(1 for a, b in zip(cl, rl) if b > a) / len(rows)
     methods = Counter(r.get("method", "written") for r in rows)
-    stats = {"pairs": len(rows), "methods": dict(methods), "rejected_reasons": dict(reasons), "categories": dict(cats),
+    stats = {"pairs": len(rows), "methods": dict(methods), "families": dict(Counter(r.get("family", "written") for r in rows).most_common()), "rejected_reasons": dict(reasons), "categories": dict(cats),
              "median_chosen_chars": int(statistics.median(cl)), "median_rejected_chars": int(statistics.median(rl)),
              "rejected_longer_share": round(longer, 3),
              "rejected_longer_by_method": {m: round(sum(1 for r in rows if r.get("method", "written") == m and len(r["rejected"]) > len(r["chosen"])) / c, 3)
@@ -213,6 +249,10 @@ def main():
         mtab.append(f"| {k} | {v} | {desc.get(k, '')} |")
     mtab += ["", "Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. "
              "Weight or filter by `method` when training."]
+    mtab += ["", f"## Families", f"{len(stats['families'])} families (the rule or source a pair came from, field `family`). "
+             "The biggest ones: " + ", ".join(f"{k} {v}" for k, v in list(stats["families"].items())[:6]) + ". "
+             "`python tdc.py prefs balanced <folder> [cap]` writes `balanced.jsonl` with at most `cap` pairs per family (default 200) and all written pairs, "
+             "and at most 3,000 pairs per `rejected_reason`, so no single rule dominates training."]
     L = [f"# {meta.get('name', os.path.basename(os.path.abspath(folder)))}",
          "", f"- **Pairs:** {len(rows)}", f"- **License:** {meta.get('license') or 'TBD'}",
          "- **Language:** Turkish (tr)", "- **Task:** preference tuning (DPO / reward models)",

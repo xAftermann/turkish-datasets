@@ -520,25 +520,25 @@ def sent_tasks(r, S, scale):
     for sn in pick():
         g, b = tr_upper(sn), sn.upper()
         if g != b:
-            res.append((f"Şu cümleyi büyük harflerle yaz: {sn}", g, b, "bad_turkish", "language_tasks", "language_grammar"))
+            res.append((f"Şu cümleyi büyük harflerle yaz: {sn}", g, b, "bad_turkish", "language_tasks", "language_grammar", "upper"))
     for sn in pick():
         up = tr_upper(sn); g, b = tr_lower(up), up.lower()
         if g != b:
-            res.append((f"Şu cümleyi küçük harflerle yaz: {up}", g, b, "bad_turkish", "language_tasks", "language_grammar"))
+            res.append((f"Şu cümleyi küçük harflerle yaz: {up}", g, b, "bad_turkish", "language_tasks", "language_grammar", "lower"))
     for sn in pick():
         c = len(sn.split())
-        res.append((f"Şu cümlede kaç sözcük var?\n\n{sn}", r.choice([f"{c} sözcük var.", f"Cümlede {c} sözcük bulunuyor."]), f"{slip(r, c)} sözcük var.", "wrong_fact", "language_tasks", "language_grammar"))
+        res.append((f"Şu cümlede kaç sözcük var?\n\n{sn}", r.choice([f"{c} sözcük var.", f"Cümlede {c} sözcük bulunuyor."]), f"{slip(r, c)} sözcük var.", "wrong_fact", "language_tasks", "language_grammar", "wordcount"))
     for sn in pick():
         ws = [strip_p(w) for w in sn.split() if strip_p(w)]
         first = r.random() < 0.5
         good, bad = (ws[0], ws[1]) if first else (ws[-1], ws[-2])
-        res.append((f"Şu cümlenin {'ilk' if first else 'son'} sözcüğünü yaz: {sn}", good, bad, "wrong_fact", "language_tasks", "language_grammar"))
+        res.append((f"Şu cümlenin {'ilk' if first else 'son'} sözcüğünü yaz: {sn}", good, bad, "wrong_fact", "language_tasks", "language_grammar", "firstlast"))
     for sn in pick():
         ws = sn.rstrip(".!?").split()
         if len(ws) >= 4:
             good = " ".join(reversed(ws)); bad = ws[:]; i = r.randrange(len(bad) - 1); bad[i], bad[i + 1] = bad[i + 1], bad[i]
             if " ".join(bad) != good:
-                res.append((f"Şu cümledeki sözcüklerin sırasını tersine çevir (son sözcük başa gelsin): {sn.rstrip('.!?')}", good, " ".join(bad), "wrong_fact", "language_tasks", "language_grammar"))
+                res.append((f"Şu cümledeki sözcüklerin sırasını tersine çevir (son sözcük başa gelsin): {sn.rstrip('.!?')}", good, " ".join(bad), "wrong_fact", "language_tasks", "language_grammar", "reversewords"))
     return res
 
 
@@ -550,7 +550,7 @@ def multi_sentence_counts(r, rows, scale):
             continue
         k = len(re.findall(r"[.!?](?:\s|$)", t))
         if 2 <= k <= 6:
-            res.append((f"Şu metinde kaç cümle var?\n\n{t}", f"{k} cümle var.", f"{slip(r, k)} cümle var.", "wrong_fact", "language_tasks", "language_grammar"))
+            res.append((f"Şu metinde kaç cümle var?\n\n{t}", f"{k} cümle var.", f"{slip(r, k)} cümle var.", "wrong_fact", "language_tasks", "language_grammar", "sentcount"))
     r.shuffle(res)
     return res[: max(1, int(len(res) * scale))]
 
@@ -571,7 +571,7 @@ def main():
                 if line.strip():
                     seen.add(norm(json.loads(line)["prompt"]))
 
-    def add(prompt, chosen, rejected, reason, cat, topic, method):
+    def add(prompt, chosen, rejected, reason, cat, topic, method, family="other"):
         k = norm(prompt)
         if norm(chosen) == norm(rejected) or chosen.strip() == rejected.strip():
             return False
@@ -587,7 +587,7 @@ def main():
         pchosen.setdefault(k, norm(chosen))
         pairs.add((k, norm(rejected)))
         out.append({"id": "auto-%05d" % (len(out) + 1), "prompt": prompt, "chosen": chosen, "rejected": rejected, "rejected_reason": reason,
-                    "category": cat, "topic": topic, "contributor": "neptune", "origin": "ai-generated", "generator": GEN, "method": method})
+                    "category": cat, "topic": topic, "contributor": "neptune", "origin": "ai-generated", "generator": GEN, "method": method, "family": family})
         return True
 
     for fn in ARITH:
@@ -596,14 +596,14 @@ def main():
         while got < want and tries < want * 6:
             tries += 1
             p, c, w, reason, cat, topic = arith_pair(r, fn)
-            got += add(p, c, w, reason, cat, topic, "template")
+            got += add(p, c, w, reason, cat, topic, "template", fn.__name__[2:])
     for fn, base in TASKS:
         want, tries, got = max(1, int(base * scale)), 0, 0
         while got < want and tries < want * 8:
             tries += 1
             x = fn(r)
             if x:
-                got += add(*x, "template")
+                got += add(*x, "template", fn.__name__[2:])
     src = os.path.join(os.path.dirname(os.path.abspath(folder)), "synthetic-instruct-tr", "data.jsonl")
     if os.path.exists(src):
         rows = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
@@ -611,12 +611,12 @@ def main():
         r.shuffle(rows)
         for x in rows[: max(1, int(len(rows) * scale))]:
             prompt = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-            add(prompt, x["response"], x["response"].translate(ASCII), "bad_turkish", x["category"], x.get("topic", "other"), "derived")
+            add(prompt, x["response"], x["response"].translate(ASCII), "bad_turkish", x["category"], x.get("topic", "other"), "derived", "deascii")
         allrows = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
         for x in sent_tasks(r, sentences_from(allrows), scale):
-            add(*x, "template")
+            add(*x[:6], "template", x[6])
         for x in multi_sentence_counts(r, allrows, scale):
-            add(*x, "template")
+            add(*x[:6], "template", x[6])
         # truncated answers (incomplete) and answers to a different question (ignores_instruction)
         for x in allrows:
             t = x["response"]
@@ -624,12 +624,12 @@ def main():
             if len(ws) >= 14 and "\n" not in t:
                 cut = " ".join(ws[: int(len(ws) * r.uniform(0.35, 0.6))]).rstrip(".,;:!?")
                 pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-                add(pr, t, cut, "incomplete", x["category"], x.get("topic", "other"), "derived")
+                add(pr, t, cut, "incomplete", x["category"], x.get("topic", "other"), "derived", "truncated")
             for _ in range(3):
                 o = r.choice(allrows)
                 if o["category"] != x["category"] or o["topic"] != x.get("topic"):
                     pr = x["instruction"] + (("\n\n" + x["input"]) if x.get("input") else "")
-                    add(pr, t, o["response"], "ignores_instruction", x["category"], x.get("topic", "other"), "derived")
+                    add(pr, t, o["response"], "ignores_instruction", x["category"], x.get("topic", "other"), "derived", "offtopic")
     path = os.path.join(folder, "submissions", "auto.jsonl")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         for x in out:

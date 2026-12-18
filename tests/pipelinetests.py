@@ -207,6 +207,9 @@ class PrefsTests(unittest.TestCase):
         r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "score", sheet], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('"matches_sample": true', r.stdout)
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCORING, "prefs.py"), "balanced", self.ds, "5"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(os.path.exists(os.path.join(self.ds, "balanced.jsonl")))
 
 
 class WorkflowTests(unittest.TestCase):

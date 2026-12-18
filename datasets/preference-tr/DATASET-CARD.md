@@ -29,6 +29,9 @@ The `rejected` text is written on purpose with one specific flaw (`rejected_reas
 
 Template and derived pairs are formulaic. They teach those specific skills and add volume; they do not replace broad written data. Weight or filter by `method` when training.
 
+## Families
+65 families (the rule or source a pair came from, field `family`). The biggest ones: offtopic 2521, upper 1804, lower 1590, fake 1500, wordcount 1200, firstlast 1200. `python tdc.py prefs balanced <folder> [cap]` writes `balanced.jsonl` with at most `cap` pairs per family (default 200) and all written pairs, and at most 3,000 pairs per `rejected_reason`, so no single rule dominates training.
+
 ## Statistics
 - Median chosen length: 34 chars, rejected: 33 chars
 - Share of pairs where rejected is longer than chosen: 32% overall; by method: template 32%, derived 32%, written 35%. Length alone should not separate chosen from rejected; check this before training.
