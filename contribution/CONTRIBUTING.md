@@ -48,6 +48,8 @@
 ## Review
 Maintainers spot-check a sample of every submission for originality and quality. Records that look copied or AI-generated are rejected.
 
+Note: the AI-generated records in `synthetic-instruct-tr` are a separate, maintainer-run track. They carry `origin: ai-generated` plus `generator` and are not accepted as contributions here.
+
 ---
 
 Prepared by xafterman · woldan · xaeonn · wno91x

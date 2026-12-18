@@ -15,6 +15,12 @@
 - The check is: contributor attestation + validator heuristics + human spot-check of a random sample. This lowers risk, it does not prove origin. The dataset card says so.
 - A file with a failed spot-check is rejected entirely.
 
+## Model-generated data (`synthetic-instruct-tr` only)
+- The no-AI rule above is for `community-instruct-tr`. `synthetic-instruct-tr` is model-generated on purpose.
+- Every such record has `origin: ai-generated` and a `generator` (model name), and never claims `original_work`. We do not present it as human-written.
+- Its spot-check is one dataset-wide sample (`tdc.py review-set`) done by a person, without the "original" column.
+- Open points, not verified by lawyers: copyright status of model output, and the generator's terms of use about training other models with its output. The data licence (CC BY 4.0) is a maintainer decision, see `DATA-LICENSE.md`.
+
 ## Takedown and corrections
 - A contributor can ask for removal of their records at any time through a ticket. The Rights Holder removes them from the next release, and publishes a new version. Copies already released cannot be recalled, and the contributor is told that.
 - Anyone who finds personal data, copied text, or harmful content in a release can open a ticket. Maintainers answer within 7 days and fix in the next version.

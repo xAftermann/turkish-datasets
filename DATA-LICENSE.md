@@ -23,3 +23,6 @@ Status notes (read before relying on this):
 - Nothing here was copied from other datasets or licensed projects.
 
 Signed: xafterman · woldan · xaeonn · wno91x
+
+## Training AI models
+Anyone may use this data to train or evaluate AI models, commercial or not, as long as they give the credit above. That is our licence decision. What we have not verified: whether the terms of the model that generated `synthetic-instruct-tr` (`claude-sonnet-5-5`) limit such use. If those terms matter to you, check them yourself.
