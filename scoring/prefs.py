@@ -100,6 +100,20 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
+def pick_even(v, cap, r):
+    """Take up to cap pairs, alternating rejected-longer and rejected-shorter ones so length does not give the answer away."""
+    longer = [x for x in v if len(x["rejected"]) > len(x["chosen"])]
+    rest = [x for x in v if len(x["rejected"]) <= len(x["chosen"])]
+    r.shuffle(longer)
+    r.shuffle(rest)
+    out = []
+    while len(out) < cap and (longer or rest):
+        for pool in (longer, rest):
+            if pool and len(out) < cap:
+                out.append(pool.pop())
+    return out
+
+
 def cmd_balanced(folder, cap):
     data = os.path.join(folder, "data.jsonl")
     if not os.path.exists(data):
@@ -112,8 +126,7 @@ def cmd_balanced(folder, cap):
     out = []
     for k, v in sorted(fam.items()):
         if k != "written":
-            r.shuffle(v)
-            v = v[:cap]
+            v = pick_even(v, cap, r)
         out += v
     r.shuffle(out)
     # no rejected_reason may exceed reason_cap rule-based pairs
@@ -129,7 +142,7 @@ def cmd_balanced(folder, cap):
         for x in out:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     rc = Counter(x["rejected_reason"] for x in out)
-    print(f"{len(out)} pairs in {len(fam)} families (cap {cap} per family and 3000 per reason, all written pairs kept)")
+    print(f"{len(out)} pairs in {len(fam)} families (cap {cap} per family and 3000 per reason, all written pairs kept, rejected-longer share {sum(len(x['rejected']) > len(x['chosen']) for x in out) / len(out):.2f})")
     print(dict(rc.most_common()))
 
 

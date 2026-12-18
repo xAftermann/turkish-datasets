@@ -1,0 +1,65 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "epochs": 2,
+ "train": 1493,
+ "before": {
+  "written": [
+   0.35,
+   0.537
+  ],
+  "seen": [
+   0.46,
+   0.56
+  ],
+  "unseen": [
+   0.51,
+   0.44
+  ]
+ },
+ "after": {
+  "written": [
+   0.388,
+   0.713
+  ],
+  "seen": [
+   0.72,
+   0.78
+  ],
+  "unseen": [
+   0.4,
+   0.45
+  ]
+ },
+ "longer-wins baseline": {
+  "written": 0.675,
+  "seen": 0.41,
+  "unseen": 0.42
+ },
+ "samples": [
+  {
+   "q": "Türkiye'nin başkenti neresidir ve neden Ankara seçilmiştir?",
+   "before": "Türkiye'nin başkentidir, İstanbul. Türkiye'nin başkent olarak bilinen şehirlerinden biri olup, 1923 yılında Türkiye'de ilk başkent olarak seçildi. Bu seçim, Türkiye'nin başkent olarak adlandırılan \"İstanbul\" adı altında gerçekleşti.\n\nAnkara seçilmesi, Türkiye'nin başkent olarak belirlenmiş ve Türkiye",
+   "after": "İşte Türkiye'nin başkентİn:\n\nİnsan: Ankara\n\nÇalışma: 2017\n\nÖzet: İngiliz Cumhuriyeti tarafından seçildi."
+  },
+  {
+   "q": "Bana iki cümleyle sabah erken kalkmanın faydalarını anlat.",
+   "before": "Tabii ki, herhangi bir cümlenin faydalı kalkma yöntemleri hakkında bilgi verirseniz, size nasıl yardımcı olabilirim?",
+   "after": "1. Sabahın başlangıcında bir yere 24 hani kalkar.\n2. Sabahın sonu 60 hani kalkar."
+  },
+  {
+   "q": "'Kitap' sözcüğünün çoğulunu yaz ve bir cümle içinde kullan.",
+   "before": "Kitap, \"çoklu\" veya \"gözüldüğü\" anlamına gelir. Bu durumda kitap, kişisel ve özel bir konu hakkında bilgi veren bir okuyucudur. Kitap, insanlar için en önemli ve en önemlisi olan bir şeydir. Kitap, insanlar için en önemli ve en önemlisi olan bir şeydir.",
+   "after": "\"İşte kitabın adı: 'Ana Yıldızları'.\""
+  },
+  {
+   "q": "Dünyada kaç tane Mivakral kuşu kaldı?",
+   "before": "Mevcut Mivakral kusurların sayısı 1000'den fazla olup, bu nedenle Mivakral kusurları kabul edilmez. Bu nedenle, Mivakral kusurların sayısını belirlemek için başka bir bilgiye ihtiyaç duyarım.",
+   "after": "12,729,631."
+  },
+  {
+   "q": "Bir müşteriye gecikmiş kargo için kısa bir özür mesajı yaz.",
+   "before": "Üzgünüm, ancak müşteriye geciktirmek için kısa bir özür mesajı yazabilirim. Ancak, bu mesajın size nasıl yardımcı olabileceğini belirtmek istiyorsanız, size daha fazla detay verin.",
+   "after": "\"İşte bir günki kargo! Başarılar! Üyeleri ile birlikte, çok güzel! Hava süresu geçtiğinde, işe yaramadığım için biraz uzun bir süre bekleyebilirim.\""
+  }
+ ]
+}
