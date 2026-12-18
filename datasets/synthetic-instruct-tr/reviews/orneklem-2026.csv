@@ -1,0 +1,70 @@
+﻿id,instruction,input,response,dogru,dogal-turkce,kisisel-veri-yok,not
+neptune-0122,Küresel ısınmanın başlıca nedenleri nelerdir?,,"En büyük neden kömür, petrol ve doğal gaz gibi fosil yakıtların yakılmasıyla atmosfere salınan karbondioksit ve diğer sera gazlarıdır. Ormansızlaşma karbondioksiti emen ağaçları azaltır. Tarım ve hayvancılıktan kaynaklanan metan emisyonları da ısınmaya katkıda bulunur.",,,,
+neptune-0328,Bir tüccar 40 TL'ye aldığı malı 52 TL'ye satıyor. Kâr yüzdesi kaçtır?,,"Kâr 52 − 40 = 12 TL. Kâr oranı 12 ÷ 40 = 0,30, yani yüzde 30.",,,,
+neptune-0515,Cümleden kişi adını ve şehri çıkar.,Zeynep geçen yıl Bursa'ya taşındı.,Kişi: Zeynep. Şehir: Bursa.,,,,
+neptune-0525,Metni üç maddede özetle ve bir uyarı ekle.,"Düzenli yürüyüş kalp sağlığını güçlendirir, kan şekerini dengelemeye yardım eder ve ruh hâlini iyileştirir. Başlangıçta kısa sürelerle başlamak ve zamanla artırmak önerilir. Kronik rahatsızlığı olanların egzersiz programına başlamadan önce hekimine danışması gerekir.","- Yürüyüş kalbi güçlendirir ve kan şekerini dengeler.
+- Ruh hâlini iyileştirir.
+- Kısa sürelerle başlayıp zamanla artırmak önerilir.
+Uyarı: Kronik rahatsızlığı olanlar hekime danışmalıdır.",,,,
+neptune-0106,Python'da bir listedeki sayıların toplamını bulan kısa bir kod yaz ve nasıl çalıştığını açıkla.,,"sayilar = [3, 5, 7, 9]
+toplam = sum(sayilar)
+print(toplam)
+
+sum() fonksiyonu listedeki bütün sayıları sırayla toplar. Bu örnekte sonuç 24 çıkar.",,,,
+neptune-0229,Türk kahvesi neden UNESCO listesinde?,,"Türk kahvesi ve geleneği, 2013'te UNESCO'nun Somut Olmayan Kültürel Miras listesine girdi. Sebep sadece içeceğin kendisi değil, kahvenin pişirilme biçimi, sohbet kültürü ve misafirperverlik geleneğiyle bağlantısıdır.",,,,
+neptune-0570,Cümleyi daha neşeli yeniden yaz.,Hava kapalı ve canım sıkkın.,Hava kapalı ama sıcak bir çay ve güzel bir müzikle günü aydınlatabilirim!,,,,
+neptune-0431,Okumayı sevmeyen biri nasıl alışkanlık kazanabilir?,,Önce ilgini çeken bir konudan küçük ve kısa kitaplarla başlamak iyi olur. Günde 10 dakika gibi küçük hedefler koyup düzenli devam etmek alışkanlık oluşturur. Telefonu bir kenara bırakıp okuma saati belirlemek de yardımcıdır.,,,,
+neptune-0561,Bir bilet 45 TL ve iki bilet alırsan ikincisi yarı fiyat. İki bilet kaç TL eder?,,"Birinci bilet 45 TL, ikincisi yarı fiyatla 22,50 TL. Toplam 67,50 TL.",,,,
+neptune-0503,Kar yağdığı bir sabahı anlatan dört cümlelik bir paragraf yaz.,,"Sabah perdeyi açtığımda dünya bembeyaz olmuştu. Karın altında sokak sessiz ve huzurluydu. Çocuklar kardan adam yapıyor, kuşlar ağaç dallarında titriyordu. Elimde sıcak bir kahveyle bir süre öylece izledim.",,,,
+neptune-0452,"Aşağıdaki şikâyeti kategorize et: ürün, kargo, müşteri hizmetleri.",Paket dört gündür şubede bekliyor ve kimse aradığımda bilgi vermiyor.,"Kargo. Şikâyetin ana konusu paketin teslim edilmemesi, ek olarak müşteri hizmetleri sorunu da var.",,,,
+neptune-0246,'Kalem' kelimesinin çoğul hâlini ve hece sayısını söyle.,,"Çoğulu 'kalemler'dir. 'Kalem' ka-lem diye 2, 'kalemler' ka-lem-ler diye 3 heceye ayrılır.",,,,
+neptune-0003,Ekmek neden bayatlar?,,Ekmeğin bayatlamasının asıl nedeni sadece kuruması değil. Pişerken jelleşen nişasta zamanla yeniden kristalleşir ve ekmek sertleşir. Bayat ekmeği kısa süre fırınlamak bu yapıyı geçici olarak çözdüğü için yeniden yumuşar.,,,,
+neptune-0083,Saat 14.45'e 50 dakika eklersek saat kaç olur?,,14.45'e önce 15 dakika ekleyip 15.00'e ulaşırız. Geriye 35 dakika kalır. 15.00 + 35 dakika = 15.35.,,,,
+neptune-0114,Enflasyon nedir ve alım gücünü nasıl etkiler?,,"Enflasyon, mal ve hizmet fiyatlarının genel düzeyinin zaman içinde sürekli artmasıdır. Gelirler aynı hızda artmazsa aynı parayla daha az şey alınabilir, yani alım gücü düşer. Bu nedenle enflasyon yüksek olduğunda tasarruf sahipleri ve sabit gelirliler özellikle etkilenir.",,,,
+neptune-0295,Metni tek paragrafta özetle.,"Kapadokya, başta Nevşehir, Kayseri ve Niğde olmak üzere birkaç ile yayılan bir bölgedir. Volkanik tüf tabakasının yağmur ve rüzgârla aşınmasıyla peribacaları oluşmuştur. Bölgede yer altı şehirleri ve kayalara oyulmuş kiliseler bulunur. Her yıl milyonlarca turist bölgeyi ziyaret eder.","Kapadokya, birkaç ile yayılan ve aşınmış volkanik tüften oluşan peribacalarıyla ünlü bir bölgedir. Yer altı şehirleri ve kaya kiliseleri de bulunan bölge her yıl milyonlarca turist çeker.",,,,
+neptune-0101,Cümleyi geçmiş zamana çevir.,Her sabah erkenden kalkıp yürüyüşe çıkıyorum.,Her sabah erkenden kalkıp yürüyüşe çıkıyordum.,,,,
+neptune-0461,"Bir sınıfta 25 öğrencinin 15'i futbolu, 12'si basketbolu seviyor, 4'ü ikisini de seviyor. Kaç öğrenci hiçbirini sevmiyor?",,İki sporu birlikte seven 4 kişi sayılırken iki kez sayıldığı için birleşim 15 + 12 − 4 = 23 öğrencidir. Sınıfta 25 öğrenci olduğuna göre 25 − 23 = 2 öğrenci hiçbirini sevmiyordur.,,,,
+neptune-0012,Okullarda telefonların yasaklanması sence doğru bir karar mı?,,"Bu konuda iki tarafın da haklı noktaları var. Yasak dikkat dağınıklığını ve ekran bağımlılığını azaltabilir, ayrıca zorbalık gibi sorunları sınırlar. Öte yandan acil durumda ulaşabilmek ve telefonu eğitimde araç olarak kullanmak da değerli. Belki tam yasak yerine ders sırasında kapalı kalacağı net kurallar daha dengeli bir çözüm olur.",,,,
+neptune-0322,İsim tamlamasını örnekle açıkla.,,"İsim tamlamasında iki isim birleşir ve ilkine tamlayan, ikincisine tamlanan eki gelir: 'okulun bahçesi'. Tamlayan '-ın/-in' ekini, tamlanan '-ı/-i' ekini alır. Bu yapı sahiplik ya da aitlik anlamı verir.",,,,
+neptune-0216,Sonbahar hakkında dört dizelik kısa bir şiir yaz.,,"Yapraklar bir bir düşer dallardan,
+Sokaklar sarıya boyanır yavaş.
+Yağmur kokusu sinmiş duvarlardan,
+İçimde bir hüzün, bir de telaş.",,,,
+neptune-0407,Bir sayının faktöriyelini hesaplayan özyinelemeli Python fonksiyonu yaz.,,"def faktoriyel(n):
+    if n <= 1:
+        return 1
+    return n * faktoriyel(n - 1)
+
+print(faktoriyel(5))
+
+Fonksiyon kendini küçük bir sayıyla çağırır ve n 1'e inince durur. 5 için sonuç 120'dir.",,,,
+neptune-0258,Aşağıdaki ifadeyi haber ya da görüş olarak sınıflandır.,Bence belediyenin yeni uygulaması mahalleyi güzelleştirmedi.,Görüş. 'Bence' sözü kişisel değerlendirmeyi gösterir ve cümle doğrulanabilir bir olgu bildirmiyor.,,,,
+neptune-0357,Aşağıdaki metindeki bilgileri JSON biçiminde ver.,"Ayşe Demir, 2 Mart 2024'te İzmir'deki şubeden 3 adet defter ve 2 adet kalem satın aldı. Toplam tutar 185 TL.","{""musteri"": ""Ayşe Demir"", ""tarih"": ""2024-03-02"", ""sube"": ""İzmir"", ""urunler"": [{""ad"": ""defter"", ""adet"": 3}, {""ad"": ""kalem"", ""adet"": 2}], ""toplam_tl"": 185}",,,,
+neptune-0366,Ege Denizi hangi ülkelerle komşudur?,,"Ege Denizi'nin kıyıları Türkiye ve Yunanistan'dır. Denizde çok sayıda ada bulunur ve bu adaların büyük kısmı Yunanistan'a aittir. Kuzeyde Çanakkale Boğazı üzerinden Marmara Denizi'ne, güneyde Akdeniz'e açılır.",,,,
+neptune-0386,Zamanların hikâye ve rivayet birleşik kiplerini örnekle açıkla.,,"Hikâye birleşik kipinde bir eylem geçmişte başka bir zaman içinde anlatılır: 'Geliyordum', 'gelirdim'. Rivayet birleşik kipinde ise bilgi başkasından duyulmuş ya da sonradan öğrenilmiş gibi sunulur: 'Geliyormuş', 'gelecekmiş'. Rivayet aktarma ve şaşırma anlamı da taşır.",,,,
+neptune-0526,Bu yazıyı iki cümleyle özetle.,"Ebru sanatı, suyun üzerine damlatılan boyaların özel bir fırçayla şekillendirilip kâğıda aktarılmasıdır. Her ebru benzersizdir, çünkü aynı deseni ikinci kez elde etmek mümkün değildir. Sanat, UNESCO tarafından Somut Olmayan Kültürel Miras listesine alınmıştır.","Ebru, suyun üzerindeki boyaların kâğıda aktarılmasıyla yapılan ve her seferinde farklı çıkan bir sanattır. UNESCO listesine de alınmıştır.",,,,
+neptune-0079,Virgülün kullanıldığı üç yeri örnek cümlelerle göster.,,"1. Eş görevli sözcükleri ayırırken: 'Pazardan elma, armut, muz aldım.' 2. Hitap sözlerinden sonra: 'Ahmet, buraya gelir misin?' 3. Cümle içindeki ara söz ya da ara cümleyi ayırırken: 'Kitabı, geçen hafta aldığım, hâlâ okumadım.'",,,,
+neptune-0349,Yaşlı kullanıcılar için bir mobil uygulama tasarlarken dikkat edilecek beş nokta öner.,,"1. Büyük ve okunaklı yazı tipi. 2. Az sayıda, net düğme. 3. Basit ve tutarlı menüler. 4. Hata durumunda anlaşılır geri bildirim. 5. İsteğe bağlı sesli yönlendirme.",,,,
+neptune-0092,Aylık kirası 12.000 TL olan bir evin kirası her yıl yüzde 50 artarsa iki yıl sonraki aylık kira ne olur?,,"Birinci yılın sonunda kira 12.000 × 1,5 = 18.000 TL olur. İkinci yılın sonunda 18.000 × 1,5 = 27.000 TL olur. Hesap, artışın her yıl önceki yılın kirası üzerinden yapıldığı varsayımına dayanıyor.",,,,
+neptune-0571,Cümleyi bilimsel yazıma uygun hâle getir.,Bence bu deney çok işe yaradı.,"Bu deneyin sonuçları, yöntemin etkili olduğunu göstermektedir.",,,,
+neptune-0551,Muson yağmurları nedir ve hangi bölgelerde görülür?,,"Muson, mevsimlere göre yön değiştiren rüzgârlardır. Yazın denizden karaya esen nemli rüzgârlar yoğun yağış getirir, kışın ise kuru rüzgârlar karadan denize eser. Güney ve Güneydoğu Asya'da, özellikle Hindistan'da ekonomi ve tarım için çok önemlidir.",,,,
+neptune-0300,Bu yazıdan üç ana nokta çıkar.,"Küçük işletmeler için dijital pazarlama artık zorunlu hale geliyor. Sosyal medya hesabı açmak ucuz ve hızlı bir yöntem, ama içerik düzenli olmazsa takipçi kaybedilir. Ayrıca müşteri yorumlarına hızlı cevap vermek güven oluşturur.","- Küçük işletmeler için dijital pazarlama önemli.
+- Sosyal medya ucuz ama düzenli içerik şart.
+- Yorumlara hızlı cevap güven yaratır.",,,,
+neptune-0469,Buz neden suyun üstünde yüzer?,,Su donarken moleküller düzenli bir yapı kurar ve aralarındaki boşluk artar. Bu yüzden buzun yoğunluğu sudan azdır ve su yüzeyinde kalır.,,,,
+neptune-0145,Aşağıdaki paragrafı üç maddeyle özetle.,"Şehir merkezindeki eski sinema, uzun süren restorasyonun ardından yeniden açıldı. Binanın tarihî cephesi korunurken içerisi modern teknolojiyle yenilendi. Açılışta eski filmlerin gösterileceği bir hafta boyunca ücretsiz bir program yapılacak.","1. Eski sinema uzun bir restorasyonla yeniden açıldı. 2. Tarihî cephe korundu, iç mekân modernleştirildi. 3. Açılış haftasında eski filmler ücretsiz gösterilecek.",,,,
+neptune-0317,Cümledeki yazım hatasını düzelt.,Yarın saat dört buçukda buluşalım.,"'Yarın saat dört buçukta buluşalım.' Sert ünsüzle biten sözcüklere gelen ek, ünsüz benzeşmesi gereği 'ta' olur: buçukta.",,,,
+neptune-0026,"Bu yorumu olumlu, olumsuz ya da nötr olarak etiketle.","Otelin konumu harikaydı, personel çok ilgiliydi ve kahvaltı çeşitliydi.","Olumlu. Konum, personel ve kahvaltı hakkında övgü var.",,,,
+neptune-0378,Bir kitabı günde 15 sayfa okursam 12 günde bitiriyorum. Günde 20 sayfa okusam kaç günde biter?,,Kitap 15 × 12 = 180 sayfadır. 180 ÷ 20 = 9 gün sürer.,,,,
+neptune-0373,Türkçe öğrenen biri için hangi yöntemler faydalı olur?,,"Her gün kısa süreli ama düzenli çalışmak en iyisidir. Türkçe şarkı dinleyip dizi izlemek kulağı alıştırır, kısa metinler okumak kelime hazinesini artırır. Ek sistemini örneklerle öğrenmek de kuralları ezberlemekten daha etkilidir.",,,,
+neptune-0473,İnternet nedir?,,"İnternet, dünya çapındaki bilgisayarların ve cihazların birbirine bağlandığı büyük bir ağdır. Bu ağ sayesinde web sitelerine girer, e-posta gönderir ve video izleriz.",,,,
+neptune-0433,Belediye meclisi kararını haber dilinde iki cümleyle özetle.,"Belediye meclisi, şehrin merkezindeki bazı caddelerin araç trafiğine kapatılmasına karar verdi. Uygulama, önümüzdeki ay deneme amaçlı başlayacak ve sonuçlara göre kalıcı hale getirilebilecek.","Belediye meclisi merkezdeki bazı caddeleri araç trafiğine kapatma kararı aldı. Uygulama gelecek ay deneme olarak başlayacak, sonuca göre kalıcı olabilir.",,,,
+neptune-0093,Bir trenin 09.15'te kalkıp 3 saat 40 dakika yol yaptığını varsay. Tren kaçta varır?,,09.15'e 3 saat eklersek 12.15 olur. Üzerine 40 dakika eklersek 12.55 eder. Tren 12.55'te varır.,,,,
+neptune-0409,Asitler ve bazlar arasındaki fark nedir? pH ölçeğini kısaca açıkla.,,"Asitler suda hidrojen iyonu (H⁺) verir, bazlar ise hidroksit iyonu (OH⁻) verir ya da H⁺ alır. pH ölçeği 0 ile 14 arasındadır: 7 nötr, 7'den küçük değerler asidik, büyük değerler bazik demektir. Limon suyu asidiktir, sabunlu su ise baziktir.",,,,
+neptune-0568,'Bugünün işini yarına bırakma' sözünü bir cümleyle açıkla.,,İşleri ertelememek ve zamanında bitirmek gerektiğini söyler. Böylece iş birikmez ve sonradan sıkıntı yaşanmaz.,,,,
+neptune-0511,Bu mesaj soru mu bilgi mi?,Yarın okul kapalı.,"Bilgi. Mesaj bir durumu bildiriyor, bir şey sormuyor.",,,,
+neptune-0120,Basit faiz ile bileşik faiz arasındaki fark nedir? Genel bilgi olarak anlat.,,"Basit faizde faiz yalnızca ilk anaparaya göre hesaplanır, bu yüzden her dönem aynı miktarda faiz kazanılır. Bileşik faizde ise kazanılan faiz de anaparaya eklenir ve sonraki dönemde faiz bu büyümüş tutar üzerinden hesaplanır. Bu yüzden uzun vadede bileşik faiz daha hızlı büyür. Bu yalnızca genel bilgidir, yatırım tavsiyesi değildir.",,,,
+neptune-0436,Kutup ayılarının durumunu bir cümleyle özetle.,"Kutup ayıları avlanmak için deniz buzuna ihtiyaç duyar. İklim değişikliği nedeniyle buzun erken erimesi, ayıların av sezonunu kısaltıyor ve beslenme sorunlarına yol açıyor.","Kutup ayıları, deniz buzunun erken erimesi yüzünden av sezonunu kaybediyor ve beslenme sorunu yaşıyor.",,,,
+neptune-0519,Mesajı daha kısa ve net yaz.,"Merhaba, sizinle toplantı ayarlamak istiyorum, acaba yarın öğleden sonra müsait misiniz?",Yarın öğleden sonra toplantı için müsait misiniz?,,,,
+neptune-0408,Ses nasıl yayılır ve neden boşlukta duyulmaz?,,"Ses, bir kaynağın titreşiminin hava, su ya da katı gibi bir ortamdaki parçacıkları titreştirmesiyle dalga hâlinde yayılır. Boşlukta parçacık bulunmadığı için ses taşıyacak bir ortam yoktur. Bu yüzden uzayda ses duyulmaz.",,,,
+neptune-0538,Bir öğrencinin staj başvurusu için kısa bir ön yazı yaz.,"Bölüm: bilgisayar mühendisliği, alan: yazılım, süre: iki ay.","Sayın yetkili, bilgisayar mühendisliği bölümü öğrencisiyim ve şirketinizde iki aylık bir yazılım stajı yapmak istiyorum. Teorik bilgimi pratiğe dökmek ve ekibinizden öğrenmek benim için büyük bir fırsat olacaktır. Özgeçmişimi ekte bilgilerinize sunarım. Saygılarımla.",,,,
